@@ -18,12 +18,24 @@ This approach can be beneficial in terms of:
 - support of type-dependent functionalities (such as [display templates](http://www.growingwiththeweb.com/2012/12/aspnet-mvc-display-and-editor-templates.html) in MVC)
 
 #How a model should look like
-The models are simple [POCO](https://en.wikipedia.org/wiki/Plain_old_CLR_object) classes. Here are the types that should be used for different field types:
+The models are simple [POCO](https://en.wikipedia.org/wiki/Plain_old_CLR_object) classes. 
+
+## Types
+### Typing simple fields
+Here are the types that should be used for different field types:
 
 - [built-in types](https://msdn.microsoft.com/en-us/library/ya5y69ds.aspx) such as `string`, `decimal` and their nullable equivalents for simple fields like number or text.
 - `IEnumerable<KenticoCloud.Delivery.MultipleChoiceOption>` for multiple choice fields
 - `IEnumerable<KenticoCloud.Delivery.Asset>` for assets
 - `IEnumerable<KenticoCloud.Delivery.TaxonomyTerm>` for taxonomy
+
+### Typing modular content fields
+For modular content fields use either `IEnumerable<T>` or any concrete implementation of `ICollection<T>`. `List<T>` or `HashSet<T>` will do just fine.
+
+As the type parameter, you can supply:
+- a specific model type, e.g. `Article`. Use it in case the related field doesn't and won't contain mixed content types.
+- `ContentItem` - Use it when the field can contain mixed content types and you don't need the type safety.
+- `object` - Use in case the field contains mixed content types and you want the objects to be strongly-typed. For this to work, you have to supply an instance of a class implementing the `ICodeFirstTypeProvider` interface to `DeliveryClient.CodeFirstModelProvider.TypeProvider` as described later in the chapter about Customization.
 
 ## Naming the properties
 By default, properties and content type fields are matched by their names. The system tries to convert the codename of a field to the [PascalCase](https://msdn.microsoft.com/en-us/library/x2dbyw72(v=vs.71).aspx). E.g. content type field with a codename "article_title" translates to a property called `ArticleTitle`.
@@ -33,14 +45,6 @@ If you need, you can change the field name a property is bound to by enriching t
 [JsonProperty("text_field")]
 public string ArticleTitle { get; set; }
 ```
-
-##Modular content fields
-For modular content fields use either `IEnumerable<T>` or any concrete implementation of `ICollection<T>`. `List<T>` or `HashSet<T>` will do just fine.
-
-As the type parameter, you can supply:
-- a specific model type, e.g. `Article`. Use it in case the related field doesn't and won't contain mixed content types.
-- `ContentItem` - Use it when the field can contain mixed content types and you don't need the type safety.
-- `object` - Use in case the field contains mixed content types and you want the objects to be strongly-typed. For this to work, you have to supply an instance of a class implementing the `ICodeFirstTypeProvider` interface to `DeliveryClient.CodeFirstModelProvider.TypeProvider` as described later in the chapter about Customization.
 
 ##Examples
 You can find sample models at https://github.com/Kentico/delivery-sdk-net/tree/master/KenticoCloud.Delivery.Tests/Models
