@@ -24,7 +24,7 @@ The models are simple [POCO](https://en.wikipedia.org/wiki/Plain_old_CLR_object)
 ### Typing simple fields
 Here are the types that should be used for different field types:
 
-- [built-in types](https://msdn.microsoft.com/en-us/library/ya5y69ds.aspx) such as `string`, `decimal` and their nullable equivalents for simple fields like number or text.
+- [built-in types](https://msdn.microsoft.com/en-us/library/ya5y69ds.aspx) such as `string`, `decimal` and their nullable equivalents for simple fields like [number or text](https://developer.kenticocloud.com/docs/content-structure).
 - `IEnumerable<KenticoCloud.Delivery.MultipleChoiceOption>` for multiple choice fields
 - `IEnumerable<KenticoCloud.Delivery.Asset>` for assets
 - `IEnumerable<KenticoCloud.Delivery.TaxonomyTerm>` for taxonomy
@@ -33,7 +33,7 @@ Here are the types that should be used for different field types:
 For modular content fields use either `IEnumerable<T>` or any concrete implementation of `ICollection<T>`. `List<T>` or `HashSet<T>` will do just fine.
 
 As the type parameter, you can supply:
-- a specific model type, e.g. `Article`. Use it in case the related field doesn't and won't contain mixed content types.
+- a specific model type, e.g. `Article`. Use it in case the respective field doesn't and won't contain items of mixed content types.
 - `ContentItem` - Use it when the field can contain mixed content types and you don't need the type safety.
 - `object` - Use in case the field contains mixed content types and you want the objects to be strongly-typed. For this to work, you have to supply an instance of a class implementing the `ICodeFirstTypeProvider` interface to `DeliveryClient.CodeFirstModelProvider.TypeProvider` as described later in the chapter about Customization.
 
