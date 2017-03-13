@@ -58,6 +58,9 @@ The type parameter `<T>` represents the type of the model you want to load with 
 - specify the type directly (e.g. `GetItemAsync<Article>`)
 - or pass the type of object: `GetItemAsync<object>` if you don't know what the type will be and you want the system to resolve it during the runtime. For this to work, you have to supply an instance of a class implementing the `ICodeFirstTypeProvider` interface to `DeliveryClient.CodeFirstModelProvider.TypeProvider` as described later in the chapter about Customization.
 
+#Casting to strong types
+Note that it's possible to cast `ContentItem` and `DeliveryItemResponse` to strongly-typed equivalents by calling `.CastTo<T>()`.
+
 #Customizing the strong-type binding logic
 
 ## Adding support for runtime type resolution
