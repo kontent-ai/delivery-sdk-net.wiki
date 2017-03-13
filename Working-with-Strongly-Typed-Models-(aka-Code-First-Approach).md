@@ -50,7 +50,7 @@ public string ArticleTitle { get; set; }
 You can find sample models at https://github.com/Kentico/delivery-sdk-net/tree/master/KenticoCloud.Delivery.Tests/Models
 
 #Generating models
-You can save some time by generate models for your project using the [generator utility](https://github.com/Kentico/cloud-generators-net).
+:information_source: You can save some time by generate models for your project using the [generator utility](https://github.com/Kentico/cloud-generators-net).
 
 #Retrieving content items
 Both `GetItemAsync` and `GetItemsAsync` have their corresponding generic overloads `GetItemAsync<T>` and `GetItemsAsync<T>`. The parameters are the same as for the non-generic variants. The only difference is that you have to specify the type `<T>`.
