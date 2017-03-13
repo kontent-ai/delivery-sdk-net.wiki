@@ -20,7 +20,7 @@ This approach can be beneficial in terms of:
 #How a model should look like
 The models are simple [POCO](https://en.wikipedia.org/wiki/Plain_old_CLR_object) classes. 
 
-## Types
+## Typing the properties
 ### Typing simple fields
 Here are the types that should be used for different field types:
 
