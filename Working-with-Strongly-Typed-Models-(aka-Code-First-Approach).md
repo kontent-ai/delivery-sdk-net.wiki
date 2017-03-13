@@ -35,7 +35,7 @@ For modular content fields use either `IEnumerable<T>` or any concrete implement
 As the type parameter, you can supply:
 - a specific model type, e.g. `Article`. Use it in case the respective field doesn't and won't contain items of mixed content types.
 - `ContentItem` - Use it when the field can contain mixed content types and you don't need the type safety.
-- `object` - Use in case the field contains mixed content types and you want the objects to be strongly-typed. For this to work, you have to supply an instance of a class implementing the `ICodeFirstTypeProvider` interface to `DeliveryClient.CodeFirstModelProvider.TypeProvider` as described later in the chapter about Customization.
+- `object` - Use plain object in case the field contains mixed content types and you want the objects to be strongly-typed. For this to work, you have to supply an instance of a class implementing the `ICodeFirstTypeProvider` interface to `DeliveryClient.CodeFirstModelProvider.TypeProvider` as described later in the chapter about Customization.
 
 ## Naming the properties
 By default, properties and content type fields are matched by their names. The system tries to convert the codename of a field to the [PascalCase](https://msdn.microsoft.com/en-us/library/x2dbyw72(v=vs.71).aspx). E.g. content type field with a codename "article_title" translates to a property called `ArticleTitle`.
@@ -58,10 +58,18 @@ The type parameter `<T>` represents the type of the model you want to load with 
 - specify the type directly (e.g. `GetItemAsync<Article>`)
 - or pass the type of object: `GetItemAsync<object>` if you don't know what the type will be and you want the system to resolve it during the runtime. For this to work, you have to supply an instance of a class implementing the `ICodeFirstTypeProvider` interface to `DeliveryClient.CodeFirstModelProvider.TypeProvider` as described later in the chapter about Customization.
 
-
 #Customizing the strong-type binding logic
 
-## Customizing the "content type -> model" mapping
+## Adding support for runtime type resolution
+As mentioned above, the `DeliveryClient` supports runtime type resolution. This means that instead of explicitly specifying the type in the model or when calling `GetItemAsync<>` you can pass [`object`](https://msdn.microsoft.com/en-us/library/system.object(v=vs.110).aspx) and the type will be resolved dynamically during the runtime.
+
+```csharp
+object model = await client.GetItemAsync<object>(...);
+Type type = model.Item.GetType(); // type will be e.g. 'Article'
+```
+
+To make this work the system needs to know the mappings between the content types and your models. 
+
 If you want to support the runtime type resolution you have to implement the [`KenticoCloud.Delivery.ICodeFirstTypeProvider`](https://github.com/Kentico/delivery-sdk-net/blob/master/KenticoCloud.Delivery/CodeFirst/ICodeFirstTypeProvider.cs) interface. And pass it to the `DeliveryClient`. E.g.
 
 ```csharp
@@ -110,5 +118,3 @@ client.CodeFirstModelProvider.PropertyMapper = new CustomPropertyMapper();
 ## Customizing the whole strong-type resolution mechanism
 If you wish to replace the whole mechanism you'll have to implement the [`KenticoCloud.Delivery.ICodeFirstModelProvider`](https://github.com/Kentico/delivery-sdk-net/blob/master/KenticoCloud.Delivery/CodeFirst/ICodeFirstModelProvider.cs) interface. On top of `ICodeFirstTypeProvider` and `ICodeFirstPropertyMapper` (described above), it contains only one extra member:
 - `T GetContentItemModel<T>(JToken item, JToken modularContent);` - your job is to create an instance of `<T>` by utilizing data in the `item` and `modularContent` properties.
-
-
