@@ -1,13 +1,15 @@
 Besides the basic content item retrieval method described in the [README](https://github.com/Kentico/delivery-sdk-net/blob/master/README.md) file,
 
 ```csharp
-new DeliveryClient("975bf280-fd91-488c-994c-2f04416e5ee3").GetItemAsync("article_about_coffee");
+new DeliveryClient("975bf280-fd91-488c-994c-2f04416e5ee3")
+.GetItemAsync("article_about_coffee");
 ```
 
-the DeliveryClient supports fetching of strongly-typed models in the following manner:
+the `DeliveryClient` supports fetching of strongly-typed models in the following manner:
 
 ```csharp
-new DeliveryClient("975bf280-fd91-488c-994c-2f04416e5ee3").GetItemAsync<Article>("article_about_coffee");
+new DeliveryClient("975bf280-fd91-488c-994c-2f04416e5ee3")
+.GetItemAsync<Article>("article_about_coffee");
 ```
 
 This approach can be beneficial in terms of:
@@ -16,7 +18,7 @@ This approach can be beneficial in terms of:
 - support of type-dependent functionalities (such as [display templates](http://www.growingwiththeweb.com/2012/12/aspnet-mvc-display-and-editor-templates.html) in MVC)
 
 #How a model should look like
-The models are simple [POCO](https://en.wikipedia.org/wiki/Plain_old_CLR_object) classes. Here are the types that should be used for different fields:
+The models are simple [POCO](https://en.wikipedia.org/wiki/Plain_old_CLR_object) classes. Here are the types that should be used for different field types:
 
 - [built-in types](https://msdn.microsoft.com/en-us/library/ya5y69ds.aspx) such as `string`, `decimal` and their nullable equivalents for simple fields like number or text.
 - `IEnumerable<KenticoCloud.Delivery.MultipleChoiceOption>` for multiple choice fields
