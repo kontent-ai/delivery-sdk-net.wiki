@@ -1,79 +1,122 @@
-Besides the basic content item retrieval method described in the [README](https://github.com/Kentico/delivery-sdk-net/blob/master/README.md) file,
+## Contents
+
+<!-- TOC -->
+
+1. [Contents](#contents)
+2. [Strongly-typed models](#strongly-typed-models)
+3. [Defining a model](#defining-a-model)
+    1. [Typing the properties](#typing-the-properties)
+        1. [Typing simple elements](#typing-simple-elements)
+        2. [Typing Modular content](#typing-modular-content)
+    2. [Naming the properties](#naming-the-properties)
+    3. [Examples](#examples)
+4. [Generating models](#generating-models)
+5. [Retrieving content items](#retrieving-content-items)
+    1. [Casting to strong types](#casting-to-strong-types)
+6. [Customizing the strong-type binding logic](#customizing-the-strong-type-binding-logic)
+    1. [Adding support for runtime type resolution](#adding-support-for-runtime-type-resolution)
+    2. [Customizing the property matching](#customizing-the-property-matching)
+    3. [Customizing the strong-type resolution mechanism](#customizing-the-strong-type-resolution-mechanism)
+
+<!-- /TOC -->
+
+## Strongly-typed models
+
+Besides the [basic methods](https://github.com/Kentico/delivery-sdk-net#basic-querying) for retrieving content items, the `DeliveryClient` supports fetching of strongly-typed models.
 
 ```csharp
+// Basic retrieval
 new DeliveryClient("975bf280-fd91-488c-994c-2f04416e5ee3")
 .GetItemAsync("article_about_coffee");
-```
 
-the `DeliveryClient` supports fetching of strongly-typed models in the following manner:
-
-```csharp
+// Strongly-typed model retrieval
 new DeliveryClient("975bf280-fd91-488c-994c-2f04416e5ee3")
 .GetItemAsync<Article>("article_about_coffee");
 ```
 
-This approach can be beneficial in terms of:
+This approach is beneficial for its:
+
 - type safety during compile-time
 - convenience of usage by a developer (`@Article.ArticleTitle` vs. `@Article.GetString("article_title")`)
 - support of type-dependent functionalities (such as [display templates](http://www.growingwiththeweb.com/2012/12/aspnet-mvc-display-and-editor-templates.html) in MVC)
 
-#How a model should look like
-The models are simple [POCO](https://en.wikipedia.org/wiki/Plain_old_CLR_object) classes. 
+## Defining a model
 
-## Typing the properties
-### Typing simple fields
-Here are the types that should be used for different field types:
+The models are simple [POCO](https://en.wikipedia.org/wiki/Plain_old_CLR_object) classes, which means they don't have any attached behavior or dependency on an external framework.
 
-- [built-in types](https://msdn.microsoft.com/en-us/library/ya5y69ds.aspx) such as `string`, `decimal` and their nullable equivalents for simple fields like [number or text](https://developer.kenticocloud.com/docs/content-structure).
-- `IEnumerable<KenticoCloud.Delivery.MultipleChoiceOption>` for multiple choice fields
-- `IEnumerable<KenticoCloud.Delivery.Asset>` for assets
-- `IEnumerable<KenticoCloud.Delivery.TaxonomyTerm>` for taxonomy
+### Typing the properties
 
-### Typing modular content fields
-For modular content fields use either `IEnumerable<T>` or any concrete implementation of `ICollection<T>`. `List<T>` or `HashSet<T>` will do just fine.
+#### Typing simple elements
 
-As the type parameter, you can supply:
-- a specific model type, e.g. `Article`. Use it in case the respective field doesn't and won't contain items of mixed content types.
-- `ContentItem` - Use it when the field can contain mixed content types and you don't need the type safety.
-- `object` - Use plain object in case the field contains mixed content types and you want the objects to be strongly-typed. For this to work, you have to supply an instance of a class implementing the `ICodeFirstTypeProvider` interface to `DeliveryClient.CodeFirstModelProvider.TypeProvider` as described later in the chapter about Customization.
+Here are the data types you can use for different content type elements:
 
-## Naming the properties
-By default, properties and content type fields are matched by their names. The system tries to convert the codename of a field to the [PascalCase](https://msdn.microsoft.com/en-us/library/x2dbyw72(v=vs.71).aspx). E.g. content type field with a codename "article_title" translates to a property called `ArticleTitle`.
-If you need, you can change the field name a property is bound to by enriching the property with the `Newtonsoft.Json.JsonPropertyAttribute`. E.g.:
+- [built-in types](https://msdn.microsoft.com/en-us/library/ya5y69ds.aspx) such as `string`, `decimal` and their nullable equivalents for simple elements like [Number or Text](https://developer.kenticocloud.com/docs/content-structure).
+- `IEnumerable<KenticoCloud.Delivery.MultipleChoiceOption>` for Multiple choice elements
+- `IEnumerable<KenticoCloud.Delivery.Asset>` for Assets
+- `IEnumerable<KenticoCloud.Delivery.TaxonomyTerm>` for Taxonomy
+
+#### Typing Modular content
+
+For Modular content elements, use either `IEnumerable<T>` or any concrete implementation of `ICollection<T>` such as `List<T>` or `HashSet<T>`.
+
+Depending on your scenario, use one of the following as the data type parameter:
+
+- Specific content type model (e.g., `Article`) &ndash; when the element contains content items based on a single content type.
+- `ContentItem` &ndash; when the element can contain mixed content types and you don't need type safety.
+- `object` &ndash; when the element contains mixed content types and you want the objects to be strongly-typed. See [Adding support for runtime type resolution](#adding-support-for-runtime-type-resolution) for more details.
+
+### Naming the properties
+
+By default, the model properties and content type elements are matched by codenames of the elements. The SDK tries to convert the element codenames to [PascalCase](https://msdn.microsoft.com/en-us/library/x2dbyw72(v=vs.71)). For example, a content type element with the codename of `article_title` translates to a property called `ArticleTitle`.
+
+If you need to change the codename of an element the property is bound to, you can enrich the property with the `Newtonsoft.Json.JsonPropertyAttribute` attribute.
 
 ```csharp
 [JsonProperty("text_field")]
 public string ArticleTitle { get; set; }
 ```
 
-##Examples
-You can find sample models at https://github.com/Kentico/delivery-sdk-net/tree/master/KenticoCloud.Delivery.Tests/Models
+### Examples
 
-#Generating models
-:information_source: You can save some time by generate models for your project using the [generator utility](https://github.com/Kentico/cloud-generators-net).
+You can find sample models at <https://github.com/Kentico/delivery-sdk-net/tree/master/KenticoCloud.Delivery.Tests/Models>
 
-#Retrieving content items
-Both `GetItemAsync` and `GetItemsAsync` have their corresponding generic overloads `GetItemAsync<T>` and `GetItemsAsync<T>`. The parameters are the same as for the non-generic variants. The only difference is that you have to specify the type `<T>`.
-The type parameter `<T>` represents the type of the model you want to load with data. You can either:
-- specify the type directly (e.g. `GetItemAsync<Article>`)
-- or pass the type of object: `GetItemAsync<object>` if you don't know what the type will be and you want the system to resolve it during the runtime. For this to work, you have to supply an instance of a class implementing the `ICodeFirstTypeProvider` interface to `DeliveryClient.CodeFirstModelProvider.TypeProvider` as described later in the chapter about Customization.
+## Generating models
 
-#Casting to strong types
+:information_source: You can save time by generating content type models for your project using the [Kentico Cloud .NET code generator](https://github.com/Kentico/cloud-generators-net) utility.
+
+## Retrieving content items
+
+Both the `GetItemAsync` and `GetItemsAsync` methods have their corresponding generic overloads, `GetItemAsync<T>` and `GetItemsAsync<T>`. The parameters are the same as for the non-generic variants. The only difference is that you have to specify the type parameter `<T>`.
+
+You can either specify the type directly (e.g., `GetItemAsync<Article>`) or pass the type as the `object` class (e.g., `GetItemAsync<object>`). Use the second approach if you don't know what the  lets the SDK resolve it during runtime.
+
+This parameter represents the model you want to load. You can specify the parameter in two ways:
+
+- by using a content type model, for example `GetItemAsync<Article>`
+- by passing the [`object`](https://msdn.microsoft.com/en-us/library/system.object(v=vs.110)) class, for example, `GetItemAsync<object>`
+
+Use the second approach if you don't know what the content type will be and you want the application to resolve it during runtime. See [Adding support for runtime type resolution](#adding-support-for-runtime-type-resolution) for more details.
+
+### Casting to strong types
+
 Note that it's possible to cast `ContentItem` and `DeliveryItemResponse` to strongly-typed equivalents by calling `.CastTo<T>()`.
 
-#Customizing the strong-type binding logic
+## Customizing the strong-type binding logic
 
-## Adding support for runtime type resolution
-As mentioned above, the `DeliveryClient` supports runtime type resolution. This means that instead of explicitly specifying the type in the model or when calling `GetItemAsync<>` you can pass [`object`](https://msdn.microsoft.com/en-us/library/system.object(v=vs.110).aspx) and the type will be resolved dynamically during the runtime.
+### Adding support for runtime type resolution
+
+The `DeliveryClient` supports runtime type resolution. This means you can pass the [`object`](https://msdn.microsoft.com/en-us/library/system.object(v=vs.110)) class instead of explicitly specifying the data type in the model or when calling the `GetItemAsync<>` method. The data type will be resolved dynamically during the runtime.
+
+For example:
 
 ```csharp
 object model = await client.GetItemAsync<object>(...);
 Type type = model.Item.GetType(); // type will be e.g. 'Article'
 ```
 
-To make this work the system needs to know the mappings between the content types and your models. 
+For this to work, the SDK needs to know the mappings between the content types and your models.
 
-If you want to support the runtime type resolution you have to implement the [`KenticoCloud.Delivery.ICodeFirstTypeProvider`](https://github.com/Kentico/delivery-sdk-net/blob/master/KenticoCloud.Delivery/CodeFirst/ICodeFirstTypeProvider.cs) interface. And pass it to the `DeliveryClient`. E.g.
+If you want to use the runtime type resolution in your application, you need to implement the [`KenticoCloud.Delivery.ICodeFirstTypeProvider`](https://github.com/Kentico/delivery-sdk-net/blob/master/KenticoCloud.Delivery/CodeFirst/ICodeFirstTypeProvider.cs) interface.
 
 ```csharp
 public class CustomTypeProvider : ICodeFirstTypeProvider
@@ -95,13 +138,16 @@ public class CustomTypeProvider : ICodeFirstTypeProvider
 }
 ```
 
+And pass it to the `DeliveryClient`.
+
 ```csharp
 DeliveryClient client = new DeliveryClient(...);
 client.CodeFirstModelProvider.TypeProvider  = new CustomTypeProvider();
 ```
 
-## Customizing the property matching
-If you want to customize how content type fields and model's properties are matched you need to implement the [`KenticoCloud.Delivery.ICodeFirstPropertyMapper`](https://github.com/Kentico/delivery-sdk-net/blob/master/KenticoCloud.Delivery/CodeFirst/ICodeFirstPropertyMapper.cs) interface. E.g.:
+### Customizing the property matching
+
+If you want to customize the way content type elements and model's properties are matched, you need to implement the [`KenticoCloud.Delivery.ICodeFirstPropertyMapper`](https://github.com/Kentico/delivery-sdk-net/blob/master/KenticoCloud.Delivery/CodeFirst/ICodeFirstPropertyMapper.cs) interface.
 
 ```csharp
 public class CustomPropertyMapper : ICodeFirstPropertyMapper
@@ -114,10 +160,19 @@ public class CustomPropertyMapper : ICodeFirstPropertyMapper
 }
 ```
 
+And pass it to the `DeliveryClient`.
+
 ```csharp
 DeliveryClient client = new DeliveryClient(...);
 client.CodeFirstModelProvider.PropertyMapper = new CustomPropertyMapper();
 ```
-## Customizing the whole strong-type resolution mechanism
-If you wish to replace the whole mechanism you'll have to implement the [`KenticoCloud.Delivery.ICodeFirstModelProvider`](https://github.com/Kentico/delivery-sdk-net/blob/master/KenticoCloud.Delivery/CodeFirst/ICodeFirstModelProvider.cs) interface. On top of `ICodeFirstTypeProvider` and `ICodeFirstPropertyMapper` (described above), it contains only one extra member:
-- `T GetContentItemModel<T>(JToken item, JToken modularContent);` - your job is to create an instance of `<T>` by utilizing data in the `item` and `modularContent` properties.
+
+### Customizing the strong-type resolution mechanism
+
+If you wish to replace the whole mechanism, you will need to implement the [`KenticoCloud.Delivery.ICodeFirstModelProvider`](https://github.com/Kentico/delivery-sdk-net/blob/master/KenticoCloud.Delivery/CodeFirst/ICodeFirstModelProvider.cs) interface. In addition to the `ICodeFirstTypeProvider` and `ICodeFirstPropertyMapper` interfaces, it contains only one extra member:
+
+```csharp
+T GetContentItemModel<T>(JToken item, JToken modularContent);
+```
+
+Your task is to create an instance of `<T>` by utilizing the data in the `item` and `modularContent` properties.
