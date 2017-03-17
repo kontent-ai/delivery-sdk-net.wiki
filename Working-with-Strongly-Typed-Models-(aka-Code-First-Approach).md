@@ -2,18 +2,17 @@
 
 <!-- TOC -->
 
-1. [Contents](#contents)
-2. [Strongly-typed models](#strongly-typed-models)
-3. [Defining a model](#defining-a-model)
+1. [Strongly-typed models](#strongly-typed-models)
+2. [Defining a model](#defining-a-model)
     1. [Typing the properties](#typing-the-properties)
         1. [Typing simple elements](#typing-simple-elements)
         2. [Typing Modular content](#typing-modular-content)
     2. [Naming the properties](#naming-the-properties)
     3. [Examples](#examples)
-4. [Generating models](#generating-models)
-5. [Retrieving content items](#retrieving-content-items)
+3. [Generating models](#generating-models)
+4. [Retrieving content items](#retrieving-content-items)
     1. [Casting to strong types](#casting-to-strong-types)
-6. [Customizing the strong-type binding logic](#customizing-the-strong-type-binding-logic)
+5. [Customizing the strong-type binding logic](#customizing-the-strong-type-binding-logic)
     1. [Adding support for runtime type resolution](#adding-support-for-runtime-type-resolution)
     2. [Customizing the property matching](#customizing-the-property-matching)
     3. [Customizing the strong-type resolution mechanism](#customizing-the-strong-type-resolution-mechanism)
