@@ -144,6 +144,9 @@ DeliveryClient client = new DeliveryClient(...);
 client.CodeFirstModelProvider.TypeProvider  = new CustomTypeProvider();
 ```
 
+#### Generating custom type providers
+Similarly to models, you can generate implementations of `ICodeFirstTypeProvider` using the [.NET code generator tool](https://github.com/Kentico/cloud-generators-net) by using the `--withtypeprovider` parameter.
+
 ### Customizing the property matching
 
 If you want to customize the way content type elements and model's properties are matched, you need to implement the [`KenticoCloud.Delivery.ICodeFirstPropertyMapper`](https://github.com/Kentico/delivery-sdk-net/blob/master/KenticoCloud.Delivery/CodeFirst/ICodeFirstPropertyMapper.cs) interface.
