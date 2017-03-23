@@ -14,6 +14,7 @@
     1. [Casting to strong types](#casting-to-strong-types)
 5. [Customizing the strong-type binding logic](#customizing-the-strong-type-binding-logic)
     1. [Adding support for runtime type resolution](#adding-support-for-runtime-type-resolution)
+        1. [Generating custom type providers](#generating-custom-type-providers)
     2. [Customizing the property matching](#customizing-the-property-matching)
     3. [Customizing the strong-type resolution mechanism](#customizing-the-strong-type-resolution-mechanism)
 
