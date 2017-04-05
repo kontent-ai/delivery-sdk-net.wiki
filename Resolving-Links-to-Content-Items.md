@@ -45,7 +45,7 @@ public class CustomContentLinkUrlResolver : IContentLinkUrlResolver
     {
         // Resolves URLs to content items based on the 'accessory' content type
         if (link.Target.ContentTypeCodename == "accessory") {
-            return $"/accessories/{link.Target.UrlSlug}";
+            return $"/accessories/{link.UrlSlug}";
         }
 
         // TODO: Add the rest of the resolver logic
