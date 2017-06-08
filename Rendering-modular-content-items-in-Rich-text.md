@@ -3,7 +3,7 @@
 <!-- TOC -->
 
 1. [Modular content in Rich text](#modular-content-in-rich-text)
-2. [Defining a model](#define-a-content-type-model)
+2. [Defining a model](#defining-a-content-type-model)
 3. [Implementing a resolver](#implementing-a-resolver)
 4. [Registering a resolver](#registering-a-resolver)
 5. [Retrieving Rich text content](#retrieving-rich-text-content)
@@ -31,7 +31,7 @@ To display the content item in the rich text on your website, you need to define
 
 For example, let's say you want to add youtube videos to your article. You would have a content type *Youtube video* with a single text element *Video ID*. 
 
-## Define a content type model
+## Defining a content type model
 
 First, you need to define a strongly typed model of the *Youtube Video* content type. For more information about models, see [Working with strongly typed models](https://github.com/Kentico/delivery-sdk-net/wiki/Working-with-Strongly-Typed-Models-(aka-Code-First-Approach)).
 
