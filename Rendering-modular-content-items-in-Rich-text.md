@@ -1,0 +1,110 @@
+## Contents
+
+<!-- TOC -->
+
+1. [Modular content in Rich text](#modular-content-in-rich-text)
+2. [Defining a model](#define-a-content-type-model)
+3. [Implementing a resolver](#implementing-a-resolver)
+4. [Registering a resolver](#registering-a-resolver)
+5. [Retrieving Rich text content](#retrieving-rich-text-content)
+
+<!-- /TOC -->
+
+## Modular content in Rich text
+
+[Rich text elements](http://help.kenticocloud.com/authoring-experience-and-collaboration/creating-content/authoring-content-in-the-rich-text-editor#adding-modular-content) in Kentico Cloud can contain other content items included as modular content. For example, if you write a blog, you might want to insert a video or a testimonial to a specific place in your article.
+
+Without adjusting your project, any modular content in a Rich text element will resolve to an empty object reference that is not rendered on the page.
+
+```html
+<object type="application/kenticocloud" data-type="item" data-codename="donate_with_us"></object>
+```
+
+
+
+To display the content item in the rich text on your website, you need to define exactly how it should be rendered by completing these steps:
+
+1. Define a model for the content type of the item 
+2. Implement an inline content item resolver
+3. Register the resolver within the `DeliveryClient` instance
+4. Retrieve content of a Rich text element
+
+For example, let's say you want to add youtube videos to your article. You would have a content type *Youtube video* with a single text element *Video ID*. 
+
+## Define a content type model
+
+First, you need to define a strongly typed model of the *Youtube Video* content type. For more information about models, see [Working with strongly typed models](https://github.com/Kentico/delivery-sdk-net/wiki/Working-with-Strongly-Typed-Models-(aka-Code-First-Approach)).
+
+```csharp
+namespace DancingGoat.Models.ContentTypes
+{
+    public class YoutubeVideo
+    {
+        public string VideoId { get; set; }
+    }
+} 
+```
+
+You will also want to register your new model in your implementation of the [ICodeFirstTypeProvider](https://github.com/Kentico/delivery-sdk-net/blob/5ff50e1de8378a91a34ec3593d0ae3f2e085f047/KenticoCloud.Delivery/CodeFirst/ICodeFirstTypeProvider.cs) interface. See an example in our [sample application](https://github.com/Kentico/cloud-sample-app-net/blob/CMP-290_-_support_for_richtext_content_items/DancingGoat/Models/ContentTypes/CustomTypeProvider.cs).
+
+```csharp
+      ...
+      case "youtube_video":
+          return typeof(YoutubeVideo);
+      ...
+```
+
+
+## Implementing a resolver
+
+Your resolver must implement the `IInlineContentItemsResolver` interface, which defines a single method  for resolving modular content items to HTML, `Resolve()`.
+
+```csharp
+// Sample resolver implementation
+public class YoutubeVideoResolver : IInlineContentItemsResolver<YoutubeVideo>
+    {
+        public string Resolve(ResolvedContentItemData<YoutubeVideo> data)
+        {
+            return
+                $"<div><iframe type=\"text/html\" width=\"1000\" height=\"385\" style=\"display:block; margin: auto; margin-top:30px ; margin-bottom: 30px\" src=\"https://www.youtube.com/embed/{data.Item.VideoId}?autoplay=1\" frameborder=\"0\"></iframe></div>";
+        }
+    }
+```
+
+If the resolver or the content item itself is not available, the reference is replaced by an empty string (in a live environment) or an appropriate error message (in a preview environment).
+
+When are content items available?
+
+* For live environment, a content item is available when published, and unavailable when deleted or unpublished.
+* For preview environment, a content item is available when it exists in the project inventory, and unavailable when deleted.
+
+
+## Registering a resolver
+
+Once you implement the resolver, you need to register it in the `DeliveryClient`.
+
+```csharp
+// Instantiate the Delivery Client
+DeliveryClient client = new DeliveryClient("975bf280-fd91-488c-994c-2f04416e5ee3");
+// Register inline content item resolver
+client.InlineContentItemsProcessor.RegisterTypeResolver(new YoutubeVideoResolver());
+```
+
+## Retrieving Rich text content
+
+Now, you can resolve inline content items in Rich text elements by using the `GetString` method on the `ContentItem` object.
+
+```csharp
+// Retrieves the 'aeropress' content item
+DeliveryItemResponse response = await client.GetItemAsync("aeropress");
+ContentItem item = response.Item;
+
+// Retrieves text from the 'long_description' Rich text element
+string description = item.GetString("long_description");
+```
+
+The HTML output of our content item resolver is now included in the Rich text and rendered on the page.
+
+```html
+<div><iframe type=\"text/html\" width=\"1000\" height=\"385\" style=\"display:block; margin: auto; margin-top:30px ; margin-bottom: 30px\" src=\"https://www.youtube.com/embed/wZZ7oFKsKzY?autoplay=1\" frameborder=\"0\"></iframe></div>
+```
