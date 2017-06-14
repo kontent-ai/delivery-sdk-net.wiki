@@ -120,7 +120,7 @@ Now, when you retrieve content of a Rich text element via a strongly typed prope
 ```csharp
 // Retrieves the 'Coffee beverages explained' article
 DeliveryItemResponse response = await client.GetItemAsync<Article>("coffee_beverages_explained");
-ContentItem article = response.Item;
+Article article = response.Item;
 
 // Retrieves text from the 'body_copy' Rich text element
 string articleBody = article.BodyCopy;
