@@ -3,10 +3,11 @@
 <!-- TOC -->
 
 1. [Modular content in Rich text](#modular-content-in-rich-text)
-2. [Defining a model](#defining-a-content-type-model)
-3. [Implementing a resolver](#implementing-a-resolver)
-4. [Registering a resolver](#registering-a-resolver)
-5. [Retrieving Rich text content](#retrieving-rich-text-content)
+1. [Defining a model](#defining-a-content-type-model)
+1. [Implementing a resolver](#implementing-a-resolver)
+1. [Registering a resolver](#registering-a-resolver)
+    1. [Custom default resolver](#custom-default-resolver)
+1. [Retrieving Rich text content](#retrieving-rich-text-content)
 
 <!-- /TOC -->
 
@@ -14,13 +15,11 @@
 
 [Rich text elements](http://help.kenticocloud.com/authoring-experience-and-collaboration/creating-content/authoring-content-in-the-rich-text-editor#adding-modular-content) in Kentico Cloud can contain other content items included as modular content. For example, if you write a blog, you might want to insert a video or a testimonial to a specific place in your article.
 
-Without adjusting your project, any modular content in a Rich text element will resolve to an empty object reference that is not rendered on the page.
+Without adjusting your application, any modular content in a Rich text element will resolve to an empty object reference that is not rendered on the page.
 
 ```html
 <object type="application/kenticocloud" data-type="item" data-codename="donate_with_us"></object>
 ```
-
-
 
 To display the content item in the rich text on your website, you need to define exactly how it should be rendered by completing these steps:
 
@@ -29,7 +28,7 @@ To display the content item in the rich text on your website, you need to define
 3. Register the resolver within the `DeliveryClient` instance
 4. Retrieve content of a Rich text element
 
-For example, let's say you want to add youtube videos to your article. You would have a content type *Youtube video* with a single text element *Video ID*. 
+For example, let's say you want to add youtube videos to your article. You would need a content type *Youtube video* with a single Text element for the *Video ID*.
 
 ## Defining a content type model
 
@@ -42,7 +41,7 @@ namespace DancingGoat.Models.ContentTypes
     {
         public string VideoId { get; set; }
     }
-} 
+}
 ```
 
 You will also want to register your new model in your implementation of the [ICodeFirstTypeProvider](https://github.com/Kentico/delivery-sdk-net/blob/5ff50e1de8378a91a34ec3593d0ae3f2e085f047/KenticoCloud.Delivery/CodeFirst/ICodeFirstTypeProvider.cs) interface. See an example in our [sample application](https://github.com/Kentico/cloud-sample-app-net/blob/CMP-290_-_support_for_richtext_content_items/DancingGoat/Models/ContentTypes/CustomTypeProvider.cs).
@@ -54,10 +53,11 @@ You will also want to register your new model in your implementation of the [ICo
       ...
 ```
 
+ > **Tip**: To save time, you can use the [Kentico Cloud .NET code generator](https://github.com/Kentico/cloud-generators-net) and have the strongly typed models of your project's content types generated for you.
 
 ## Implementing a resolver
 
-Your resolver must implement the `IInlineContentItemsResolver` interface, which defines a single method  for resolving modular content items to HTML, `Resolve()`.
+Your resolver must implement the `IInlineContentItemsResolver` interface, which defines the `Resolve()` method for resolving modular content items to HTML markup.
 
 ```csharp
 // Sample resolver implementation
@@ -66,7 +66,7 @@ public class YoutubeVideoResolver : IInlineContentItemsResolver<YoutubeVideo>
         public string Resolve(ResolvedContentItemData<YoutubeVideo> data)
         {
             return
-                $"<div><iframe type=\"text/html\" width=\"1000\" height=\"385\" style=\"display:block; margin: auto; margin-top:30px ; margin-bottom: 30px\" src=\"https://www.youtube.com/embed/{data.Item.VideoId}?autoplay=1\" frameborder=\"0\"></iframe></div>";
+                $"<div><iframe type=\"text/html\" width=\"640\" height=\"385\" style=\"display:block; margin: auto; margin-top:30px ; margin-bottom: 30px\" src=\"https://www.youtube.com/embed/{data.Item.VideoId}?autoplay=1\" frameborder=\"0\"></iframe></div>";
         }
     }
 ```
@@ -78,21 +78,41 @@ When are content items available?
 * For live environment, a content item is available when published, and unavailable when deleted or unpublished.
 * For preview environment, a content item is available when it exists in the project inventory, and unavailable when deleted.
 
-
 ## Registering a resolver
 
 Once you implement the resolver, you need to register it in the `DeliveryClient`.
 
 ```csharp
-// Instantiate the Delivery Client
+// Instantiates the Delivery Client
 DeliveryClient client = new DeliveryClient("975bf280-fd91-488c-994c-2f04416e5ee3");
-// Register inline content item resolver
+
+// Registers inline content item resolver
 client.InlineContentItemsProcessor.RegisterTypeResolver(new YoutubeVideoResolver());
+```
+
+### Custom default resolver
+
+If you need to customize the application behavior for cases when no resolver exists for the type of modular content, you need to implement a resolver for the `object` type and register it as the default resolver.
+
+```csharp
+// Sample default resolver
+public class MyDefaultResolver : IInlineContentItemsResolver<object>
+{
+    public string Resolve(ResolvedContentItemData<object> data)
+    {
+            return "Content not available.";
+    }
+}
+
+...
+
+// Registers a custom resolver as the default resolver
+client.InlineContentItemsProcessor.DefaultResolver = new MyDefaultResolver();
 ```
 
 ## Retrieving Rich text content
 
-Now, you can resolve inline content items in Rich text elements by using the `GetString` method on the `ContentItem` object.
+Now you can resolve inline content items in Rich text elements by using the `GetString` method on the `ContentItem` object.
 
 ```csharp
 // Retrieves the 'aeropress' content item
@@ -106,5 +126,5 @@ string description = item.GetString("long_description");
 The HTML output of our content item resolver is now included in the Rich text and rendered on the page.
 
 ```html
-<div><iframe type=\"text/html\" width=\"1000\" height=\"385\" style=\"display:block; margin: auto; margin-top:30px ; margin-bottom: 30px\" src=\"https://www.youtube.com/embed/wZZ7oFKsKzY?autoplay=1\" frameborder=\"0\"></iframe></div>
+<div><iframe type=\"text/html\" width=\"640\" height=\"385\" style=\"display:block; margin: auto; margin-top:30px ; margin-bottom: 30px\" src=\"https://www.youtube.com/embed/wZZ7oFKsKzY?autoplay=1\" frameborder=\"0\"></iframe></div>
 ```
