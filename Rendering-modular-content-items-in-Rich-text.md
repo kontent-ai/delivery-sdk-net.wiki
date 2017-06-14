@@ -32,7 +32,7 @@ For example, let's say you want to add youtube videos to your article. You would
 
 ## Defining a content type model
 
-First, you need to define a strongly typed model of the *Youtube Video* content type. For more information about models, see [Working with strongly typed models](https://github.com/Kentico/delivery-sdk-net/wiki/Working-with-Strongly-Typed-Models-(aka-Code-First-Approach)).
+First, you need to define a strongly typed model of the *Youtube video* content type. For more information about models, see [Working with strongly typed models](https://github.com/Kentico/delivery-sdk-net/wiki/Working-with-Strongly-Typed-Models-(aka-Code-First-Approach)).
 
 ```csharp
 namespace DancingGoat.Models.ContentTypes
@@ -86,8 +86,11 @@ Once you implement the resolver, you need to register it in the `DeliveryClient`
 // Instantiates the Delivery Client
 DeliveryClient client = new DeliveryClient("975bf280-fd91-488c-994c-2f04416e5ee3");
 
-// Registers inline content item resolver
+// Registers inline content item resolver for the 'Youtube video' type
 client.InlineContentItemsProcessor.RegisterTypeResolver(new YoutubeVideoResolver());
+
+// Registers strongly typed models
+client.CodeFirstModelProvider.TypeProvider = new CustomTypeProvider();
 ```
 
 ### Custom default resolver
@@ -112,18 +115,18 @@ client.InlineContentItemsProcessor.DefaultResolver = new MyDefaultResolver();
 
 ## Retrieving Rich text content
 
-Now you can resolve inline content items in Rich text elements by using the `GetString` method on the `ContentItem` object.
+Now, when you retrieve content of a Rich text element via a strongly typed property, content modules based on the *Youtube video* type will be resolved correctly.
 
 ```csharp
-// Retrieves the 'aeropress' content item
-DeliveryItemResponse response = await client.GetItemAsync("aeropress");
-ContentItem item = response.Item;
+// Retrieves the 'Coffee beverages explained' article
+DeliveryItemResponse response = await client.GetItemAsync<Article>("coffee_beverages_explained");
+ContentItem article = response.Item;
 
-// Retrieves text from the 'long_description' Rich text element
-string description = item.GetString("long_description");
+// Retrieves text from the 'body_copy' Rich text element
+string articleBody = article.BodyCopy;
 ```
 
-The HTML output of our content item resolver is now included in the Rich text and rendered on the page.
+The HTML output of our content item resolver is now included in the Rich text.
 
 ```html
 <div><iframe type=\"text/html\" width=\"640\" height=\"385\" style=\"display:block; margin: auto; margin-top:30px ; margin-bottom: 30px\" src=\"https://www.youtube.com/embed/wZZ7oFKsKzY?autoplay=1\" frameborder=\"0\"></iframe></div>
