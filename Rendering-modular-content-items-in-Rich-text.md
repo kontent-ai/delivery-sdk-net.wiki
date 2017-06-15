@@ -83,6 +83,11 @@ When are content items available?
 Once you implement the resolver, you need to register it in the `DeliveryClient`.
 
 ```csharp
+using KenticoCloud.Delivery;
+using KenticoCloud.Delivery.InlineContentItems;
+
+...
+
 // Instantiates the Delivery Client
 DeliveryClient client = new DeliveryClient("975bf280-fd91-488c-994c-2f04416e5ee3");
 
