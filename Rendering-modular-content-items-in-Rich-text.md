@@ -44,7 +44,7 @@ namespace DancingGoat.Models.ContentTypes
 }
 ```
 
-You will also want to register your new model in your implementation of the [ICodeFirstTypeProvider](https://github.com/Kentico/delivery-sdk-net/blob/5ff50e1de8378a91a34ec3593d0ae3f2e085f047/KenticoCloud.Delivery/CodeFirst/ICodeFirstTypeProvider.cs) interface. See an example in our [sample application](https://github.com/Kentico/cloud-sample-app-net/blob/CMP-290_-_support_for_richtext_content_items/DancingGoat/Models/ContentTypes/CustomTypeProvider.cs).
+You will also want to register your new model in your implementation of the [ICodeFirstTypeProvider](https://github.com/Kentico/delivery-sdk-net/blob/5ff50e1de8378a91a34ec3593d0ae3f2e085f047/KenticoCloud.Delivery/CodeFirst/ICodeFirstTypeProvider.cs) interface. See an example in our [sample application](https://github.com/Kentico/cloud-sample-app-net/blob/master/DancingGoat/Models/ContentTypes/CustomTypeProvider.cs).
 
 ```csharp
       ...
