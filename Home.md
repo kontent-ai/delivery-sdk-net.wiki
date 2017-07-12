@@ -2,6 +2,6 @@ Welcome to the Kentico Cloud Delivery .NET SDK documentation.
 
 ## Table of Contents
 
-* [Resolving links to content items](Resolving-Links-to-Content-Items)
+* [Resolving links to content items](Resolving-links-to-content-ttems)
 * [Rendering modular content items in Rich text elements](Rendering-modular-content-items-in-Rich-text)
-* [Working with Strongly Typed Models (aka Code First Approach)](Working-with-Strongly-Typed-Models-(aka-Code-First-Approach))
+* [Working with strongly typed models (aka Code First approach)](Working-with-strongly-typed-models-(aka-Code-First-approach))
