@@ -1,4 +1,4 @@
-To create new `DeliveryClient` instance you need to pass [`DeliveryOptions`](https://github.com/Kentico/delivery-sdk-net/blob/master/KenticoCloud.Delivery/Configuration/DeliveryOptions%20.cs) object to its constructor, which contains configuration properties.
+To create a new `DeliveryClient` instance you need to pass [`DeliveryOptions`](https://github.com/Kentico/delivery-sdk-net/blob/master/KenticoCloud.Delivery/Configuration/DeliveryOptions%20.cs) object to its constructor, which contains configuration properties.
 
 You can do it manually, but a better approach would be to use [ASP.NET Core Configuration API](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/configuration). 
 
