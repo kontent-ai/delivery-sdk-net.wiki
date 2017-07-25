@@ -1,6 +1,6 @@
-To create a new `DeliveryClient` instance you need to pass [`DeliveryOptions`](https://github.com/Kentico/delivery-sdk-net/blob/master/KenticoCloud.Delivery/Configuration/DeliveryOptions%20.cs) object to its constructor, which contains configuration properties.
+To create a new `DeliveryClient` instance you need to pass a [`DeliveryOptions`](https://github.com/Kentico/delivery-sdk-net/blob/master/KenticoCloud.Delivery/Configuration/DeliveryOptions%20.cs) object to its constructor.
 
-You can do it manually, but a better approach would be to use [ASP.NET Core Configuration API](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/configuration). 
+You can do it manually, but a better approach would be to use the [ASP.NET Core Configuration API](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/configuration). 
 
 
 First of all, you need to create or extend an existing *appsettings.json* file. The properties should match the `DeliveryOptions` class.
@@ -37,7 +37,7 @@ public class Startup
         services.AddOptions();
         services.Configure<DeliveryOptions>(Configuration);
         
-        // We use DI to create the singleton instance of IDeliveryClient, which will be using IOptions<DeliveryOptions>
+        // Use DI to create a singleton instance of IDeliveryClient which will be using IOptions<DeliveryOptions>
         services.AddSingleton<IDeliveryClient, DeliveryClient>();
     }
 }
