@@ -3,8 +3,8 @@ Welcome to the Kentico Cloud Delivery .NET SDK documentation.
 ## Table of Contents
 
 * **Configuration**
-** [Using the ASP.NET Core Configuration API and DI to Instantiate the DeliveryClient](Using-the-ASP.NET-Core-Configuration-API-and-DI-to-Instantiate-the-DeliveryClient)
-** [Loading DeliveryClient settings from web.config](Loading-DeliveryClient-settings-from-web.config)
+  * [Using the ASP.NET Core Configuration API and DI to Instantiate the DeliveryClient](Using-the-ASP.NET-Core-Configuration-API-and-DI-to-Instantiate-the-DeliveryClient)
+  * [Loading DeliveryClient settings from web.config](Loading-DeliveryClient-settings-from-web.config)
 * [Resolving links to content items](Resolving-links-to-content-ttems)
 * [Rendering modular content items in Rich text elements](Rendering-modular-content-items-in-Rich-text)
 * [Working with strongly typed models (aka Code First approach)](Working-with-strongly-typed-models-(aka-Code-First-approach))
