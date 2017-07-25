@@ -1,6 +1,4 @@
-## Web.config
-
-When you use the *web.config* file, you can use the `ConfigurationManagerProvider` to access the settings. 
+When you want to use the *web.config* file to set up the `DeliveryClient`, you can take advantage of the `ConfigurationManagerProvider` which makes it easy to access the settings.
 
 
 ```xml
