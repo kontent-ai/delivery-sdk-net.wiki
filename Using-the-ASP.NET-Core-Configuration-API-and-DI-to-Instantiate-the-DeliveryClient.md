@@ -1,6 +1,7 @@
+# Basic usage
 To create a new `DeliveryClient` instance you have the option of passing a [`DeliveryOptions`](https://github.com/Kentico/delivery-sdk-net/blob/master/KenticoCloud.Delivery/Configuration/DeliveryOptions%20.cs) object to its constructor.
 
-You can do it manually, but a better approach would be to use the [ASP.NET Core Configuration API](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/configuration). 
+You can do it manually, but a better approach would be to use the Dependency Injection. The `DeliveryClient` supports any IoC Container. Here's an example of usage with the [standard .NET Core container](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/dependency-injection) and [ASP.NET Core Configuration API](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/configuration).
 
 
 First of all, you need to create or extend the *appsettings.json* file. The properties should match the `DeliveryOptions` class.
@@ -57,3 +58,12 @@ public class HomeController : Controller
     }
 }
 ```
+
+# Advanced usage
+The new DI-enabled constructor of the `DeliveryClient` has the following signature:
+
+`public DeliveryClient(IOptions<DeliveryOptions> deliveryOptions, IContentLinkUrlResolver contentLinkUrlResolver = null, IInlineContentItemsProcessor contentItemsProcessor = null, ICodeFirstModelProvider codeFirstModelProvider = null)`
+
+It means that you can inject not only `IOptions` but also other 
+
+https://github.com/Kentico/delivery-sdk-net/blob/master/KenticoCloud.Delivery.Tests/DependencyInjectionTests.cs
