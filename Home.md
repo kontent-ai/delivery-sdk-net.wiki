@@ -9,3 +9,5 @@ Welcome to the Kentico Cloud Delivery .NET SDK documentation.
 * [Rendering modular content items in Rich text elements](Rendering-modular-content-items-in-Rich-text)
 * [Working with strongly typed models (aka Code First approach)](Working-with-strongly-typed-models-(aka-Code-First-approach))
   * [Support for custom types in models via "Value Converters"](Support-for-custom-types-in-models-via-"Value-Converters")
+* **Unit testing**
+  * [Faking responses](Faking-responses)
