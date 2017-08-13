@@ -64,6 +64,4 @@ The new DI-enabled constructor of the `DeliveryClient` has the following signatu
 
 `public DeliveryClient(IOptions<DeliveryOptions> deliveryOptions, IContentLinkUrlResolver contentLinkUrlResolver = null, IInlineContentItemsProcessor contentItemsProcessor = null, ICodeFirstModelProvider codeFirstModelProvider = null)`
 
-It means that you can inject not only `IOptions` but also other 
-
-https://github.com/Kentico/delivery-sdk-net/blob/master/KenticoCloud.Delivery.Tests/DependencyInjectionTests.cs
+It means that you can not only inject `IOptions` but also replace core [parts](https://github.com/Kentico/delivery-sdk-net/blob/master/KenticoCloud.Delivery.Tests/DependencyInjectionTests.cs) of the SDKs engine.
