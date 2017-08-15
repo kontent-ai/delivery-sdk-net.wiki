@@ -1,8 +1,8 @@
-# Basic usage
-To create a new `DeliveryClient` instance you have the option of passing a [`DeliveryOptions`](https://github.com/Kentico/delivery-sdk-net/blob/master/KenticoCloud.Delivery/Configuration/DeliveryOptions%20.cs) object to its constructor.
+## Basic usage
 
-You can do it manually, but a better approach would be to use the Dependency Injection. The `DeliveryClient` supports any IoC Container. Here's an example of usage with the [standard .NET Core container](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/dependency-injection) and [ASP.NET Core Configuration API](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/configuration).
+To create a new `DeliveryClient` instance, you have the option of passing a [`DeliveryOptions`](https://github.com/Kentico/delivery-sdk-net/blob/master/KenticoCloud.Delivery/Configuration/DeliveryOptions%20.cs) object to its constructor manually.
 
+A better approach would be to use Dependency Injection. The `DeliveryClient` supports any IoC Container. Here's an example of usage with the [standard .NET Core container](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/dependency-injection) and [ASP.NET Core Configuration API](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/configuration).
 
 First of all, you need to create or extend the *appsettings.json* file. The properties should match the `DeliveryOptions` class.
 
@@ -12,12 +12,12 @@ First of all, you need to create or extend the *appsettings.json* file. The prop
     "PreviewEndpoint": "<PreviewEndpoint_Value>",
     "ProjectId": "<ProjectId_Value>",
     "PreviewApiKey": "<PreviewApiKey_Value>",
-    "UsePreviewApi": "true"
+    "UsePreviewApi": "true",
+    "WaitForLoadingNewContent": "true"
 }
 ```
 
-
-Then you have to bind the configuration file to `DeliveryOptions` object and configure Dependency Injection to automatically inject `IOptions<DeliveryOptions>`.
+Then, you have to bind the configuration file to the `DeliveryOptions` object and configure Dependency Injection to automatically inject the `IOptions<DeliveryOptions>` interface.
 
 ```csharp
 public class Startup
@@ -44,7 +44,6 @@ public class Startup
 }
 ```
 
-
 That's all. Now you can easily use the injected `DeliveryClient` object which uses `DeliveryOptions` internally.
 
 ```csharp
@@ -59,9 +58,12 @@ public class HomeController : Controller
 }
 ```
 
-# Advanced usage
-The new DI-enabled constructor of the `DeliveryClient` has the following signature:
+## Advanced usage
 
-`public DeliveryClient(IOptions<DeliveryOptions> deliveryOptions, IContentLinkUrlResolver contentLinkUrlResolver = null, IInlineContentItemsProcessor contentItemsProcessor = null, ICodeFirstModelProvider codeFirstModelProvider = null)`
+The new DI-enabled constructor of the `DeliveryClient` class has the following signature:
 
-It means that you can not only inject `IOptions` but also replace core [parts](https://github.com/Kentico/delivery-sdk-net/blob/master/KenticoCloud.Delivery.Tests/DependencyInjectionTests.cs) of the SDKs engine.
+```csharp
+public DeliveryClient(IOptions<DeliveryOptions> deliveryOptions, IContentLinkUrlResolver contentLinkUrlResolver = null, IInlineContentItemsProcessor contentItemsProcessor = null, ICodeFirstModelProvider codeFirstModelProvider = null)
+```
+
+This means you can not only inject the `IOptions` interface but also replace the [core parts](https://github.com/Kentico/delivery-sdk-net/blob/master/KenticoCloud.Delivery.Tests/DependencyInjectionTests.cs) of the SDK's engine.
