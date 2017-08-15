@@ -3,16 +3,18 @@ If you need to instantiate `Delivery*Response`, `ContentItem`s, or your custom s
 
 First, you need to fake `HttpMessageHandler`. The method is well described at [StackOverflow](https://stackoverflow.com/questions/22223223/how-to-pass-in-a-mocked-httpclient-in-a-net-test/22264503#22264503). We recommend using [RichardSzalay.MockHttp](https://www.nuget.org/packages/RichardSzalay.MockHttp/) NuGet package:
 
-            // Arrange
-            var mockHttp = new MockHttpMessageHandler();
-            mockHttp.When("https://deliver.kenticocloud.com/*").Respond("application/json", "<desired json>");
+```
+// Arrange
+var mockHttp = new MockHttpMessageHandler();
+mockHttp.When("https://deliver.kenticocloud.com/*").Respond("application/json", "<desired json>");
+```
 
 Then you create an instance of `HttpClient`:
-
-            var httpClient = mockHttp.ToHttpClient();
-
+```
+var httpClient = mockHttp.ToHttpClient();
+```
 And finally, inject it to the `DeliveryClient`:
-
-            DeliveryClient client = new DeliveryClient(Guid.NewGuid().ToString()) { HttpClient = httpClient };
-
+```
+DeliveryClient client = new DeliveryClient(Guid.NewGuid().ToString()) { HttpClient = httpClient };
+```
 You can see the whole example [here](https://github.com/Kentico/delivery-sdk-net/blob/master/KenticoCloud.Delivery.Tests/FakeHttpClientTests.cs).
