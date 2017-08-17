@@ -61,7 +61,7 @@ You will also want to register your new model in your implementation of the [ICo
 
 Your resolver must implement the `IInlineContentItemsResolver` interface, which defines the `Resolve()` method for resolving modular content items to HTML markup.
 
-**Note**: Make sure the resolver returns a valid HTML5 fragment. Providing an invalid HTML5 fragment can cause the content module to not be rendered correctly.
+**Note**: Make sure the resolver returns a valid HTML5 fragment. Providing an invalid HTML5 fragment can cause the content module to be rendered incorrectly.
 
 ```csharp
 // Sample resolver implementation
