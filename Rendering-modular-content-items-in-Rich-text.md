@@ -13,26 +13,28 @@
 
 ## Modular content in Rich text
 
-[Rich text elements](http://help.kenticocloud.com/authoring-experience-and-collaboration/creating-content/authoring-content-in-the-rich-text-editor#adding-modular-content) in Kentico Cloud can contain other content items included as modular content. For example, if you write a blog, you might want to insert a video or a testimonial to a specific place in your article.
+[Rich text elements](http://help.kenticocloud.com/authoring-experience-and-collaboration/creating-content/authoring-content-in-the-rich-text-editor#adding-modular-content) in Kentico Cloud can contain other content items included as content modules. For example, if you write a blog post, you might want to insert a video or testimonial to a specific place in your article.
 
-Without adjusting your application, any modular content in a Rich text element will resolve to an empty object reference that is not rendered on the page.
+Without adjusting your application, any content module in a Rich text element will resolve to an empty object reference, which won't be rendered on the page.
 
 ```html
 <object type="application/kenticocloud" data-type="item" data-codename="donate_with_us"></object>
 ```
 
-To display the content item in the rich text on your website, you need to define exactly how it should be rendered by completing these steps:
+To display the content module in the rich text on your website, you need to define exactly how it should be rendered:
 
-1. Define a model for the content type of the item 
-2. Implement an inline content item resolver
-3. Register the resolver within the `DeliveryClient` instance
-4. Retrieve content of a Rich text element
+1. [Define a model](#defining-a-content-type-model) for the content type of the item.
+2. [Implement a resolver](#implementing-a-resolver) of inline content.
+3. [Register the resolver](#registering-a-resolver) within the `DeliveryClient` instance.
+4. [Retrieve content](#retrieving-rich-text-content) of a Rich text element.
 
-For example, let's say you want to add youtube videos to your article. You would need a content type *Youtube video* with a single Text element for the *Video ID*.
+For example, let's say you want to add YouTube videos to your article. In such case, you would need a content type *YouTube video* with a single Text element for the *Video ID*.
 
 ## Defining a content type model
 
-First, you need to define a strongly typed model of the *Youtube video* content type. For more information about models, see [Working with strongly typed models](https://github.com/Kentico/delivery-sdk-net/wiki/Working-with-Strongly-Typed-Models-(aka-Code-First-Approach)).
+First, you need to define a strongly typed model of the *YouTube video* content type. For more information about models, see [Working with strongly typed models](https://github.com/Kentico/delivery-sdk-net/wiki/Working-with-Strongly-Typed-Models-(aka-Code-First-Approach)).
+
+For example, a model for the *YouTube video* can look like this:
 
 ```csharp
 namespace DancingGoat.Models.ContentTypes
@@ -44,7 +46,7 @@ namespace DancingGoat.Models.ContentTypes
 }
 ```
 
-You will also want to register your new model in your implementation of the [ICodeFirstTypeProvider](https://github.com/Kentico/delivery-sdk-net/blob/5ff50e1de8378a91a34ec3593d0ae3f2e085f047/KenticoCloud.Delivery/CodeFirst/ICodeFirstTypeProvider.cs) interface. See an example in our [sample application](https://github.com/Kentico/cloud-sample-app-net/blob/master/DancingGoat/Models/ContentTypes/CustomTypeProvider.cs).
+You will also want to register your new model in your implementation of the [ICodeFirstTypeProvider](https://github.com/Kentico/delivery-sdk-net/blob/master/KenticoCloud.Delivery/CodeFirst/ICodeFirstTypeProvider.cs) interface. See an example in our [sample application](https://github.com/Kentico/cloud-sample-app-net/blob/master/DancingGoat/Models/ContentTypes/CustomTypeProvider.cs).
 
 ```csharp
       ...
@@ -59,6 +61,8 @@ You will also want to register your new model in your implementation of the [ICo
 
 Your resolver must implement the `IInlineContentItemsResolver` interface, which defines the `Resolve()` method for resolving modular content items to HTML markup.
 
+**Note**: Make sure the resolver returns a valid HTML5 fragment. Providing an invalid HTML5 fragment can cause the content module to not be rendered correctly.
+
 ```csharp
 // Sample resolver implementation
 public class YoutubeVideoResolver : IInlineContentItemsResolver<YoutubeVideo>
@@ -71,7 +75,7 @@ public class YoutubeVideoResolver : IInlineContentItemsResolver<YoutubeVideo>
     }
 ```
 
-If the resolver or the content item itself is not available, the reference is replaced by an empty string (in a live environment) or an appropriate error message (in a preview environment).
+If the resolver or the content item itself is not available, the object reference is replaced by an empty string (in a live environment) or an appropriate error message (in a preview environment).
 
 When are content items available?
 
@@ -131,7 +135,7 @@ Article article = response.Item;
 string articleBody = article.BodyCopy;
 ```
 
-The HTML output of our content item resolver is now included in the Rich text.
+The HTML output of your content item resolver is now included in the Rich text.
 
 ```html
 <div><iframe type=\"text/html\" width=\"640\" height=\"385\" style=\"display:block; margin: auto; margin-top:30px ; margin-bottom: 30px\" src=\"https://www.youtube.com/embed/wZZ7oFKsKzY?autoplay=1\" frameborder=\"0\"></iframe></div>
