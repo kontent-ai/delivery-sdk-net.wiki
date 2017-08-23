@@ -2,6 +2,7 @@
 
 <!-- TOC -->
 
+1. [Introduction](#introduction)
 1. [Modular content in Rich text](#modular-content-in-rich-text)
 1. [Defining a model](#defining-a-content-type-model)
 1. [Implementing a resolver](#implementing-a-resolver)
@@ -10,6 +11,10 @@
 1. [Retrieving Rich text content](#retrieving-rich-text-content)
 
 <!-- /TOC -->
+
+## Introduction
+
+This information applies to Rich text model properties typed as `string`. In case you are using structured data model type 'IRichTextContent', see [Structured Rich text rendering](https://github.com/Kentico/delivery-sdk-net/wiki/Structured-Rich-text-rendering)
 
 ## Modular content in Rich text
 
