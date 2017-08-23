@@ -1,6 +1,6 @@
 ## Introduction
 
-This information applies to Rich text model properties typed as `IRichTextContent`. In case you are using `string` data model, see [String-based rendering of modular content items in Rich text](https://github.com/Kentico/delivery-sdk-net/wiki/Rendering-modular-content-items-in-Rich-text)
+This information applies to Rich text model properties typed as `IRichTextContent`. In case you are using `string` data model, see [String-based rendering of modular content items in Rich text](String-based-rendering-of-modular-content-items-in-Rich-text)
 
 ## Structured Rich text data model
 
