@@ -65,6 +65,10 @@ Depending on your scenario, use one of the following as the data type parameter:
 - `ContentItem` &ndash; when the element can contain mixed content types and you don't need type safety.
 - `object` &ndash; when the element contains mixed content types and you want the objects to be strongly-typed. See [Adding support for runtime type resolution](#adding-support-for-runtime-type-resolution) for more details.
 
+#### Typing Rich text
+
+For Rich text elements, use either `string` to receive HTML code resolved using string-based resolver as outlined in [Rendering modular content items in Rich text](https://github.com/Kentico/delivery-sdk-net/wiki/Rendering-modular-content-items-in-Rich-text)  or `IRichTextContent` to retrieve rich text content as structured data.
+
 ### Naming the properties
 
 By default, the model properties and content type elements are matched by codenames of the elements. The SDK tries to convert the element codenames to [PascalCase](https://msdn.microsoft.com/en-us/library/x2dbyw72(v=vs.71)). For example, a content type element with the codename of `article_title` translates to a property called `ArticleTitle`.
