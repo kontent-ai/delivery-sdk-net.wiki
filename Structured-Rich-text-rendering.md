@@ -1,6 +1,8 @@
 ## Introduction
 
-This information applies to Rich text model properties typed as `IRichTextContent`. In case you are using `string` data model, see [String-based rendering of modular content items in Rich text](String-based-rendering-of-modular-content-items-in-Rich-text)
+This information applies to Rich text model properties typed as `IRichTextContent`. In case you are using `string` data model, see [String-based rendering of modular content items in Rich text](String-based-rendering-of-modular-content-items-in-Rich-text). 
+
+You can influence which approach to use by [applying](https://github.com/Kentico/cloud-generators-net#parameters) the `--structuredmodel` parameter during model generation.
 
 ## Structured Rich text data model
 
