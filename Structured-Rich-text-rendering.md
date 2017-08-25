@@ -24,3 +24,56 @@ You can provide display templates for the following block types:
 * Inline images (optional) - Display template named `InlineImage.cshtml`
 
 Display templates can be provided to all MVC Controllers through the Shared folder, or relatively based on the current controller.
+
+## Example
+**[Models/ContentTypes/Article.cs](https://github.com/Kentico/cloud-sample-app-net/blob/master/DancingGoat/Models/ContentTypes/Article.cs)** - Generated
+
+```
+    public partial class Article
+    {
+...
+        public IRichTextContent BodyCopy { get; set; }
+...
+    }
+```
+
+**[Views/Articles/Show.cshtml](https://github.com/Kentico/cloud-sample-app-net/blob/master/DancingGoat/Views/Articles/Show.cshtml)**
+
+```
+    <div class="row">
+        <div class="article-detail-content">
+            @Html.DisplayFor(vm => vm.BodyCopy)
+        </div>
+    </div>
+```
+
+**[Views/Articles/DisplayTemplates/HostedVideo.cshtml](https://github.com/Kentico/cloud-sample-app-net/blob/master/DancingGoat/Views/Articles/DisplayTemplates/HostedVideo.cshtml)**
+```
+@model DancingGoat.Models.HostedVideo
+
+@{ 
+    var host = Model.VideoHost.FirstOrDefault()?.Codename;
+    if (host == "vimeo") {
+        <iframe class="hosted-video__wrapper"
+                src="https://player.vimeo.com/video/@(Model.VideoId)?title =0&byline =0&portrait =0"
+                width="640"
+                height="360"
+                frameborder="0"
+                webkitallowfullscreen
+                mozallowfullscreen
+                allowfullscreen
+                >
+        </iframe>
+    }
+    else if (host == "youtube") {
+        <iframe class="hosted-video__wrapper"
+                width="560"
+                height="315"
+                src="https://www.youtube.com/embed/@(Model.VideoId)"
+                frameborder="0"
+                allowfullscreen
+                >
+        </iframe>
+    }
+}
+```
