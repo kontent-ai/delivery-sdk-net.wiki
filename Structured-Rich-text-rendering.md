@@ -26,6 +26,8 @@ You can provide display templates for the following block types:
 Display templates can be provided to all MVC Controllers through the Shared folder, or relatively based on the current controller.
 
 ## Example
+![](https://pbs.twimg.com/media/DIFVESkXsAQ8av9.jpg:large)
+
 **[Models/ContentTypes/Article.cs](https://github.com/Kentico/cloud-sample-app-net/blob/master/DancingGoat/Models/ContentTypes/Article.cs)** - Generated
 
 ```
