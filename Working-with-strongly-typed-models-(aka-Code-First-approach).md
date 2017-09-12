@@ -92,7 +92,7 @@ You can find sample models at <https://github.com/Kentico/delivery-sdk-net/tree/
 
 Both the `GetItemAsync` and `GetItemsAsync` methods have their corresponding generic overloads, `GetItemAsync<T>` and `GetItemsAsync<T>`. The parameters are the same as for the non-generic variants. The only difference is that you have to specify the type parameter `<T>`.
 
-You can either specify the type directly (e.g., `GetItemAsync<Article>`) or pass the type as the `object` class (e.g., `GetItemAsync<object>`). Use the second approach if you don't know what the  lets the SDK resolve it during runtime.
+You can either specify the type directly (e.g., `GetItemAsync<Article>`) or pass the type as the `object` class (e.g., `GetItemAsync<object>`). Use the second approach if you don't know what the type is to let the SDK resolve it during runtime.
 
 This parameter represents the model you want to load. You can specify the parameter in two ways:
 
