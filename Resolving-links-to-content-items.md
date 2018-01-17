@@ -69,7 +69,7 @@ Property | Description | Example
 `Id` | The identifier of the linked content item. | `65832c4e-8e9c-445f-a001-b9528d13dac8`
 `Codename` | The codename of the linked content item. | `aeropress_filters`
 `UrlSlug` | The URL slug of the linked content item. The value is `null` if the item's content type doesn't have a URL slug element in its definition. | `aeropress-filters`
-`CotentTypeCodename` | The codename of the content type of the linked content item. | `accessory`
+`ContentTypeCodename` | The codename of the content type of the linked content item. | `accessory`
 
 ## Registering a resolver
 
