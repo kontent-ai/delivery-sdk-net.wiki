@@ -5,36 +5,36 @@ You simply decorate properties of models with an attribute implementing the `Ken
 **Model:**
 
 ```csharp
-    [NodaTimeValueConverter]
-    public ZonedDateTime PostDate { get; set; }
+[NodaTimeValueConverter]
+public ZonedDateTime PostDate { get; set; }
 ```
 
 **Converter:**
 
 ```csharp
-    [AttributeUsage(AttributeTargets.Property)]
-    public class NodaTimeValueConverterAttribute : Attribute, IPropertyValueConverter
-    {
-        public object GetPropertyValue(PropertyInfo property, JToken elementData, CodeFirstResolvingContext context)
-        {
-            var element = (JObject)elementData;
-            var dt = element.Property("value")?.Value?.ToObject<DateTime>();
-            if (dt != null)
-            {
-                var udt = DateTime.SpecifyKind(dt.Value, DateTimeKind.Utc);
-                ZonedDateTime zdt = ZonedDateTime.FromDateTimeOffset(udt);
-                return zdt;
-            }
-            return null;
-        }
-    }
+[AttributeUsage(AttributeTargets.Property)]
+public class NodaTimeValueConverterAttribute : Attribute, IPropertyValueConverter
+{
+	public object GetPropertyValue(PropertyInfo property, JToken elementData, CodeFirstResolvingContext context)
+	{
+		var element = (JObject)elementData;
+		var dt = element.Property("value")?.Value?.ToObject<DateTime>();
+		if (dt != null)
+		{
+			var udt = DateTime.SpecifyKind(dt.Value, DateTimeKind.Utc);
+			ZonedDateTime zdt = ZonedDateTime.FromDateTimeOffset(udt);
+			return zdt;
+		}
+		return null;
+	}
+}
 ```
 
 **Usage:**
 
 ```csharp
-    var item = await client.GetItemAsync<YourModelType>("codename");
-    ZonedDateTime dt = item.Item.PostDateNodaTime; // Your custom-typed property
+var item = await client.GetItemAsync<YourModelType>("codename");
+ZonedDateTime dt = item.Item.PostDateNodaTime; // Your custom-typed property
 ```
 
 See a sample unit test: https://github.com/Kentico/delivery-sdk-net/blob/master/KenticoCloud.Delivery.Tests/ValueConverterTests.cs
