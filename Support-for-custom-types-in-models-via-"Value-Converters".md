@@ -4,12 +4,14 @@ You simply decorate properties of models with an attribute implementing the `Ken
 
 **Model:**
 
+```csharp
     [NodaTimeValueConverter]
     public ZonedDateTime PostDate { get; set; }
+```
 
 **Converter:**
 
-
+```csharp
     [AttributeUsage(AttributeTargets.Property)]
     public class NodaTimeValueConverterAttribute : Attribute, IPropertyValueConverter
     {
@@ -26,10 +28,13 @@ You simply decorate properties of models with an attribute implementing the `Ken
             return null;
         }
     }
+```
 
 **Usage:**
 
+```csharp
     var item = await client.GetItemAsync<YourModelType>("codename");
     ZonedDateTime dt = item.Item.PostDateNodaTime; // Your custom-typed property
+```
 
 See a sample unit test: https://github.com/Kentico/delivery-sdk-net/blob/master/KenticoCloud.Delivery.Tests/ValueConverterTests.cs
