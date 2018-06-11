@@ -1,3 +1,5 @@
+[![Analytics](https://ga-beacon.appspot.com/UA-69014260-4/Kentico/delivery-sdk-net/wiki/Working-with-strongly-typed-models-%28aka-Code-First-approach%29)](https://github.com/igrigorik/ga-beacon)
+
 ## Contents
 
 <!-- TOC -->
