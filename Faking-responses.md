@@ -1,4 +1,4 @@
-[![Analytics](https://ga-beacon.appspot.com/UA-69014260-4/Kentico/delivery-sdk-net/wiki/Faking-responses)](https://github.com/igrigorik/ga-beacon)
+[![Analytics](https://ga-beacon.appspot.com/UA-69014260-4/Kentico/delivery-sdk-net/wiki/Faking-responses?pixel)](https://github.com/igrigorik/ga-beacon)
 
 If you need to instantiate `Delivery*Response`, `ContentItem`s, or your custom strongly-typed models with custom data (e.g. when you don't want to connect to the Delivery service directly from your unit tests), you may want to inject a your own instance of `HttpClient` to the `DeliveryClient`.
 
