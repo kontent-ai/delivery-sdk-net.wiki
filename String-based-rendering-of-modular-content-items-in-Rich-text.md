@@ -1,5 +1,3 @@
-[![Analytics](https://ga-beacon.appspot.com/UA-69014260-4/Kentico/delivery-sdk-net/wiki/String-based-rendering-of-modular-content-items-in-Rich-text?pixel)](https://github.com/igrigorik/ga-beacon)
-
 ## Contents
 
 <!-- TOC -->
@@ -147,3 +145,6 @@ The HTML output of your content item resolver is now included in the Rich text.
 ```html
 <div><iframe type=\"text/html\" width=\"640\" height=\"385\" style=\"display:block; margin: auto; margin-top:30px ; margin-bottom: 30px\" src=\"https://www.youtube.com/embed/wZZ7oFKsKzY?autoplay=1\" frameborder=\"0\"></iframe></div>
 ```
+
+[![Analytics](https://ga-beacon.appspot.com/UA-69014260-4/Kentico/delivery-sdk-net/wiki/String-based-rendering-of-modular-content-items-in-Rich-text?pixel)](https://github.com/igrigorik/ga-beacon)
+
