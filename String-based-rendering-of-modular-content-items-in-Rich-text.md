@@ -1,4 +1,4 @@
-[![Analytics](https://ga-beacon.appspot.com/UA-69014260-4/Kentico/delivery-sdk-net/wiki/String-based-rendering-of-modular-content-items-in-Rich-text)](https://github.com/igrigorik/ga-beacon)
+[![Analytics](https://ga-beacon.appspot.com/UA-69014260-4/Kentico/delivery-sdk-net/wiki/String-based-rendering-of-modular-content-items-in-Rich-text?pixel)](https://github.com/igrigorik/ga-beacon)
 
 ## Contents
 
