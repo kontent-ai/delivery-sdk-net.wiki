@@ -1,4 +1,4 @@
-[![Analytics](https://ga-beacon.appspot.com/UA-69014260-4/Kentico/delivery-sdk-net/wiki/Home)](https://github.com/igrigorik/ga-beacon)
+[![Analytics](https://ga-beacon.appspot.com/UA-69014260-4/Kentico/delivery-sdk-net/wiki/Home?pixel)](https://github.com/igrigorik/ga-beacon)
 
 Welcome to the Kentico Cloud Delivery .NET SDK documentation. 
 
