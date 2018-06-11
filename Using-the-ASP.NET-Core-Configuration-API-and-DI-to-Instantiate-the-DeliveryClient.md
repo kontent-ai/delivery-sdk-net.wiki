@@ -1,5 +1,3 @@
-[![Analytics](https://ga-beacon.appspot.com/UA-69014260-4/Kentico/delivery-sdk-net/wiki/Using-the-ASP.NET-Core-Configuration-API-and-DI-to-Instantiate-the-DeliveryClient)](https://github.com/igrigorik/ga-beacon)
-
 ## Basic usage
 
 To create a new `DeliveryClient` instance, you have the option of passing a [`DeliveryOptions`](https://github.com/Kentico/delivery-sdk-net/blob/master/KenticoCloud.Delivery/Configuration/DeliveryOptions%20.cs) object to its constructor manually.
@@ -69,3 +67,5 @@ public DeliveryClient(IOptions<DeliveryOptions> deliveryOptions, IContentLinkUrl
 ```
 
 This means you can not only inject the `IOptions` interface but also replace the [core parts](https://github.com/Kentico/delivery-sdk-net/blob/master/KenticoCloud.Delivery.Tests/DependencyInjectionTests.cs) of the SDK's engine.
+
+[![Analytics](https://ga-beacon.appspot.com/UA-69014260-4/Kentico/delivery-sdk-net/wiki/Using-the-ASP.NET-Core-Configuration-API-and-DI-to-Instantiate-the-DeliveryClient?pixel)](https://github.com/igrigorik/ga-beacon)
