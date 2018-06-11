@@ -1,5 +1,3 @@
-[![Analytics](https://ga-beacon.appspot.com/UA-69014260-4/Kentico/delivery-sdk-net/wiki/Loading-DeliveryClient-settings-from-web.config?pixel)](https://github.com/igrigorik/ga-beacon)
-
 When you want to use the *web.config* file to set up the `DeliveryClient`, you can take advantage of the `ConfigurationManagerProvider` which makes it easy to access the settings.
 
 
@@ -28,3 +26,5 @@ There are 2 approaches:
   var configurationProvider = new ConfigurationManagerProvider();
   var deliveryClient = new DeliveryClient(configurationProvider.GetDeliveryOptions());
   ```
+
+[![Analytics](https://ga-beacon.appspot.com/UA-69014260-4/Kentico/delivery-sdk-net/wiki/Loading-DeliveryClient-settings-from-web.config?pixel)](https://github.com/igrigorik/ga-beacon)
