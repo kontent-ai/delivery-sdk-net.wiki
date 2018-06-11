@@ -1,5 +1,3 @@
-[![Analytics](https://ga-beacon.appspot.com/UA-69014260-4/Kentico/delivery-sdk-net/wiki/Structured-Rich-text-rendering?pixel)](https://github.com/igrigorik/ga-beacon)
-
 ## Introduction
 
 This information applies to Rich text model properties typed as `IRichTextContent`. In case you are using `string` data model, see [String-based rendering of modular content items in Rich text](String-based-rendering-of-modular-content-items-in-Rich-text). 
@@ -81,3 +79,5 @@ Display templates can be provided to all MVC Controllers through the Shared fold
     }
 }
 ```
+[![Analytics](https://ga-beacon.appspot.com/UA-69014260-4/Kentico/delivery-sdk-net/wiki/Structured-Rich-text-rendering?pixel)](https://github.com/igrigorik/ga-beacon)
+
