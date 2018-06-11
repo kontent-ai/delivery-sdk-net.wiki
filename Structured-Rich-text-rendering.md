@@ -1,4 +1,4 @@
-[![Analytics](https://ga-beacon.appspot.com/UA-69014260-4/Kentico/delivery-sdk-net/wiki/Structured-Rich-text-rendering)](https://github.com/igrigorik/ga-beacon)
+[![Analytics](https://ga-beacon.appspot.com/UA-69014260-4/Kentico/delivery-sdk-net/wiki/Structured-Rich-text-rendering?pixel)](https://github.com/igrigorik/ga-beacon)
 
 ## Introduction
 
