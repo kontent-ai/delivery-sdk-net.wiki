@@ -1,3 +1,5 @@
+[![Analytics](https://ga-beacon.appspot.com/UA-69014260-4/Kentico/delivery-sdk-net/wiki/Resolving-links-to-content-items)](https://github.com/igrigorik/ga-beacon)
+
 ## Contents
 
 <!-- TOC -->
