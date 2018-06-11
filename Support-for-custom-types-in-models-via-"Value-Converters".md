@@ -1,4 +1,4 @@
-[![Analytics](https://ga-beacon.appspot.com/UA-69014260-4/Kentico/delivery-sdk-net/wiki/Support-for-custom-types-in-models-via-"Value-Converters")](https://github.com/igrigorik/ga-beacon)
+[![Analytics](https://ga-beacon.appspot.com/UA-69014260-4/Kentico/delivery-sdk-net/wiki/Support-for-custom-types-in-models-via-"Value-Converters"?pixel)](https://github.com/igrigorik/ga-beacon)
 
 Sometimes, you want to use your custom types in your models and let the `DeliveryClient` to deserialize their values. This can be achieved by using so called "value converters".
 
