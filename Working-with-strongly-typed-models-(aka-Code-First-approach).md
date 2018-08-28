@@ -184,5 +184,4 @@ T GetContentItemModel<T>(JToken item, JToken modularContent);
 
 Your task is to create an instance of `<T>` by utilizing the data in the `item` and `modularContent` properties.
 
-[![Analytics](https://ga-beacon.appspot.com/UA-69014260-4/Kentico/delivery-sdk-net/wiki/Working-with-strongly-typed-models-%28aka-Code-First-approach%29?pixel)](https://github.com/igrigorik/ga-beacon)
-
+![Analytics](https://kentico-ga-beacon.azurewebsites.net/api/UA-69014260-4/Kentico/delivery-sdk-net/wiki/Working-with-strongly-typed-models-%28aka-Code-First-approach%29?pixel)
