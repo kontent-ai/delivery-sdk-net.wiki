@@ -79,5 +79,5 @@ Display templates can be provided to all MVC Controllers through the Shared fold
     }
 }
 ```
-[![Analytics](https://ga-beacon.appspot.com/UA-69014260-4/Kentico/delivery-sdk-net/wiki/Structured-Rich-text-rendering?pixel)](https://github.com/igrigorik/ga-beacon)
 
+![Analytics](https://kentico-ga-beacon.azurewebsites.net/api/UA-69014260-4/Kentico/delivery-sdk-net/wiki/Structured-Rich-text-rendering?pixel)
