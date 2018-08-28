@@ -27,4 +27,4 @@ There are 2 approaches:
   var deliveryClient = new DeliveryClient(configurationProvider.GetDeliveryOptions());
   ```
 
-[![Analytics](https://ga-beacon.appspot.com/UA-69014260-4/Kentico/delivery-sdk-net/wiki/Loading-DeliveryClient-settings-from-web.config?pixel)](https://github.com/igrigorik/ga-beacon)
+![Analytics](https://kentico-ga-beacon.azurewebsites.net/api/UA-69014260-4/Kentico/delivery-sdk-net/wiki/Loading-DeliveryClient-settings-from-web.config?pixel)
