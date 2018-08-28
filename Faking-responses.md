@@ -19,5 +19,4 @@ DeliveryClient client = new DeliveryClient(Guid.NewGuid().ToString()) { HttpClie
 ```
 You can see the whole example [here](https://github.com/Kentico/delivery-sdk-net/blob/master/KenticoCloud.Delivery.Tests/FakeHttpClientTests.cs).
 
-[![Analytics](https://ga-beacon.appspot.com/UA-69014260-4/Kentico/delivery-sdk-net/wiki/Faking-responses?pixel)](https://github.com/igrigorik/ga-beacon)
-
+![Analytics](https://kentico-ga-beacon.azurewebsites.net/api/UA-69014260-4/Kentico/delivery-sdk-net/wiki/Faking-responses?pixel)
