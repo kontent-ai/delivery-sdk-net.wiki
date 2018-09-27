@@ -6,7 +6,7 @@
 2. [Defining a model](#defining-a-model)
     1. [Typing the properties](#typing-the-properties)
         1. [Typing simple elements](#typing-simple-elements)
-        2. [Typing Modular content](#typing-modular-content)
+        2. [Typing Linked Items](#typing-linked-items)
     2. [Naming the properties](#naming-the-properties)
     3. [Examples](#examples)
 3. [Generating models](#generating-models)
@@ -55,9 +55,9 @@ Here are the data types you can use for different content type elements:
 - `IEnumerable<KenticoCloud.Delivery.Asset>` for Assets
 - `IEnumerable<KenticoCloud.Delivery.TaxonomyTerm>` for Taxonomy
 
-#### Typing Modular content
+#### Typing Linked Items
 
-For Modular content elements, use either `IEnumerable<T>` or any concrete implementation of `ICollection<T>` such as `List<T>` or `HashSet<T>`.
+For linked items elements, use either `IEnumerable<T>` or any concrete implementation of `ICollection<T>` such as `List<T>` or `HashSet<T>`.
 
 Depending on your scenario, use one of the following as the data type parameter:
 
@@ -67,7 +67,7 @@ Depending on your scenario, use one of the following as the data type parameter:
 
 #### Typing Rich text
 
-For Rich text elements, use either `string` to receive HTML code resolved using string-based resolver as outlined in [Rendering modular content items in Rich text](https://github.com/Kentico/delivery-sdk-net/wiki/Rendering-modular-content-items-in-Rich-text)  or `IRichTextContent` to retrieve rich text content as structured data.
+For Rich text elements, use either `string` to receive HTML code resolved using string-based resolver as outlined in [Rendering linked items in Rich text](https://github.com/Kentico/delivery-sdk-net/wiki/Rendering-linked-items-in-Rich-text)  or `IRichTextContent` to retrieve rich text content as structured data.
 
 ### Naming the properties
 
@@ -179,9 +179,9 @@ client.CodeFirstModelProvider.PropertyMapper = new CustomPropertyMapper();
 If you wish to replace the whole mechanism, you will need to implement the [`KenticoCloud.Delivery.ICodeFirstModelProvider`](https://github.com/Kentico/delivery-sdk-net/blob/master/KenticoCloud.Delivery/CodeFirst/ICodeFirstModelProvider.cs) interface. In addition to the `ICodeFirstTypeProvider` and `ICodeFirstPropertyMapper` interfaces, it contains only one extra member:
 
 ```csharp
-T GetContentItemModel<T>(JToken item, JToken modularContent);
+T GetContentItemModel<T>(JToken item, JToken linkedItems);
 ```
 
-Your task is to create an instance of `<T>` by utilizing the data in the `item` and `modularContent` properties.
+Your task is to create an instance of `<T>` by utilizing the data in the `item` and `linkedItems` properties.
 
 ![Analytics](https://kentico-ga-beacon.azurewebsites.net/api/UA-69014260-4/Kentico/delivery-sdk-net/wiki/Working-with-strongly-typed-models-%28aka-Code-First-approach%29?pixel)
