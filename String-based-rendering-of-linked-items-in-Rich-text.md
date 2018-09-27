@@ -3,7 +3,7 @@
 <!-- TOC -->
 
 1. [Introduction](#introduction)
-1. [Modular content in Rich text](#modular-content-in-rich-text)
+1. [Linked items in Rich text](#linked-items-in-rich-text)
 1. [Defining a model](#defining-a-content-type-model)
 1. [Implementing a resolver](#implementing-a-resolver)
 1. [Registering a resolver](#registering-a-resolver)
@@ -16,9 +16,9 @@
 
 This information applies to Rich text model properties typed as `string`. In case you are using structured data model type 'IRichTextContent', see [Structured Rich text rendering](https://github.com/Kentico/delivery-sdk-net/wiki/Structured-Rich-text-rendering)
 
-## Modular content in Rich text
+## Linked items in Rich text
 
-[Rich text elements](http://help.kenticocloud.com/authoring-experience-and-collaboration/creating-content/authoring-content-in-the-rich-text-editor#adding-modular-content) in Kentico Cloud can contain other content items included as content modules. For example, if you write a blog post, you might want to insert a video or testimonial to a specific place in your article.
+[Rich text elements](http://help.kenticocloud.com/authoring-experience-and-collaboration/creating-content/authoring-content-in-the-rich-text-editor#adding-linked-items) in Kentico Cloud can contain other content items included as content modules. For example, if you write a blog post, you might want to insert a video or testimonial to a specific place in your article.
 
 Without adjusting your application, any content module in a Rich text element will resolve to an empty object reference, which won't be rendered on the page.
 
@@ -64,7 +64,7 @@ You will also want to register your new model in your implementation of the [ICo
 
 ## Implementing a resolver
 
-Your resolver must implement the `IInlineContentItemsResolver` interface, which defines the `Resolve()` method for resolving modular content items to HTML markup.
+Your resolver must implement the `IInlineContentItemsResolver` interface, which defines the `Resolve()` method for resolving linked items to HTML markup.
 
 **Note**: Make sure the resolver returns a valid HTML5 fragment. Providing an invalid HTML5 fragment can cause the content module to be rendered incorrectly.
 
@@ -109,7 +109,7 @@ client.CodeFirstModelProvider.TypeProvider = new CustomTypeProvider();
 
 ### Custom default resolver
 
-If you need to customize the application behavior for cases when no resolver exists for the type of modular content, you need to implement a resolver for the `object` type and register it as the default resolver.
+If you need to customize the application behavior for cases when no resolver exists for the type of linked items, you need to implement a resolver for the `object` type and register it as the default resolver.
 
 ```csharp
 // Sample default resolver
@@ -146,4 +146,4 @@ The HTML output of your content item resolver is now included in the Rich text.
 <div><iframe type=\"text/html\" width=\"640\" height=\"385\" style=\"display:block; margin: auto; margin-top:30px ; margin-bottom: 30px\" src=\"https://www.youtube.com/embed/wZZ7oFKsKzY?autoplay=1\" frameborder=\"0\"></iframe></div>
 ```
 
-![Analytics](https://kentico-ga-beacon.azurewebsites.net/api/UA-69014260-4/Kentico/delivery-sdk-net/wiki/String-based-rendering-of-modular-content-items-in-Rich-text?pixel)
+![Analytics](https://kentico-ga-beacon.azurewebsites.net/api/UA-69014260-4/Kentico/delivery-sdk-net/wiki/String-based-rendering-of-linked-items-in-Rich-text?pixel)
