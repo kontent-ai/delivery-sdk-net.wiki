@@ -67,7 +67,7 @@ Depending on your scenario, use one of the following as the data type parameter:
 
 #### Typing Rich text
 
-For Rich text elements, use either `string` to receive HTML code resolved using string-based resolver as outlined in [Rendering linked items in Rich text](https://github.com/Kentico/delivery-sdk-net/wiki/Rendering-linked-items-in-Rich-text)  or `IRichTextContent` to retrieve rich text content as structured data.
+For Rich text elements, use either `string` to receive HTML code resolved using string-based resolver as outlined in [Rendering linked items in Rich text](https://github.com/Kentico/delivery-sdk-net/wiki/String-based-rendering-of-linked-items-in-Rich-text) or `IRichTextContent` to retrieve rich text content as [structured data](https://github.com/Kentico/delivery-sdk-net/wiki/Structured-Rich-text-rendering).
 
 ### Naming the properties
 
