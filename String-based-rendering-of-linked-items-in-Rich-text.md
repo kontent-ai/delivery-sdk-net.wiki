@@ -18,17 +18,17 @@ This information applies to Rich text model properties typed as `string`. In cas
 
 ## Linked items in Rich text
 
-[Rich text elements](http://help.kenticocloud.com/authoring-experience-and-collaboration/creating-content/authoring-content-in-the-rich-text-editor#adding-linked-items) in Kentico Cloud can contain other content items included as content modules. For example, if you write a blog post, you might want to insert a video or testimonial to a specific place in your article.
+[Rich text elements](http://help.kenticocloud.com/authoring-experience-and-collaboration/creating-content/authoring-content-in-the-rich-text-editor#adding-linked-items) in Kentico Cloud can contain components and other content items. For example, if you write a blog post, you might want to insert a video or testimonial to a specific place in your article.
 
-Without adjusting your application, any content module in a Rich text element will resolve to an empty object reference, which won't be rendered on the page.
+Without adjusting your application, any component or content item in a Rich text element will resolve to an empty object reference, which won't be rendered on the page.
 
 ```html
 <object type="application/kenticocloud" data-type="item" data-codename="donate_with_us"></object>
 ```
 
-To display the content module in the rich text on your website, you need to define exactly how it should be rendered:
+To display the component or content item in the rich text on your website, you need to define exactly how it should be rendered:
 
-1. [Define a model](#defining-a-content-type-model) for the content type of the item.
+1. [Define a model](#defining-a-content-type-model) for the content type of the item or component.
 2. [Implement a resolver](#implementing-a-resolver) of inline content.
 3. [Register the resolver](#registering-a-resolver) within the `DeliveryClient` instance.
 4. [Retrieve content](#retrieving-rich-text-content) of a Rich text element.
@@ -37,7 +37,7 @@ For example, let's say you want to add YouTube videos to your article. In such c
 
 ## Defining a content type model
 
-First, you need to define a strongly typed model of the *YouTube video* content type. For more information about models, see [Working with strongly typed models](https://github.com/Kentico/delivery-sdk-net/wiki/Working-with-Strongly-Typed-Models-(aka-Code-First-Approach)).
+First, you need to define a strongly typed model of the *YouTube video* content type. For more information about models, see [Working with strongly typed models](https://github.com/Kentico/delivery-sdk-net/wiki/Working-with-Strongly-Typed-Models-(aka-Code-First-Approach)). 
 
 For example, a model for the *YouTube video* can look like this:
 
@@ -64,9 +64,9 @@ You will also want to register your new model in your implementation of the [ICo
 
 ## Implementing a resolver
 
-Your resolver must implement the `IInlineContentItemsResolver` interface, which defines the `Resolve()` method for resolving linked items to HTML markup.
+Your resolver must implement the `IInlineContentItemsResolver` interface, which defines the `Resolve()` method for resolving components and linked items to HTML markup.
 
-**Note**: Make sure the resolver returns a valid HTML5 fragment. Providing an invalid HTML5 fragment can cause the content module to be rendered incorrectly.
+**Note**: Make sure the resolver returns a valid HTML5 fragment. Providing an invalid HTML5 fragment can cause the item or component to be rendered incorrectly.
 
 ```csharp
 // Sample resolver implementation
@@ -86,6 +86,8 @@ When are content items available?
 
 * For live environment, a content item is available when published, and unavailable when deleted or unpublished.
 * For preview environment, a content item is available when it exists in the project inventory, and unavailable when deleted.
+
+Components are always available, as they are an integral part of their Rich text element.
 
 ## Registering a resolver
 
@@ -129,7 +131,7 @@ client.InlineContentItemsProcessor.DefaultResolver = new MyDefaultResolver();
 
 ## Retrieving Rich text content
 
-Now, when you retrieve content of a Rich text element via a strongly typed property, content modules based on the *Youtube video* type will be resolved correctly.
+Now, when you retrieve content of a Rich text element via a strongly typed property, content items or components based on the *Youtube video* type will be resolved correctly.
 
 ```csharp
 // Retrieves the 'Coffee beverages explained' article
