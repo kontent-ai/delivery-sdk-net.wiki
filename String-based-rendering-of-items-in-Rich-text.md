@@ -16,7 +16,7 @@
 
 This information applies to Rich text model properties typed as `string`. In case you are using structured data model type 'IRichTextContent', see [Structured Rich text rendering](https://github.com/Kentico/delivery-sdk-net/wiki/Structured-Rich-text-rendering)
 
-## Linked items in Rich text
+## Content items in Rich text
 
 [Rich text elements](http://help.kenticocloud.com/authoring-experience-and-collaboration/creating-content/authoring-content-in-the-rich-text-editor#adding-linked-items) in Kentico Cloud can contain components and other content items. For example, if you write a blog post, you might want to insert a video or testimonial to a specific place in your article.
 
