@@ -1,8 +1,10 @@
 ## Introduction
 
-This information applies to Rich text model properties typed as `IRichTextContent`. In case you are using `string` data model, see [String-based rendering of linked items in Rich text](https://github.com/Kentico/delivery-sdk-net/wiki/String-based-rendering-of-items-in-Rich-text). 
+The [Rich text element](https://developer.kenticocloud.com/v1/reference#section-rich-text-element) can contain images, links to content items, content items, and components. Your application needs to define how these objects are rendered.
 
-You can influence which approach to use by [applying](https://github.com/Kentico/cloud-generators-net#parameters) the `--structuredmodel` parameter during model generation.
+This information applies to Rich text model properties typed as `IRichTextContent`. In case you are using `string` data model, see [String-based rendering of linked items in Rich text](https://github.com/Kentico/delivery-sdk-net/wiki/String-based-rendering-of-items-in-Rich-text). You can influence which approach to use by [applying](https://github.com/Kentico/cloud-generators-net#parameters) the `--structuredmodel` parameter during model generation.
+
+Resolving links to content items is covered in a [separate article](https://github.com/Kentico/delivery-sdk-net/wiki/Resolving-links-to-content-items).
 
 ## Structured Rich text data model
 
@@ -20,8 +22,9 @@ For rendering of rich text in MVC, you can use the standard approach with `Html.
 Individual blocks are rendered with their default HTML representation which matches the content provided by the Delivery API.
 
 You can provide display templates for the following block types:
-* Linked items (required) - Display template named `<ModelTypeName>.cshtml` where model type name is based on the linked item type, e.g. `Tweet.cshtml`
-* Inline images (optional) - Display template named `InlineImage.cshtml`
+* **Content items and components (required)** - Display template named `<ModelTypeName>.cshtml` where `ModelTypeName` is based on the content item or component type, e.g., `Tweet.cshtml`.
+  * You can learn more about the differences between items and components in our [API Reference](https://developer.kenticocloud.com/v1/reference#linked-content).
+* **Inline images (optional)** - Display template named `InlineImage.cshtml`.
 
 Display templates can be provided to all MVC Controllers through the Shared folder, or relatively based on the current controller.
 
