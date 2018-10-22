@@ -16,7 +16,7 @@
 
 This information applies to Rich text model properties typed as `string`. In case you are using structured data model type 'IRichTextContent', see [Structured Rich text rendering](https://github.com/Kentico/delivery-sdk-net/wiki/Structured-Rich-text-rendering)
 
-## Content items in Rich text
+## Content items and components in Rich text
 
 [Rich text elements](http://help.kenticocloud.com/authoring-experience-and-collaboration/creating-content/authoring-content-in-the-rich-text-editor#adding-linked-items) in Kentico Cloud can contain components and other content items. For example, if you write a blog post, you might want to insert a video or testimonial to a specific place in your article.
 
@@ -34,6 +34,8 @@ To display the component or content item in the rich text on your website, you n
 4. [Retrieve content](#retrieving-rich-text-content) of a Rich text element.
 
 For example, let's say you want to add YouTube videos to your article. In such case, you would need a content type *YouTube video* with a single Text element for the *Video ID*.
+
+To learn more about content items and components in rich text, see our [API Reference](https://developer.kenticocloud.com/v1/reference#linked-content).
 
 ## Defining a content type model
 
