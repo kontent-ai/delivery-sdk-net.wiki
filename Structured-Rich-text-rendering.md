@@ -23,6 +23,7 @@ Individual blocks are rendered with their default HTML representation which matc
 
 You can provide display templates for the following block types:
 * **Content items and components (required)** - Display template named `<ModelTypeName>.cshtml` where `ModelTypeName` is based on the content item or component type, e.g., `Tweet.cshtml`.
+  * Items and components are resolved using the same mechanism, your application does not need to differentiate them.
   * You can learn more about the differences between items and components in our [API Reference](https://developer.kenticocloud.com/v1/reference#linked-content).
 * **Inline images (optional)** - Display template named `InlineImage.cshtml`.
 
