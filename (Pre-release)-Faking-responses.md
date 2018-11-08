@@ -1,3 +1,8 @@
+**Disclaimer:** This version has not been released yet.
+
+***
+
+
 If you need to instantiate `DeliveryItemResponse`, `DeliveryItemListingResponse`, `ContentItem` objects, or your custom strongly-typed models with custom data (that is when you don't want to connect to the Delivery service directly from your unit tests), you may want to inject your own instance of `HttpClient`.
 
 First, you need to fake the `HttpMessageHandler` class. The method of doing so is well described at [StackOverflow](https://stackoverflow.com/questions/22223223/how-to-pass-in-a-mocked-httpclient-in-a-net-test/22264503#22264503). We recommend using [RichardSzalay.MockHttp](https://www.nuget.org/packages/RichardSzalay.MockHttp/) NuGet package:
