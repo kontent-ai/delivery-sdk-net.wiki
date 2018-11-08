@@ -66,12 +66,12 @@ You can register your custom implementations of the SDK interfaces (such as `ICo
 
 ```csharp
 public void ConfigureServices(IServiceCollection services)
-    {
-        services.AddSingleton<IContentLinkUrlResolver, CustomContentLinkUrlResolver>();
-        services.AddSingleton<IResiliencePolicyProvider, CustomPolicyProvider>();
+{
+    services.AddSingleton<IContentLinkUrlResolver, CustomContentLinkUrlResolver>();
+    services.AddSingleton<IResiliencePolicyProvider, CustomPolicyProvider>();
 
-        services.AddDeliveryClient(Configuration);
-    }
+    services.AddDeliveryClient(Configuration);
+}
 ```
 
 ![Analytics](https://kentico-ga-beacon.azurewebsites.net/api/UA-69014260-4/Kentico/delivery-sdk-net/wiki/Using-the-ASP.NET-Core-Configuration-API-and-DI-to-Instantiate-the-DeliveryClient?pixel)
