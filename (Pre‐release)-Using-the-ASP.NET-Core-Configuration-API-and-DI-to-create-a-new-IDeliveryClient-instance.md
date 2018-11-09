@@ -23,18 +23,14 @@ First, you need to create or extend the *appsettings.json* file. The properties 
 }
 ```
 
-Then, you have to bind the configuration file to the `DeliveryOptions` object. To register the `IDeliveryClient` instance with the configuration, you can use the `AddDeliveryClient` extension method on the `IServiceCollection` interface.
+To register the `IDeliveryClient` instance with the configuration, you can use the `AddDeliveryClient` extension method on the `IServiceCollection` interface.
 
 ```csharp
 public class Startup
 {
-    public Startup(IHostingEnvironment env)
+    public Startup(IConfiguration configuration)
     {
-        var builder = new ConfigurationBuilder()
-            .SetBasePath(env.ContentRootPath)
-            .AddJsonFile("appsettings.json", optional: true, reloadOnChange: true)
-            .AddEnvironmentVariables();
-        Configuration = builder.Build();
+        Configuration = configuration;
     }
 
     public IConfigurationRoot Configuration { get; }
@@ -44,6 +40,27 @@ public class Startup
         services.AddDeliveryClient(Configuration);
     }
 }
+```
+
+There is also a possibility to use `DeliveryOptionsBuilder` in the `AddDeliveryClient` method.
+
+```csharp
+services.AddDeliveryClient(builder =>
+    builder
+        .WithProjectId("<ProjectId_Value>")
+
+        // Sample production configuration
+        .UseSecuredProductionApi("<SecuredApiKey_Value>")
+        .WithCustomEndpoint("<ProductionEndpoint_Value>")
+        .WithMaxRetryAttempts(3)
+        /* Sample alternative preview configuration:
+
+        .UsePreviewApi("<PreviewApiKey_Value>")
+        .DisableResilienceLogic
+        .WithCustomEndpoint("<PreviewEndpoint_Value>")
+        */
+        .Build()
+);
 ```
 
 And that's it. Now you can use the injected `IDeliveryClient` object which uses `DeliveryOptions` internally.
