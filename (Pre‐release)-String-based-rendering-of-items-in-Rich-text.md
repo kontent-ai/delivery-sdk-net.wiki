@@ -136,9 +136,15 @@ public class MyDefaultResolver : IInlineContentItemsResolver<object>
             return "Content not available.";
     }
 }
+```
+```csharp
+services.AddSingleton<IInlineContentItemsResolver<object>, MyDefaultResolver>();
+services.AddDeliveryClient(Configuration);
+```
 
-...
+or
 
+```csharp
 IDeliveryClient client = DeliveryClientBuilder
     .WithProjectId("975bf280-fd91-488c-994c-2f04416e5ee3")
     // Registers a custom resolver as the default resolver
