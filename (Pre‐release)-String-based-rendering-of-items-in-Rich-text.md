@@ -98,7 +98,15 @@ Components are always available, as they are an integral part of their Rich text
 
 ## Registering a resolver
 
-Once you implement the resolver, you need to register it in an instance of the `IDeliveryClient` interface by using the `DeliveryClientBuilder` class.
+Once you implement the resolver, you need to register it into `IServiceCollection`
+
+```csharp
+// Register the resolver and provider into an IServiceCollection or another framework you are using for dependency injection
+services.AddSingleton<IInlineContentItemsResolver<YoutubeVideo>, YoutubeVideoResolver>();
+services.AddSingleton<ICodeFirstTypeProvider, CustomTypeProvider>();
+services.AddDeliveryClient(Configuration);
+```
+or set it to `IDeliveryClient` instance by using the `DeliveryClientBuilder` class.
 
 ```csharp
 using KenticoCloud.Delivery;
