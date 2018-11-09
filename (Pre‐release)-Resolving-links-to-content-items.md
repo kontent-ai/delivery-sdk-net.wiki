@@ -78,10 +78,18 @@ Property | Description | Example
 
 ## Registering a resolver
 
-Once you implement the link resolver, you need to register it through the `DeliveryClientBuilder` class.
+Once you implement the link resolver, you need to register it into `IServiceCollection`
 
 ```csharp
-// Sets the resolver as an optional dependency of the `IDeliveryClient` interface implementation
+// Register the resolver into an IServiceCollection or other framework you are using for dependency injection
+services.AddSingleton<IContentLinkUrlResolver, CustomContentLinkUrlResolver>();
+services.AddDeliveryClient(Configuration);
+```
+
+or through the `DeliveryClientBuilder` class
+
+```csharp
+// Sets the resolver as an optional dependency of the `IDeliveryClient` instance
 IDeliveryClient client = DeliveryClientBuilder
     .WithProjectId("975bf280-fd91-488c-994c-2f04416e5ee3")
     .WithContentLinkUrlResolver(new CustomContentLinkUrlResolver())
