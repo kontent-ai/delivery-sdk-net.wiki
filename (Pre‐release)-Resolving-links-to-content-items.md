@@ -86,7 +86,7 @@ services.AddSingleton<IContentLinkUrlResolver, CustomContentLinkUrlResolver>();
 services.AddDeliveryClient(Configuration);
 ```
 
-or through the `DeliveryClientBuilder` class
+or set it to `IDeliveryClient` instance through the `DeliveryClientBuilder` class
 
 ```csharp
 // Sets the resolver as an optional dependency of the `IDeliveryClient` instance
