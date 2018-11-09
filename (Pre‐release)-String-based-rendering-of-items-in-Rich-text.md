@@ -137,12 +137,15 @@ public class MyDefaultResolver : IInlineContentItemsResolver<object>
     }
 }
 ```
+
+Once you implement the resolver, you need to register it into `IServiceCollection`
+
 ```csharp
 services.AddSingleton<IInlineContentItemsResolver<object>, MyDefaultResolver>();
 services.AddDeliveryClient(Configuration);
 ```
 
-or
+or set it to `IDeliveryClient` instance by using the `DeliveryClientBuilder` class.
 
 ```csharp
 IDeliveryClient client = DeliveryClientBuilder
