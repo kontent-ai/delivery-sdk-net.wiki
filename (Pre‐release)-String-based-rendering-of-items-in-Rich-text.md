@@ -139,7 +139,6 @@ public class MyDefaultResolver : IInlineContentItemsResolver<object>
 
 ...
 
-// Registers a custom resolver as the default resolver
 IDeliveryClient client = DeliveryClientBuilder
     .WithProjectId("975bf280-fd91-488c-994c-2f04416e5ee3")
     // Registers a custom resolver as the default resolver
