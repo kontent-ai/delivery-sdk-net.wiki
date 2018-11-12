@@ -6,14 +6,14 @@
 
 <!-- TOC -->
 
-- [Contents](#contents)
-- [Introduction](#introduction)
-- [Content items and components in Rich text](#content-items-and-components-in-rich-text)
-- [Defining a content type model](#defining-a-content-type-model)
-- [Implementing a resolver](#implementing-a-resolver)
-- [Registering a resolver](#registering-a-resolver)
-    - [Custom default resolver](#custom-default-resolver)
-- [Retrieving Rich text content](#retrieving-rich-text-content)
+1. [Contents](#contents)
+1. [Introduction](#introduction)
+1. [Content items and components in Rich text](#content-items-and-components-in-rich-text)
+1. [Defining a content type model](#defining-a-content-type-model)
+1. [Implementing a resolver](#implementing-a-resolver)
+1. [Registering a resolver](#registering-a-resolver)
+    1. [Custom default resolver](#custom-default-resolver)
+1. [Retrieving Rich text content](#retrieving-rich-text-content)
 
 <!-- /TOC -->
 
