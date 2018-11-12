@@ -70,7 +70,7 @@ public void ConfigureServices(IServiceCollection services)
 }
 ```
 
-There is also a possibility to use `DeliveryOptionsBuilder` in the `AddDeliveryClient` method.
+You can also use the `DeliveryOptionsBuilder` in the `AddDeliveryClient` method.
 
 ```csharp
 services.AddDeliveryClient(builder =>
