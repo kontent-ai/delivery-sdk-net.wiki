@@ -44,9 +44,9 @@ To learn more about content items and components in rich text, see our [API Refe
 
 ## Defining a content type model
 
-First, you need to define a strongly typed model of the *YouTube video* content type. For more information about models, see [Working with strongly-typed models](https://github.com/Kentico/delivery-sdk-net/wiki/Working-with-Strongly-Typed-Models-(aka-Code-First-Approach)).
+First, you need to define a strongly typed model of the *YouTube video* content type. For more information about models, see [Working with strongly typed models](https://github.com/Kentico/delivery-sdk-net/wiki/Working-with-Strongly-Typed-Models-(aka-Code-First-Approach)).
 
-For example, a model for the *YouTube video* can look like this:
+For example, a model for the *YouTube video* content type can look like this:
 
 ```csharp
 namespace DancingGoat.Models.ContentTypes
@@ -94,14 +94,15 @@ When are content items available?
 * For live environment, a content item is available when published, and unavailable when deleted or unpublished.
 * For preview environment, a content item is available when it exists in the project inventory, and unavailable when deleted.
 
-Components are always available, as they are an integral part of their Rich text element.
+Components are always available, as they are part of the Rich text element.
 
 ## Registering a resolver
 
-Once you implement the resolver, you need to register it into `IServiceCollection`
+Once you implement the resolver, you need to either register it into `IServiceCollection`
 
 ```csharp
-// Register the resolver and provider into an IServiceCollection or another framework you are using for dependency injection
+// Registers the resolver and provider into an IServiceCollection
+// or another framework you are using for dependency injection
 services.AddSingleton<IInlineContentItemsResolver<YoutubeVideo>, YoutubeVideoResolver>();
 services.AddSingleton<ICodeFirstTypeProvider, CustomTypeProvider>();
 services.AddDeliveryClient(Configuration);
@@ -138,7 +139,7 @@ public class MyDefaultResolver : IInlineContentItemsResolver<object>
 }
 ```
 
-Once you implement the resolver, you need to register it into `IServiceCollection`
+Once you implement the resolver, you need to either register it into `IServiceCollection`
 
 ```csharp
 services.AddSingleton<IInlineContentItemsResolver<object>, MyDefaultResolver>();
@@ -157,7 +158,7 @@ IDeliveryClient client = DeliveryClientBuilder
 
 ## Retrieving Rich text content
 
-Now, when you retrieve content of a Rich text element via a strongly-typed property, content items or components based on the *YouTube video* type will be resolved correctly.
+Now, when you retrieve content of a Rich text element via a strongly-typed property, content items and components based on the *YouTube video* type will be resolved correctly.
 
 ```csharp
 // Retrieves the 'Coffee beverages explained' article
