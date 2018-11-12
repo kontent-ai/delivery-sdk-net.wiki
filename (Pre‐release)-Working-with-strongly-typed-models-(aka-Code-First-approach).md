@@ -152,7 +152,7 @@ public class CustomTypeProvider : ICodeFirstTypeProvider
 }
 ```
 
-And register it into `IServiceCollection`
+Next, you either register the type provider within `IServiceCollection`
 
 ```csharp
 services.AddSingleton<ICodeFirstTypeProvider, CustomTypeProvider>();
