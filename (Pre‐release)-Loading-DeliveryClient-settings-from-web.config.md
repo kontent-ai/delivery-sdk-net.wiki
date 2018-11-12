@@ -2,11 +2,9 @@
 
 ***
 
-
-**Using the following approach to load DeliveryClient settings from web.config is supported only up to version 7.0.0 of the SDK.**
+**Note**: From version 8 of the Delivery SDK, the following approach is no longer supported.
 
 When you want to use the *web.config* file to set up the `DeliveryClient`, you can take advantage of the `ConfigurationManagerProvider` which makes it easy to access the settings.
-
 
 ```xml
 <configuration>
