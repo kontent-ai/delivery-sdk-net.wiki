@@ -2,7 +2,6 @@
 
 ***
 
-
 ## Contents
 
 <!-- TOC -->
@@ -78,10 +77,11 @@ Property | Description | Example
 
 ## Registering a resolver
 
-Once you implement the link resolver, you need to register it into `IServiceCollection`
+Once you implement the link resolver, you need to either register the resolver within `IServiceCollection`
 
 ```csharp
-// Register the resolver into an IServiceCollection or other framework you are using for dependency injection
+// Registers the resolver into an IServiceCollection
+// or other framework you are using for dependency injection
 services.AddSingleton<IContentLinkUrlResolver, CustomContentLinkUrlResolver>();
 services.AddDeliveryClient(Configuration);
 ```
