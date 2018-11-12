@@ -1,8 +1,4 @@
-**Disclaimer:** This version has not been released yet.
-
-***
-
-**Note**: From version 8 of the Delivery SDK, the following approach is no longer supported.
+**Note**: The following approach is supported in SDK version 7 and below. It is NOT supported in SDK version 8 and later. See [Releases](https://github.com/Kentico/delivery-sdk-net/releases).
 
 When you want to use the *web.config* file to set up the `DeliveryClient`, you can take advantage of the `ConfigurationManagerProvider` which makes it easy to access the settings.
 
