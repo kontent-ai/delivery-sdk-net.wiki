@@ -1,17 +1,6 @@
 ## Contents
 
-<!-- TOC -->
-
-1. [Contents](#contents)
-1. [Introduction](#introduction)
-1. [Content items and components in Rich text](#content-items-and-components-in-rich-text)
-1. [Defining a content type model](#defining-a-content-type-model)
-1. [Implementing a resolver](#implementing-a-resolver)
-1. [Registering a resolver](#registering-a-resolver)
-    1. [Custom default resolver](#custom-default-resolver)
-1. [Retrieving Rich text content](#retrieving-rich-text-content)
-
-<!-- /TOC -->
+<!-- TOC -->autoauto- [Contents](#contents)auto- [Introduction](#introduction)auto- [Content items and components in Rich text](#content-items-and-components-in-rich-text)auto- [Defining a content type model](#defining-a-content-type-model)auto- [Implementing a resolver](#implementing-a-resolver)auto- [Registering a resolver](#registering-a-resolver)auto    - [Custom default resolver](#custom-default-resolver)auto- [Retrieving Rich text content](#retrieving-rich-text-content)autoauto<!-- /TOC -->
 
 ## Introduction
 
@@ -94,16 +83,18 @@ Components are always available, as they are part of the Rich text element.
 
 ## Registering a resolver
 
-Once you implement the resolver, you need to either register it into `IServiceCollection`
+Once you implement the resolver, you need to either register it in `IServiceCollection`
 
 ```csharp
 // Registers the resolver and provider into an IServiceCollection
 // or another framework you are using for dependency injection
-services.AddSingleton<IInlineContentItemsResolver<YoutubeVideo>, YoutubeVideoResolver>();
-services.AddSingleton<ICodeFirstTypeProvider, CustomTypeProvider>();
-services.AddDeliveryClient(Configuration);
+services.
+    .AddDeliveryInlineContentItemsResolver<YoutubeVideo, YoutubeVideoResolver>()
+    .AddSingleton<ICodeFirstTypeProvider, CustomTypeProvider>()
+    .AddDeliveryClient(Configuration);
 ```
-or set it to `IDeliveryClient` instance by using the `DeliveryClientBuilder` class.
+
+or within the `IDeliveryClient` instance by using the `DeliveryClientBuilder` class.
 
 ```csharp
 using KenticoCloud.Delivery;
@@ -135,14 +126,15 @@ public class MyDefaultResolver : IInlineContentItemsResolver<object>
 }
 ```
 
-Once you implement the resolver, you need to either register it into `IServiceCollection`
+Once you implement the resolver, you need to either register it in `IServiceCollection`
 
 ```csharp
-services.AddSingleton<IInlineContentItemsResolver<object>, MyDefaultResolver>();
-services.AddDeliveryClient(Configuration);
+services.
+    AddDeliveryInlineContentItemsResolver<object, MyDefaultResolver>()
+    AddDeliveryClient(Configuration);
 ```
 
-or set it to `IDeliveryClient` instance by using the `DeliveryClientBuilder` class.
+or within the `IDeliveryClient` instance by using the `DeliveryClientBuilder` class.
 
 ```csharp
 IDeliveryClient client = DeliveryClientBuilder
