@@ -1,6 +1,7 @@
 ## Contents
 
 <!-- TOC -->
+
 1. [Contents](#contents)
 1. [Introduction](#introduction)
 1. [Content items and components in Rich text](#content-items-and-components-in-rich-text)
@@ -9,6 +10,7 @@
 1. [Registering a resolver](#registering-a-resolver)
     1. [Custom default resolver](#custom-default-resolver)
 1. [Retrieving Rich text content](#retrieving-rich-text-content)
+
 <!-- /TOC -->
 
 ## Introduction
@@ -92,18 +94,16 @@ Components are always available, as they are part of the Rich text element.
 
 ## Registering a resolver
 
-Once you implement the resolver, you need to either register it in `IServiceCollection`
+Once you implement the resolver, you need to either register it into `IServiceCollection`
 
 ```csharp
 // Registers the resolver and provider into an IServiceCollection
 // or another framework you are using for dependency injection
-services.
-    .AddDeliveryInlineContentItemsResolver<YoutubeVideo, YoutubeVideoResolver>()
-    .AddSingleton<ICodeFirstTypeProvider, CustomTypeProvider>()
-    .AddDeliveryClient(Configuration);
+services.AddSingleton<IInlineContentItemsResolver<YoutubeVideo>, YoutubeVideoResolver>();
+services.AddSingleton<ICodeFirstTypeProvider, CustomTypeProvider>();
+services.AddDeliveryClient(Configuration);
 ```
-
-or within the `IDeliveryClient` instance by using the `DeliveryClientBuilder` class.
+or set it to `IDeliveryClient` instance by using the `DeliveryClientBuilder` class.
 
 ```csharp
 using KenticoCloud.Delivery;
@@ -135,15 +135,14 @@ public class MyDefaultResolver : IInlineContentItemsResolver<object>
 }
 ```
 
-Once you implement the resolver, you need to either register it in `IServiceCollection`
+Once you implement the resolver, you need to either register it into `IServiceCollection`
 
 ```csharp
-services.
-    AddDeliveryInlineContentItemsResolver<object, MyDefaultResolver>()
-    AddDeliveryClient(Configuration);
+services.AddSingleton<IInlineContentItemsResolver<object>, MyDefaultResolver>();
+services.AddDeliveryClient(Configuration);
 ```
 
-or within the `IDeliveryClient` instance by using the `DeliveryClientBuilder` class.
+or set it to `IDeliveryClient` instance by using the `DeliveryClientBuilder` class.
 
 ```csharp
 IDeliveryClient client = DeliveryClientBuilder
