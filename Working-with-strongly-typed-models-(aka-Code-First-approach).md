@@ -151,9 +151,8 @@ public class CustomTypeProvider : ICodeFirstTypeProvider
 Next, you either register the type provider within `IServiceCollection`
 
 ```csharp
-services
-    .AddSingleton<ICodeFirstTypeProvider, CustomTypeProvider>();
-    .AddDeliveryClient(Configuration);
+services.AddSingleton<ICodeFirstTypeProvider, CustomTypeProvider>();
+services.AddDeliveryClient(Configuration);
 ```
 
 or pass it to the `DeliveryClientBuilder`.
@@ -186,9 +185,8 @@ public class CustomPropertyMapper : ICodeFirstPropertyMapper
 }
 
 // Registers the custom property mapper to the IServiceCollection or other framework you are using for dependency injection
-services
-    .AddSingleton<ICodeFirstPropertyMapper, CustomPropertyMapper>();
-    .AddDeliveryClient(Configuration);
+services.AddSingleton<ICodeFirstPropertyMapper, CustomPropertyMapper>();
+services.AddDeliveryClient(Configuration);
 
 // Registers the custom property mapper within a delivery client using builder
 CustomPropertyMapper customPropertyMapper = new CustomPropertyMapper();
