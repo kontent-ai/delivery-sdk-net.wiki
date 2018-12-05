@@ -78,9 +78,8 @@ Once you implement the link resolver, you need to either register the resolver w
 ```csharp
 // Registers the resolver into an IServiceCollection
 // or other framework you are using for dependency injection
-services
-    .AddSingleton<IContentLinkUrlResolver, CustomContentLinkUrlResolver>();
-    .AddDeliveryClient(Configuration);
+services.AddSingleton<IContentLinkUrlResolver, CustomContentLinkUrlResolver>();
+services.AddDeliveryClient(Configuration);
 ```
 
 or set it to `IDeliveryClient` instance through the `DeliveryClientBuilder` class
