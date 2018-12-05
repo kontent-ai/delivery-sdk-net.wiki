@@ -1,6 +1,6 @@
 ## Basic usage
 
-To create a new `IDeliveryClient` instance, you have the option of passing a function that returns a valid  [`DeliveryOptions`](https://github.com/Kentico/delivery-sdk-net/blob/master/KenticoCloud.Delivery/Configuration/DeliveryOptions%20.cs) object to the `DeliveryClientBuilder` class.
+To create a new `IDeliveryClient` instance, you have the option of passing a function that returns valid  [`DeliveryOptions`](https://github.com/Kentico/delivery-sdk-net/blob/master/KenticoCloud.Delivery/Configuration/DeliveryOptions%20.cs) object to the `DeliveryClientBuilder` class.
 
 A better approach would be to use Dependency Injection. The `DeliveryClient` supports any IoC Container. Here's an example of usage with the [standard .NET Core container](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/dependency-injection) and [ASP.NET Core Configuration API](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/configuration).
 
@@ -59,10 +59,10 @@ You can register your custom implementations of the SDK interfaces (such as `ICo
 ```csharp
 public void ConfigureServices(IServiceCollection services)
 {
-    services
-        .AddSingleton<IContentLinkUrlResolver, CustomContentLinkUrlResolver>();
-        .AddSingleton<IResiliencePolicyProvider, CustomPolicyProvider>();
-        .AddDeliveryClient(Configuration);
+    services.AddSingleton<IContentLinkUrlResolver, CustomContentLinkUrlResolver>();
+    services.AddSingleton<IResiliencePolicyProvider, CustomPolicyProvider>();
+
+    services.AddDeliveryClient(Configuration);
 }
 ```
 
@@ -73,12 +73,12 @@ services.AddDeliveryClient(builder =>
     builder
         .WithProjectId("<ProjectId_Value>")
 
-        // Example production configuration:
+        // Sample production configuration
         .UseSecuredProductionApi("<SecuredApiKey_Value>")
         .WithCustomEndpoint("<ProductionEndpoint_Value>")
         .WithMaxRetryAttempts(3)
+        /* Sample alternative preview configuration:
 
-        /* Example alternative preview configuration:
         .UsePreviewApi("<PreviewApiKey_Value>")
         .DisableResilienceLogic
         .WithCustomEndpoint("<PreviewEndpoint_Value>")
