@@ -13,6 +13,7 @@ Welcome to the Kentico Cloud Delivery .NET SDK documentation.
   * [Support for custom types in models via "Value Converters"](Support-for-custom-types-in-models-via-"Value-Converters")
 * **Unit testing**
   * [Faking responses](Faking-responses)
+* [**Release & version management**](Release-&-version-management)
 
 ***
 
