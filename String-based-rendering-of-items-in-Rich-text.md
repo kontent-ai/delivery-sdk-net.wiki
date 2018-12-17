@@ -99,7 +99,7 @@ Once you implement the resolver, you need to either register it into `IServiceCo
 ```csharp
 // Registers the resolver and provider into an IServiceCollection
 // or another framework you are using for dependency injection
-services.AddSingleton<IInlineContentItemsResolver<YoutubeVideo>, YoutubeVideoResolver>();
+services.AddDeliveryInlineContentItemsResolver<YoutubeVideo, YoutubeVideoResolver>();
 services.AddSingleton<ICodeFirstTypeProvider, CustomTypeProvider>();
 services.AddDeliveryClient(Configuration);
 ```
@@ -114,7 +114,7 @@ using KenticoCloud.Delivery.InlineContentItems;
 IDeliveryClient client = DeliveryClientBuilder
     .WithProjectId("975bf280-fd91-488c-994c-2f04416e5ee3")
     // Registers inline content item resolver for the 'YouTube video' type
-    .WithInlineContentItemsResolver<YoutubeVideo>(new YoutubeVideoResolver())
+    .WithInlineContentItemsResolver(new YoutubeVideoResolver())
     // Registers strongly-typed models
     .WithCodeFirstTypeProvider(new CustomTypeProvider())
     .Build();
@@ -138,7 +138,7 @@ public class MyDefaultResolver : IInlineContentItemsResolver<object>
 Once you implement the resolver, you need to either register it into `IServiceCollection`
 
 ```csharp
-services.AddSingleton<IInlineContentItemsResolver<object>, MyDefaultResolver>();
+services.AddDeliveryInlineContentItemsResolver<object, MyDefaultResolver>();
 services.AddDeliveryClient(Configuration);
 ```
 
@@ -148,7 +148,7 @@ or set it to `IDeliveryClient` instance by using the `DeliveryClientBuilder` cla
 IDeliveryClient client = DeliveryClientBuilder
     .WithProjectId("975bf280-fd91-488c-994c-2f04416e5ee3")
     // Registers a custom resolver as the default resolver
-    .WithInlineContentItemsResolver<object>(new MyDefaultResolver())
+    .WithInlineContentItemsResolver(new MyDefaultResolver())
     .Build();
 ```
 
