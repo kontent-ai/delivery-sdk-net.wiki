@@ -77,6 +77,8 @@ For Rich text elements, use either `string` to receive HTML code resolved using 
 
 #### Typing Custom element
 
+[Custom element](https://developer.kenticocloud.com/docs/integrating-content-editing-features) is also simple element and `string` type should be used for it.
+
 ### Naming the properties
 
 By default, the model properties and content elements are matched by codenames of the elements. The SDK tries to convert the element codenames to [PascalCase](https://msdn.microsoft.com/en-us/library/x2dbyw72(v=vs.71)). For example, a content element with the codename of `article_title` translates to a property called `ArticleTitle`.
