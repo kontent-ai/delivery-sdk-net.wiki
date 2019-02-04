@@ -9,7 +9,7 @@
         1. [Typing simple elements](#typing-simple-elements)
         1. [Typing Linked Items](#typing-linked-items)
         1. [Typing Rich text](#typing-rich-text)
-        1. [Typing Custom element](#typing-custom-element)
+        1. [Typing Custom elements](#typing-custom-elements)
     1. [Naming the properties](#naming-the-properties)
     1. [Examples](#examples)
 1. [Generating models](#generating-models)
