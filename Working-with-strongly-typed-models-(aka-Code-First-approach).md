@@ -75,9 +75,9 @@ Depending on your scenario, use one of the following as the data type parameter:
 
 For Rich text elements, use either `string` to receive HTML code resolved using string-based resolver as outlined in [Rendering linked items in Rich text](https://github.com/Kentico/delivery-sdk-net/wiki/String-based-rendering-of-linked-items-in-Rich-text) or `IRichTextContent` to retrieve rich text content as [structured data](https://github.com/Kentico/delivery-sdk-net/wiki/Structured-Rich-text-rendering).
 
-#### Typing Custom element
+#### Typing Custom elements
 
-[Custom element](https://developer.kenticocloud.com/docs/integrating-content-editing-features) is also simple element and `string` type should be used for it.
+For [Custom elements](https://developer.kenticocloud.com/docs/integrating-content-editing-features), use the `string` type. Custom elements behave as simple text-based elements.
 
 ### Naming the properties
 
