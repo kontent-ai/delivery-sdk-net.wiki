@@ -44,4 +44,4 @@ These .NET versions are not compatible with TLS v1.1 or higher. To keep your int
 
 If you have any questions about how to make .NET or other languages work regarding TLS, don't hesitate to reach out to us.
 
-![Analytics](https://kentico-ga-beacon.azurewebsites.net/api/UA-69014260-4/Kentico/delivery-sdk-net/wiki/F?pixel)
+![Analytics](https://kentico-ga-beacon.azurewebsites.net/api/UA-69014260-4/Kentico/delivery-sdk-net/wiki/Fixing-error:-Could-not-create-SSL-TLS-secure-channel?pixel)
