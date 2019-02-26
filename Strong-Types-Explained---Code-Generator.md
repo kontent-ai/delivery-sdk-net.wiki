@@ -84,7 +84,7 @@ As an example, you can create several Kentico Cloud content types that don't nec
 
 You can mix and match to your liking.
 
-Unless you wish to get goodies explained in [part 4](https://forums.kenticocloud.com/discussion/34/strong-types-explained-why-the-runtime-typing/), you can omit the `--withtypeprovider` option altogether. This way you can rely on automatic matching (codenames converted to [PascalCase](https://msdn.microsoft.com/en-us/library/x2dbyw72(v=vs.71) "PascalCase")).
+Unless you wish to get goodies explained in [part 4](https://github.com/Kentico/delivery-sdk-net/wiki/Strong-Types-Explained---Why-the-Runtime-Typing), you can omit the `--withtypeprovider` option altogether. This way you can rely on automatic matching (codenames converted to [PascalCase](https://msdn.microsoft.com/en-us/library/x2dbyw72(v=vs.71) "PascalCase")).
 
 ### Wrapping Up
 
@@ -92,4 +92,6 @@ In this part of the series, we've explained why strong types for content items a
 
 What about you? Do you like the idea of strongly typed content? In which situations do you use strongly typed content? Is there anything you miss in the article, the code generator or in the overall concept of strongly typed content? Let us know in the comments below!
 
-Now, let's continue to the [part 2](https://forums.kenticocloud.com/discussion/32/strong-types-explained-usage/) that covers how easily you can use strong typing.
+Now, let's continue to the [part 2](https://github.com/Kentico/delivery-sdk-net/wiki/Strong-Types-Explained---Usage) that covers how easily you can use strong typing.
+
+![Analytics](https://kentico-ga-beacon.azurewebsites.net/api/UA-69014260-4/Kentico/delivery-sdk-net/wiki/Strong-Types-Explained---Code-Generator?pixel)
