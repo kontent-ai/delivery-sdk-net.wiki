@@ -10,6 +10,12 @@ Welcome to the Kentico Cloud Delivery .NET SDK documentation.
   * [Resolving links to content items](Resolving-links-to-content-items)
   * [Structured Rich text rendering](https://github.com/Kentico/delivery-sdk-net/wiki/Structured-Rich-text-rendering)
   * [String-based rendering of linked items in Rich text elements](String-based-rendering-of-items-in-Rich-text)
+  * Strong Types Explained serie
+    * [Explained Code Generator](https://github.com/Kentico/delivery-sdk-net/wiki/Strong-Types-Explained---Code-Generator)
+    * [Explained Usage](https://github.com/Kentico/delivery-sdk-net/wiki/Strong-Types-Explained---Usage)
+    * [Explained Inheritance](https://github.com/Kentico/delivery-sdk-net/wiki/Strong-Types-Explained---Inheritance)
+    * [Explained Why the Runtime Typing](https://github.com/Kentico/delivery-sdk-net/wiki/Strong-Types-Explained---Why-the-Runtime-Typing)
+    * [Explained How to Use Runtime Typing](https://github.com/Kentico/delivery-sdk-net/wiki/Strong-Types-Explained---How-to-Use-Runtime-Typing)
   * [Working with strongly typed models](Working-with-strongly-typed-models)
   * [Support for custom types in models via "Value Converters"](Support-for-custom-types-in-models-via-"Value-Converters")
 * **Unit testing**
