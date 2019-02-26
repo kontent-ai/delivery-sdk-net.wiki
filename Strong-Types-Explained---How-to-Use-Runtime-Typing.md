@@ -47,6 +47,8 @@ If you have any ideas about strong types, you're more than welcome to tell us vi
 
 In this final part of the series, we've shown how to utilize runtime typing quickly in apps. We've also touched on what we're up to in the near future.
 
-Together with the [GitHub wiki](https://github.com/Kentico/delivery-sdk-net/wiki/Working-with-Strongly-Typed-Models-(aka-Code-First-Approach)), this series of articles should give you a good head start to use runtime typing and all the strong type infrastructure in your projects.
+Together with the ["Working with Strongly Typed Models"](https://github.com/Kentico/delivery-sdk-net/wiki/Working-with-Strongly-Typed-Models)), this series of articles should give you a good head start to use runtime typing and all the strong type infrastructure in your projects.
 
 Also, stay tuned as we plan on writing a similar article on MVC display templates!
+
+![Analytics](https://kentico-ga-beacon.azurewebsites.net/api/UA-69014260-4/Kentico/delivery-sdk-net/wiki/Strong-Types-Explained---How-to-Use-Runtime-Typing?pixel)
