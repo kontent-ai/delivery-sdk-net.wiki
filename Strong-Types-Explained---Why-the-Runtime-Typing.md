@@ -68,4 +68,6 @@ In this part of the series, we've gone through why we had implemented the runtim
 
 What about you? Did you miss anything in the article? Was it easy to understand? Let us know!
 
-Soon, we'll move onto the [part 5](https://forums.kenticocloud.com/discussion/35/strong-types-explained-how-to-use-runtime-typing/) to see how you can use runtime typing.
+Soon, we'll move onto the [part 5](https://github.com/Kentico/delivery-sdk-net/wiki/Strong-Types-Explained---How-to-Use-Runtime-Typing) to see how you can use runtime typing.
+
+![Analytics](https://kentico-ga-beacon.azurewebsites.net/api/UA-69014260-4/Kentico/delivery-sdk-net/wiki/Strong-Types-Explained---Why-the-Runtime-Typing?pixel)
