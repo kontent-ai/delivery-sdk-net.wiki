@@ -86,7 +86,7 @@ You can declare a property with a slightly different name, of the same type and 
         // Other properties ...
     }
 
-Now, request those Brewers and Coffee using the automatic runtime typing functionality (explained in parts [4](https://forums.kenticocloud.com/discussion/34/strong-types-explained-why-the-runtime-typing/) and [5](https://forums.kenticocloud.com/discussion/35/strong-types-explained-how-to-use-runtime-typing/)) by specifying `object` as the generic type parameter:
+Now, request those Brewers and Coffee using the automatic runtime typing functionality (explained in parts [4](https://github.com/Kentico/delivery-sdk-net/wiki/Strong-Types-Explained---Why-the-Runtime-Typing) and [5](https://github.com/Kentico/delivery-sdk-net/wiki/Strong-Types-Explained---How-to-Use-Runtime-Typing)) by specifying `object` as the generic type parameter:
 
     var brewersAndCoffeeAsProducts = (await client.GetItemsAsync<object>(new InFilter("system.type", "brewer", "coffee"))).Items;
 
@@ -107,4 +107,6 @@ In this part of the series, you've learned how you can make quick provisions to 
 
 What about you? Do you like the ways of implementing inheritance? Would you like to see the support of inheritance in Kentico Cloud content types? We'd be happy to hear about it in the comments below!
 
-Now, let's continue to the [part 4](https://forums.kenticocloud.com/discussion/34/strong-types-explained-why-the-runtime-typing/) to see what an automatic runtime typing is and why we've implemented it in the [Delivery .NET SDK](https://github.com/Kentico/delivery-sdk-net).
+Now, let's continue to the [part 4](https://github.com/Kentico/delivery-sdk-net/wiki/Strong-Types-Explained---Why-the-Runtime-Typing) to see what an automatic runtime typing is and why we've implemented it in the [Delivery .NET SDK](https://github.com/Kentico/delivery-sdk-net).
+
+![Analytics](https://kentico-ga-beacon.azurewebsites.net/api/UA-69014260-4/Kentico/delivery-sdk-net/wiki/Strong-Types-Explained---Inheritance?pixel)
