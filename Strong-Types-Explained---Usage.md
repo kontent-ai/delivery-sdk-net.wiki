@@ -38,7 +38,7 @@ With the traditional approach, you had to explicitly cast each of the properties
 
 Now, everything is properly typed.
 
-What's more, even the `RelatedArticles` property, in fact, points to an `IEnumerable<Article>` collection, in this case. The items in that collection are represented by [heap](https://www.codeproject.com/Articles/76153/Six-important-NET-concepts-Stack-heap-value-types) objects with proper types. We'll get to that point in [part 5](https://forums.kenticocloud.com/discussion/35/strong-types-explained-how-to-use-runtime-typing/) of this series.
+What's more, even the `RelatedArticles` property, in fact, points to an `IEnumerable<Article>` collection, in this case. The items in that collection are represented by [heap](https://www.codeproject.com/Articles/76153/Six-important-NET-concepts-Stack-heap-value-types) objects with proper types. We'll get to that point in [part 5](https://github.com/Kentico/delivery-sdk-net/wiki/Strong-Types-Explained---How-to-Use-Runtime-Typing) of this series.
 
 ### The DataAnnotations Attributes
 
@@ -96,4 +96,6 @@ In this part of the series, you've learned how quickly you can adjust your app t
 
 What about you? Do you like the way the strong types are implemented? How would you like to use it in your .NET projects? Is there anything you miss in the article or in the implementation? For example, would you like the code generator to also generate the metadata files? Let us know in the comments below or do a pull request into the [generator repo](https://github.com/Kentico/cloud-generators-net) directly!
 
-Now, let's continue to the [part 3](https://forums.kenticocloud.com/discussion/33/strong-types-explained-inheritance/) to show how you can make quick provisions to support inheritance among generated types.
+Now, let's continue to the [part 3](https://github.com/Kentico/delivery-sdk-net/wiki/Strong-Types-Explained---Inheritance) to show how you can make quick provisions to support inheritance among generated types.
+
+![Analytics](https://kentico-ga-beacon.azurewebsites.net/api/UA-69014260-4/Kentico/delivery-sdk-net/wiki/Strong-Types-Explained---Usage?pixel)
