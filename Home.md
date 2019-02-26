@@ -5,7 +5,7 @@ Welcome to the Kentico Cloud Delivery .NET SDK documentation.
 * **Configuration**
   * [Using the ASP.NET Core Configuration API and DI to Instantiate the DeliveryClient](Using-the-ASP.NET-Core-Configuration-API-and-DI-to-Instantiate-the-DeliveryClient)
   * [Loading DeliveryClient settings from web.config](Loading-DeliveryClient-settings-from-web.config)
-  * [Fixing error: Could not create SSL/TLS secure channel](../../wiki/Fixing-error:-Could-not-create-SSL-TLS-secure-channel) 
+  * [Fixing error: Could not create SSL/TLS secure channel](Fixing-error:-Could-not-create-SSL-TLS-secure-channel) 
 * **Customization and extensibility**
   * [Resolving links to content items](Resolving-links-to-content-items)
   * [Structured Rich text rendering](https://github.com/Kentico/delivery-sdk-net/wiki/Structured-Rich-text-rendering)
