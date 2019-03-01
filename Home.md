@@ -21,6 +21,7 @@ Welcome to the Kentico Cloud Delivery .NET SDK documentation.
 * **Unit testing**
   * [Faking responses](Faking-responses)
 * [**Release & version management**](Release-&-version-management)
+  * [Kentico's best practices for .csproj files](https://github.com/Kentico/Home/wiki/Kentico's-best-practices-for-.csproj-files)
 
 ***
 
