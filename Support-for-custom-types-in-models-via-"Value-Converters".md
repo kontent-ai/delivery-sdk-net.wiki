@@ -15,7 +15,7 @@ public ZonedDateTime PostDate { get; set; }
 [AttributeUsage(AttributeTargets.Property)]
 public class NodaTimeValueConverterAttribute : Attribute, IPropertyValueConverter
 {
-	public object GetPropertyValue(PropertyInfo property, JToken elementData, CodeFirstResolvingContext context)
+	public object GetPropertyValue(PropertyInfo property, JToken elementData, ResolvingContext context)
 	{
 		var element = (JObject)elementData;
 		var dt = element.Property("value")?.Value?.ToObject<DateTime>();
