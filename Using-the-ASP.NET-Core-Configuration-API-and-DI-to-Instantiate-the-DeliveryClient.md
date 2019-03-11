@@ -54,7 +54,7 @@ public class HomeController : Controller
 
 ## Advanced usage
 
-You can register your custom implementations of the SDK interfaces (such as `IContentLinkUrlResolver`, `ICodeFirstTypeProvider`, `IResiliencePolicyProvider`, etc.) through the `IServiceCollection` interface or the `DeliveryClientBuilder` class.
+You can register your custom implementations of the SDK interfaces (such as `IContentLinkUrlResolver`, `ITypeProvider`, `IResiliencePolicyProvider`, etc.) through the `IServiceCollection` interface or the `DeliveryClientBuilder` class.
 
 ```csharp
 public void ConfigureServices(IServiceCollection services)
