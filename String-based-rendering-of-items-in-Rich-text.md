@@ -54,7 +54,7 @@ namespace DancingGoat.Models.ContentTypes
 }
 ```
 
-You will also want to register your new model in your implementation of the [ICodeFirstTypeProvider](https://github.com/Kentico/delivery-sdk-net/blob/master/KenticoCloud.Delivery/CodeFirst/ICodeFirstTypeProvider.cs) interface. See an example in our [sample application](https://github.com/Kentico/cloud-sample-app-net/blob/master/DancingGoat/Models/ContentTypes/CustomTypeProvider.cs).
+You will also want to register your new model in your implementation of the [ITypeProvider](https://github.com/Kentico/delivery-sdk-net/blob/master/KenticoCloud.Delivery/StrongTyping/ITypeProvider.cs) interface. See an example in our [sample application](https://github.com/Kentico/cloud-sample-app-net/blob/master/DancingGoat/Models/ContentTypes/CustomTypeProvider.cs).
 
 ```csharp
       ...
@@ -101,7 +101,7 @@ Once you implement the resolver, you need to either register it in `IServiceColl
 // or another framework you are using for dependency injection
 services
     .AddDeliveryInlineContentItemsResolver<YoutubeVideo, YoutubeVideoResolver>();
-    .AddSingleton<ICodeFirstTypeProvider, CustomTypeProvider>();
+    .AddSingleton<ITypeProvider, CustomTypeProvider>();
     .AddDeliveryClient(Configuration);
 ```
 or within the `IDeliveryClient` instance by using the `DeliveryClientBuilder` class.
@@ -117,7 +117,7 @@ IDeliveryClient client = DeliveryClientBuilder
     // Registers inline content item resolver for the 'YouTube video' type
     .WithInlineContentItemsResolver(new YoutubeVideoResolver())
     // Registers strongly-typed models
-    .WithCodeFirstTypeProvider(new CustomTypeProvider())
+    .WithTypeProvider(new CustomTypeProvider())
     .Build();
 ```
 
