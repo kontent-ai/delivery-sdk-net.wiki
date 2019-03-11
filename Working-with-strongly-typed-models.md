@@ -130,10 +130,10 @@ Type type = model.Item.GetType(); // type will be e.g. 'Article'
 
 For this to work, the SDK needs to know the mappings between the content types and your models.
 
-If you want to use the runtime type resolution in your application, you need to implement the [`KenticoCloud.Delivery.ICodeFirstTypeProvider`](https://github.com/Kentico/delivery-sdk-net/blob/master/KenticoCloud.Delivery/CodeFirst/ICodeFirstTypeProvider.cs) interface.
+If you want to use the runtime type resolution in your application, you need to implement the [`KenticoCloud.Delivery.ITypeProvider`](https://github.com/Kentico/delivery-sdk-net/blob/master/KenticoCloud.Delivery/StrongTyping/ITypeProvider.cs) interface.
 
 ```csharp
-public class CustomTypeProvider : ICodeFirstTypeProvider
+public class CustomTypeProvider : ITypeProvider
 {
   public Type GetType(string contentType)
   {
@@ -157,7 +157,7 @@ Next, you either register the type provider within `IServiceCollection`
 
 ```csharp
 services
-    .AddSingleton<ICodeFirstTypeProvider, CustomTypeProvider>();
+    .AddSingleton<ITypeProvider, CustomTypeProvider>();
     .AddDeliveryClient(Configuration);
 ```
 
@@ -167,21 +167,21 @@ or pass it to the `DeliveryClientBuilder`.
 CustomTypeProvider customTypeProvider = new CustomTypeProvider();
 IDeliveryClient client = DeliveryClientBuilder
     .WithProjectId("975bf280-fd91-488c-994c-2f04416e5ee3")
-    .WithCodeFirstTypeProvider(customTypeProvider)
+    .WithTypeProvider(customTypeProvider)
     .Build();
 ```
 
 #### Generating custom type providers
 
-Similarly to models, you can generate implementations of `ICodeFirstTypeProvider` by using the [.NET code generator tool](https://github.com/Kentico/cloud-generators-net) and specifying the `--withtypeprovider` parameter.
+Similarly to models, you can generate implementations of `ITypeProvider` by using the [.NET code generator tool](https://github.com/Kentico/cloud-generators-net) and specifying the `--withtypeprovider` parameter.
 
 ### Customizing the property matching
 
-If you want to customize the way content elements and model properties are matched, you need to implement the [`KenticoCloud.Delivery.ICodeFirstPropertyMapper`](https://github.com/Kentico/delivery-sdk-net/blob/master/KenticoCloud.Delivery/CodeFirst/ICodeFirstPropertyMapper.cs) interface and pass it to the `DeliveryClientBuilder` class.
+If you want to customize the way content elements and model properties are matched, you need to implement the [`KenticoCloud.Delivery.IPropertyMapper`](https://github.com/Kentico/delivery-sdk-net/blob/master/KenticoCloud.Delivery/StrongTyping/IPropertyMapper.cs) interface and pass it to the `DeliveryClientBuilder` class.
 
 ```csharp
 // Implements a custom property mapper
-public class CustomPropertyMapper : ICodeFirstPropertyMapper
+public class CustomPropertyMapper : IPropertyMapper
 {
   public bool IsMatch(PropertyInfo modelProperty, string fieldName, string contentType)
   {
@@ -192,20 +192,20 @@ public class CustomPropertyMapper : ICodeFirstPropertyMapper
 
 // Registers the custom property mapper to the IServiceCollection or other framework you are using for dependency injection
 services
-    .AddSingleton<ICodeFirstPropertyMapper, CustomPropertyMapper>();
+    .AddSingleton<IPropertyMapper, CustomPropertyMapper>();
     .AddDeliveryClient(Configuration);
 
 // Registers the custom property mapper within a delivery client using builder
 CustomPropertyMapper customPropertyMapper = new CustomPropertyMapper();
 IDeliveryClient client = DeliveryClientBuilder
     .WithProjectId("975bf280-fd91-488c-994c-2f04416e5ee3")
-    .WithCodeFirstPropertyMapper(customPropertyMapper)
+    .WithPropertyMapper(customPropertyMapper)
     .Build();
 ```
 
 ### Customizing the strong-type resolution mechanism
 
-If you wish to replace the whole mechanism, you will need to implement the [`KenticoCloud.Delivery.ICodeFirstModelProvider`](https://github.com/Kentico/delivery-sdk-net/blob/master/KenticoCloud.Delivery/CodeFirst/ICodeFirstModelProvider.cs) interface. Compared to the `ICodeFirstTypeProvider` and `ICodeFirstPropertyMapper` interfaces, it contains one extra member:
+If you wish to replace the whole mechanism, you will need to implement the [`KenticoCloud.Delivery.IModelProvider`](https://github.com/Kentico/delivery-sdk-net/blob/master/KenticoCloud.Delivery/StrongTyping/IModelProvider.cs) interface. Compared to the `ITypeProvider` and `IPropertyMapper` interfaces, it contains one extra member:
 
 ```csharp
 T GetContentItemModel<T>(JToken item, JToken linkedItems);
