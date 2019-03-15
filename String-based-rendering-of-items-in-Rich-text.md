@@ -75,10 +75,10 @@ Your resolver must implement the `IInlineContentItemsResolver` interface, which 
 // Sample resolver implementation
 public class YoutubeVideoResolver : IInlineContentItemsResolver<YoutubeVideo>
     {
-        public string Resolve(ResolvedContentItemData<YoutubeVideo> data)
+        public string Resolve(YoutubeVideo data)
         {
             return
-                $"<div><iframe type=\"text/html\" width=\"640\" height=\"385\" style=\"display:block; margin: auto; margin-top:30px ; margin-bottom: 30px\" src=\"https://www.youtube.com/embed/{data.Item.VideoId}?autoplay=1\" frameborder=\"0\"></iframe></div>";
+                $"<div><iframe type=\"text/html\" width=\"640\" height=\"385\" style=\"display:block; margin: auto; margin-top:30px ; margin-bottom: 30px\" src=\"https://www.youtube.com/embed/{data.VideoId}?autoplay=1\" frameborder=\"0\"></iframe></div>";
         }
     }
 ```
@@ -129,7 +129,7 @@ If you need to customize the application behavior for cases when no resolver exi
 // Sample default resolver
 public class MyDefaultResolver : IInlineContentItemsResolver<object>
 {
-    public string Resolve(ResolvedContentItemData<object> data)
+    public string Resolve(object data)
     {
             return "Content not available.";
     }
