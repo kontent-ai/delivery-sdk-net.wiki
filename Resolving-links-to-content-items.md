@@ -79,7 +79,7 @@ Once you implement the link resolver, you need to either register it within `ISe
 // Registers the resolver in IServiceCollection
 // or another framework you are using for dependency injection
 services
-    .AddSingleton<IContentLinkUrlResolver, CustomContentLinkUrlResolver>();
+    .AddSingleton<IContentLinkUrlResolver, CustomContentLinkUrlResolver>()
     .AddDeliveryClient(Configuration);
 ```
 
