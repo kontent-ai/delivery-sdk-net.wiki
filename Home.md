@@ -30,13 +30,11 @@ Welcome to the Kentico Cloud Delivery .NET SDK documentation.
 * [5 Reasons to Use the Kentico Cloud Boilerplate Project](https://devnet.kentico.com/articles/5-reasons-to-use-the-kentico-cloud-boilerplate-project)
 
 ## Documentation
-* [Developer Hub](https://developer.kenticocloud.com/docs)
-* [API Reference](https://developer.kenticocloud.com/v1/reference)
+* [Kentico Cloud Docs](https://docs.kenticocloud.com/)
+* [API Reference](https://developer.kenticocloud.com/reference)
 
 ## Product roadmap
-* [Kentico Cloud Roadmap](https://kenticocloud.com/roadmap)
+* [Kentico Cloud Roadmap](https://portal.productboard.com/kenticocloud)
 
-## Forums
-* [Kentico Cloud Community Forums](https://forums.kenticocloud.com/)
 
 ![Analytics](https://kentico-ga-beacon.azurewebsites.net/api/UA-69014260-4/Kentico/delivery-sdk-net/wiki/Home?pixel)
