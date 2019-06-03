@@ -4,7 +4,7 @@ Welcome to the Kentico Cloud Delivery .NET SDK documentation.
 
 * **Configuration**
   * [Instantiating DeliveryClient with Configuration API and DI in ASP.NET Core MVC apps](Instantiating-DeliveryClient-with-Configuration-API-and-DI-in-ASP.NET-Core-MVC-apps)
-  * [Loading DeliveryClient settings for apps running on the full .NET framework (MVC 5 + OWIN)](Loading-DeliveryClient-settings-from-web.config)
+  * [Loading DeliveryClient settings for apps running on the full .NET framework (MVC 5 + OWIN)](Loading-DeliveryClient-settings-for-apps-running-on-the-full-.NET-framework-(MVC-5-+-OWIN))
   * [Fixing error: Could not create SSL/TLS secure channel](https://github.com/Kentico/delivery-sdk-net/wiki/Fixing-error:-Could-not-create-SSL-TLS-secure-channel) 
 * **Customization and extensibility**
   * [Resolving links to content items](Resolving-links-to-content-items)
