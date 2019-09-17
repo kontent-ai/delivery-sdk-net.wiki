@@ -1,4 +1,4 @@
-Welcome to the Kentico Cloud Delivery .NET SDK documentation. 
+Welcome to the Kentico Kontent Delivery .NET SDK documentation. 
 
 ## Table of Contents
 
@@ -26,15 +26,15 @@ Welcome to the Kentico Cloud Delivery .NET SDK documentation.
 ***
 
 ## Blog
-* [Kentico Cloud blog](https://kenticocloud.com/blog)
-* [5 Reasons to Use the Kentico Cloud Boilerplate Project](https://devnet.kentico.com/articles/5-reasons-to-use-the-kentico-cloud-boilerplate-project)
+* [Kentico Kontent blog](https://kontent.ai/blog)
+* [5 Reasons to Use the Kentico Kontent Boilerplate Project](https://devnet.kentico.com/articles/5-reasons-to-use-the-kentico-cloud-boilerplate-project)
 
 ## Documentation
-* [Kentico Cloud Docs](https://docs.kenticocloud.com/)
+* [Kentico Kontent Docs](https://docs.kontent.ai/)
 * [API Reference](https://developer.kenticocloud.com/reference)
 
 ## Product roadmap
-* [Kentico Cloud Roadmap](https://portal.productboard.com/kenticocloud)
+* [Kentico Kontent Roadmap](https://portal.productboard.com/kenticocloud)
 
 
 ![Analytics](https://kentico-ga-beacon.azurewebsites.net/api/UA-69014260-4/Kentico/delivery-sdk-net/wiki/Home?pixel)
