@@ -2,7 +2,7 @@
 
 The [Rich text element](https://developer.kenticocloud.com/v1/reference#section-rich-text-element) can contain images, links to content items, content items, and components. Your application needs to define how these objects are rendered.
 
-This information applies to Rich text model properties typed as `IRichTextContent`. In case you are using `string` data model, see [String-based rendering of linked items in Rich text](https://github.com/Kentico/delivery-sdk-net/wiki/String-based-rendering-of-items-in-Rich-text). You can influence which approach to use by [applying](https://github.com/Kentico/cloud-generators-net#parameters) the `--structuredmodel` parameter during model generation.
+This information applies to Rich text model properties typed as `IRichTextContent`. In case you are using `string` data model, see [String-based rendering of linked items in Rich text](https://github.com/Kentico/delivery-sdk-net/wiki/String-based-rendering-of-items-in-Rich-text). You can influence which approach to use by [applying](https://github.com/Kentico/kontent-generators-net#parameters) the `--structuredmodel` parameter during model generation.
 
 Resolving links to content items is covered in a [separate article](https://github.com/Kentico/delivery-sdk-net/wiki/Resolving-links-to-content-items).
 
@@ -32,7 +32,7 @@ Display templates can be provided to all MVC Controllers through the Shared fold
 ## Example
 ![](https://pbs.twimg.com/media/DIFVESkXsAQ8av9.jpg:large)
 
-**[Models/ContentTypes/Article.cs](https://github.com/Kentico/cloud-sample-app-net/blob/master/DancingGoat/Models/ContentTypes/Article.cs)** - Generated
+**[Models/ContentTypes/Article.cs](https://github.com/Kentico/kontent-sample-app-net/blob/master/DancingGoat/Models/ContentTypes/Article.cs)** - Generated
 
 ```
     public partial class Article
@@ -43,7 +43,7 @@ Display templates can be provided to all MVC Controllers through the Shared fold
     }
 ```
 
-**[Views/Articles/Show.cshtml](https://github.com/Kentico/cloud-sample-app-net/blob/master/DancingGoat/Views/Articles/Show.cshtml)**
+**[Views/Articles/Show.cshtml](https://github.com/Kentico/kontent-sample-app-net/blob/master/DancingGoat/Views/Articles/Show.cshtml)**
 
 ```
     <div class="row">
@@ -53,7 +53,7 @@ Display templates can be provided to all MVC Controllers through the Shared fold
     </div>
 ```
 
-**[Views/Articles/DisplayTemplates/HostedVideo.cshtml](https://github.com/Kentico/cloud-sample-app-net/blob/master/DancingGoat/Views/Articles/DisplayTemplates/HostedVideo.cshtml)**
+**[Views/Articles/DisplayTemplates/HostedVideo.cshtml](https://github.com/Kentico/kontent-sample-app-net/blob/master/DancingGoat/Views/Articles/DisplayTemplates/HostedVideo.cshtml)**
 ```
 @model DancingGoat.Models.HostedVideo
 

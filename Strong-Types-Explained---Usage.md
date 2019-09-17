@@ -42,7 +42,7 @@ What's more, even the `RelatedArticles` property, in fact, points to an `IEnumer
 
 ### The DataAnnotations Attributes
 
-Sometimes, not all data can be distinguished with .NET types. For example, in Kentico Cloud, an e-mail address is nothing but a string:
+Sometimes, not all data can be distinguished with .NET types. For example, in Kentico Kontent, an e-mail address is nothing but a string:
 
 `john.doe@example.com`
 
@@ -52,7 +52,7 @@ The same applies to phone numbers if they contain the plus sign in the beginning
 
 How can you make sure that the two properties of the same type [string](https://docs.microsoft.com/en-us/dotnet/api/system.string?view=netstandard-1.6) have different semantics? By using [System.ComponentModel.DataAnnotations](https://docs.microsoft.com/de-de/dotnet/core/api/system.componentmodel.dataannotations) attributes.
 
-Let's take a few [examples](https://github.com/Kentico/cloud-sample-app-net/tree/master/DancingGoat/Models) in our MVC sample site:
+Let's take a few [examples](https://github.com/Kentico/kontent-sample-app-net/tree/master/DancingGoat/Models) in our MVC sample site:
 
 	[DataType(DataType.PhoneNumber)]
 	public string Phone { get; set; }
@@ -94,7 +94,7 @@ Just create another simple class with properties with the same name, of the same
 
 In this part of the series, you've learned how quickly you can adjust your app to get strongly typed content items. You also know how to save yourself some coding with DataAnnotations attributes.
 
-What about you? Do you like the way the strong types are implemented? How would you like to use it in your .NET projects? Is there anything you miss in the article or in the implementation? For example, would you like the code generator to also generate the metadata files? Let us know in the comments below or do a pull request into the [generator repo](https://github.com/Kentico/cloud-generators-net) directly!
+What about you? Do you like the way the strong types are implemented? How would you like to use it in your .NET projects? Is there anything you miss in the article or in the implementation? For example, would you like the code generator to also generate the metadata files? Let us know in the comments below or do a pull request into the [generator repo](https://github.com/Kentico/kontent-generators-net) directly!
 
 Now, let's continue to the [part 3](https://github.com/Kentico/delivery-sdk-net/wiki/Strong-Types-Explained---Inheritance) to show how you can make quick provisions to support inheritance among generated types.
 

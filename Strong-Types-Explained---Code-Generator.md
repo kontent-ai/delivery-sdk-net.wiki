@@ -1,4 +1,4 @@
-In one of our first [webinars](https://www.youtube.com/watch?v=9dae0R3pkEo&feature=youtu.be "webinars"), we showed how easy it was to display Kentico Cloud content in .NET MVC sites using the [Delivery .NET SDK](https://github.com/Kentico/delivery-sdk-net "Delivery .NET SDK").
+In one of our first [webinars](https://www.youtube.com/watch?v=9dae0R3pkEo&feature=youtu.be "webinars"), we showed how easy it was to display Kentico Kontent content in .NET MVC sites using the [Delivery .NET SDK](https://github.com/Kentico/delivery-sdk-net "Delivery .NET SDK").
 
 Now, let me be informal for a moment: We've made the .NET developers' experience way sexier! We've introduced strong types and the automatic typing at runtime.
 
@@ -26,13 +26,13 @@ Of course, you don't have to generate your strong types manually. We've created 
 
 You can use it either manually, in a pre-build event or as part of your complex continuous integration process.
 
-The [generator](https://github.com/Kentico/cloud-generators-net "generator") is open source and available on GitHub (as well as the [.NET SDK](https://github.com/Kentico/delivery-sdk-net ".NET SDK")). Just download the .exe file and run:
+The [generator](https://github.com/Kentico/kontent-generators-net "generator") is open source and available on GitHub (as well as the [.NET SDK](https://github.com/Kentico/delivery-sdk-net ".NET SDK")). Just download the .exe file and run:
 
-`CloudModelGenerator.exe --projectid "<projectid>" [--namespace "<custom-namespace>"] [--outputdir "<output-directory>"] [--withtypeprovider]`
+`KontentModelGenerator.exe --projectid "<projectid>" [--namespace "<custom-namespace>"] [--outputdir "<output-directory>"] [--withtypeprovider]`
 
-The following is a real-world example of our [MVC sample app](https://github.com/Kentico/cloud-sample-app-net/) …
+The following is a real-world example of our [MVC sample app](https://github.com/Kentico/kontent-sample-app-net/) …
 
-`CloudModelGenerator.exe --projectid "975bf280-fd91-488c-994c-2f04416e5ee3" --namespace "DancingGoat.Models" --outputdir "C:\Users\jan.lenoch\Source\Repos\cloud-sample-app-net\DancingGoat\Models\ContentTypes" --withtypeprovider`
+`KontentModelGenerator.exe --projectid "975bf280-fd91-488c-994c-2f04416e5ee3" --namespace "DancingGoat.Models" --outputdir "C:\Users\jan.lenoch\Source\Repos\kontent-sample-app-net\DancingGoat\Models\ContentTypes" --withtypeprovider`
 
 This is what it produces:
 
@@ -44,7 +44,7 @@ The utility connects to the public API endpoint for content types, fetches the n
 
 ### What Types Does It Produce
 
-The following table shows all Kentico Cloud element types with their corresponding .NET types.
+The following table shows all Kentico Kontent element types with their corresponding .NET types.
 
 | **Content Type** | **.NET Type** |
 |-----------------|-----------------------------------|

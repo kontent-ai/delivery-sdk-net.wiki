@@ -1,6 +1,6 @@
 ## Implementing Inheritance
 
-Another interesting topic with strong types is inheritance. Currently, Kentico Cloud content types don't inherit elements from other content types. In our [MVC sample site](https://github.com/Kentico/cloud-sample-app-net/), we have the Coffee, Brewer, Grinder, and Accessory content types. All of them represent some form of a product. They have the following properties in common:
+Another interesting topic with strong types is inheritance. Currently, Kentico Kontent content types don't inherit elements from other content types. In our [MVC sample site](https://github.com/Kentico/kontent-sample-app-net/), we have the Coffee, Brewer, Grinder, and Accessory content types. All of them represent some form of a product. They have the following properties in common:
 
 * Product name
 * Price
@@ -42,7 +42,7 @@ How to deal with it? There are two clean ways to choose from. Choosing one or an
 
 If you wish to operate on Brewers, Coffee and other specific products as objects of type `Product`, without the need to work with type-specific properties, this is the best way to go.
 
-Simply define a custom type `Product` with those common properties. And decorate them with `JsonProperty` attributes with their corresponding Kentico Cloud code names:
+Simply define a custom type `Product` with those common properties. And decorate them with `JsonProperty` attributes with their corresponding Kentico Kontent code names:
 
     public class Product
     {
@@ -55,7 +55,7 @@ Simply define a custom type `Product` with those common properties. And decorate
         // Other properties ...
     }
 
-The default [PropertyMapper](https://github.com/Kentico/delivery-sdk-net/blob/master/KenticoCloud.Delivery/StrongTyping/PropertyMapper.cs) in our Delivery .NET SDK is smart enough to automatically bind your properties to appropriate data using these JsonProperty attributes.
+The default [PropertyMapper](https://github.com/Kentico/delivery-sdk-net/blob/master/KenticoKontent.Delivery/StrongTyping/PropertyMapper.cs) in our Delivery .NET SDK is smart enough to automatically bind your properties to appropriate data using these JsonProperty attributes.
 
 Now you can request all those Brewers and Coffee off of the API endpoint as Product objects using the generic overload of the GetItemsAsync method:
 
@@ -105,7 +105,7 @@ That way you can do both: work with Coffee and Brewers in a uniform way while al
 
 In this part of the series, you've learned how you can make quick provisions to support inheritance among generated types.
 
-What about you? Do you like the ways of implementing inheritance? Would you like to see the support of inheritance in Kentico Cloud content types? We'd be happy to hear about it in the comments below!
+What about you? Do you like the ways of implementing inheritance? Would you like to see the support of inheritance in Kentico Kontent content types? We'd be happy to hear about it in the comments below!
 
 Now, let's continue to the [part 4](https://github.com/Kentico/delivery-sdk-net/wiki/Strong-Types-Explained---Why-the-Runtime-Typing) to see what an automatic runtime typing is and why we've implemented it in the [Delivery .NET SDK](https://github.com/Kentico/delivery-sdk-net).
 

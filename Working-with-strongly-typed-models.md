@@ -57,9 +57,9 @@ The models are simple [POCO](https://en.wikipedia.org/wiki/Plain_old_CLR_object)
 Here are the data types you can use for different content type elements:
 
 - [built-in types](https://msdn.microsoft.com/en-us/library/ya5y69ds.aspx) such as `string`, `decimal` and their nullable equivalents for simple elements like Number or Text.
-- `IEnumerable<KenticoCloud.Delivery.MultipleChoiceOption>` for Multiple choice elements.
-- `IEnumerable<KenticoCloud.Delivery.Asset>` for Asset elements.
-- `IEnumerable<KenticoCloud.Delivery.TaxonomyTerm>` for Taxonomy elements.
+- `IEnumerable<KenticoKontent.Delivery.MultipleChoiceOption>` for Multiple choice elements.
+- `IEnumerable<KenticoKontent.Delivery.Asset>` for Asset elements.
+- `IEnumerable<KenticoKontent.Delivery.TaxonomyTerm>` for Taxonomy elements.
 
 #### Typing Linked Items
 
@@ -77,7 +77,7 @@ For Rich text elements, use either `string` to receive HTML code resolved using 
 
 #### Typing Custom elements
 
-For [Custom elements](https://developer.kenticocloud.com/docs/integrating-content-editing-features), use the `string` type. Custom elements behave as simple text-based elements.
+For [Custom elements](https://docs.kontent.ai/tutorials/develop-apps/integrate/integrating-your-own-content-editing-features), use the `string` type. Custom elements behave as simple text-based elements.
 
 ### Naming the properties
 
@@ -92,11 +92,11 @@ public string ArticleTitle { get; set; }
 
 ### Examples
 
-You can find sample models at <https://github.com/Kentico/delivery-sdk-net/tree/master/KenticoCloud.Delivery.Tests/Models>
+You can find sample models at <https://github.com/Kentico/delivery-sdk-net/tree/master/KenticoKontent.Delivery.Tests/Models>
 
 ## Generating models
 
-:information_source: You can save time by generating content type models for your project using the [Kentico Cloud .NET code generator](https://github.com/Kentico/cloud-generators-net) utility.
+:information_source: You can save time by generating content type models for your project using the [Kentico Kontent .NET code generator](https://github.com/Kentico/kontent-generators-net) utility.
 
 ## Retrieving content items
 
@@ -130,7 +130,7 @@ Type type = model.Item.GetType(); // type will be e.g. 'Article'
 
 For this to work, the SDK needs to know the mappings between the content types and your models.
 
-If you want to use the runtime type resolution in your application, you need to implement the [`KenticoCloud.Delivery.ITypeProvider`](https://github.com/Kentico/delivery-sdk-net/blob/master/KenticoCloud.Delivery/StrongTyping/ITypeProvider.cs) interface.
+If you want to use the runtime type resolution in your application, you need to implement the [`KenticoKontent.Delivery.ITypeProvider`](https://github.com/Kentico/delivery-sdk-net/blob/master/KenticoKontent.Delivery/StrongTyping/ITypeProvider.cs) interface.
 
 ```csharp
 public class CustomTypeProvider : ITypeProvider
@@ -173,11 +173,11 @@ IDeliveryClient client = DeliveryClientBuilder
 
 #### Generating custom type providers
 
-Similarly to models, you can generate implementations of `ITypeProvider` by using the [.NET code generator tool](https://github.com/Kentico/cloud-generators-net) and specifying the `--withtypeprovider` parameter.
+Similarly to models, you can generate implementations of `ITypeProvider` by using the [.NET code generator tool](https://github.com/Kentico/kontent-generators-net) and specifying the `--withtypeprovider` parameter.
 
 ### Customizing the property matching
 
-If you want to customize the way content elements and model properties are matched, you need to implement the [`KenticoCloud.Delivery.IPropertyMapper`](https://github.com/Kentico/delivery-sdk-net/blob/master/KenticoCloud.Delivery/StrongTyping/IPropertyMapper.cs) interface and pass it to the `DeliveryClientBuilder` class.
+If you want to customize the way content elements and model properties are matched, you need to implement the [`KenticoKontent.Delivery.IPropertyMapper`](https://github.com/Kentico/delivery-sdk-net/blob/master/KenticoKontent.Delivery/StrongTyping/IPropertyMapper.cs) interface and pass it to the `DeliveryClientBuilder` class.
 
 ```csharp
 // Implements a custom property mapper
@@ -205,7 +205,7 @@ IDeliveryClient client = DeliveryClientBuilder
 
 ### Customizing the strong-type resolution mechanism
 
-If you wish to replace the whole mechanism, you will need to implement the [`KenticoCloud.Delivery.IModelProvider`](https://github.com/Kentico/delivery-sdk-net/blob/master/KenticoCloud.Delivery/StrongTyping/IModelProvider.cs) interface. Compared to the `ITypeProvider` and `IPropertyMapper` interfaces, it contains one extra member:
+If you wish to replace the whole mechanism, you will need to implement the [`KenticoKontent.Delivery.IModelProvider`](https://github.com/Kentico/delivery-sdk-net/blob/master/KenticoKontent.Delivery/StrongTyping/IModelProvider.cs) interface. Compared to the `ITypeProvider` and `IPropertyMapper` interfaces, it contains one extra member:
 
 ```csharp
 T GetContentItemModel<T>(JToken item, JToken linkedItems);
