@@ -5,7 +5,7 @@ First, you need to fake the `HttpMessageHandler` class. The method of doing so i
 ```csharp
 // Arrange
 var mockHttp = new MockHttpMessageHandler();
-mockHttp.When("https://deliver.kenticocloud.com/*").Respond("application/json", "<desired json>");
+mockHttp.When("https://deliver.kontent.ai/*").Respond("application/json", "<desired json>");
 ```
 
 Then you create an instance of the `HttpClient` class:
@@ -23,6 +23,6 @@ IDeliveryClient client = DeliveryClientBuilder
     .Build();
 ```
 
-See the whole example in the SDK's [HTTP client tests](https://github.com/Kentico/delivery-sdk-net/blob/master/KenticoCloud.Delivery.Tests/FakeHttpClientTests.cs).
+See the whole example in the SDK's [HTTP client tests](https://github.com/Kentico/delivery-sdk-net/blob/master/KenticoKontent.Delivery.Tests/FakeHttpClientTests.cs).
 
 ![Analytics](https://kentico-ga-beacon.azurewebsites.net/api/UA-69014260-4/Kentico/delivery-sdk-net/wiki/Faking-responses?pixel)
