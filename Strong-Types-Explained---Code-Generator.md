@@ -75,7 +75,7 @@ The `--withtypeprovider` option makes the generator also produce a simple class 
 
 The important point is that you can override this simple logic with your own one.
 
-As an example, you can create several Kentico Cloud content types that don't necessarily need separate .NET types. You can name these content types with some prefix (like 'Aggregated') and return the common .NET type for all of them:
+As an example, you can create several Kentico Kontent content types that don't necessarily need separate .NET types. You can name these content types with some prefix (like 'Aggregated') and return the common .NET type for all of them:
 
 	if (contentType.StartsWith("Aggregated"))
 	{
