@@ -1,6 +1,6 @@
 ## Basic usage
 
-To create a new `IDeliveryClient` instance, you have the option of passing a function that returns a valid  [`DeliveryOptions`](https://github.com/Kentico/delivery-sdk-net/blob/master/KenticoKontentDelivery/Configuration/DeliveryOptions%20.cs) object to the `DeliveryClientBuilder` class.
+To create a new `IDeliveryClient` instance, you have the option of passing a function that returns a valid  [`DeliveryOptions`](https://github.com/Kentico/delivery-sdk-net/blob/master/Kentico.KontentDelivery/Configuration/DeliveryOptions%20.cs) object to the `DeliveryClientBuilder` class.
 
 A better approach would be to use Dependency Injection. The `DeliveryClient` supports any IoC Container. Here's an example of usage with the [standard .NET Core container](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/dependency-injection) and [ASP.NET Core Configuration API](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/configuration).
 

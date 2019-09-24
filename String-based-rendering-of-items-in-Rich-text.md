@@ -54,7 +54,7 @@ namespace DancingGoat.Models.ContentTypes
 }
 ```
 
-You will also want to register your new model in your implementation of the [ITypeProvider](https://github.com/Kentico/delivery-sdk-net/blob/master/KenticoKontent.Delivery/StrongTyping/ITypeProvider.cs) interface. See an example in our [sample application](https://github.com/Kentico/kontent-sample-app-net/blob/master/DancingGoat/Models/ContentTypes/CustomTypeProvider.cs).
+You will also want to register your new model in your implementation of the [ITypeProvider](https://github.com/Kentico/delivery-sdk-net/blob/master/Kentico.Kontent.Delivery/StrongTyping/ITypeProvider.cs) interface. See an example in our [sample application](https://github.com/Kentico/kontent-sample-app-net/blob/master/DancingGoat/Models/ContentTypes/CustomTypeProvider.cs).
 
 ```csharp
       ...
@@ -107,8 +107,8 @@ services
 or within the `IDeliveryClient` instance by using the `DeliveryClientBuilder` class.
 
 ```csharp
-using KenticoKontent.Delivery;
-using KenticoKontent.Delivery.InlineContentItems;
+using Kentico.Kontent.Delivery;
+using Kentico.Kontent.Delivery.InlineContentItems;
 
 ...
 
