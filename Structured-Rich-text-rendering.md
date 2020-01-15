@@ -1,6 +1,6 @@
 ## Introduction
 
-The [Rich text element](https://developer.kenticocloud.com/v1/reference#section-rich-text-element) can contain images, links to content items, content items, and components. Your application needs to define how these objects are rendered.
+The [Rich text element](https://docs.kontent.ai/reference/delivery-api#section/Rich-text-element) can contain images, links to content items, content items, and components. Your application needs to define how these objects are rendered.
 
 This information applies to Rich text model properties typed as `IRichTextContent`. In case you are using `string` data model, see [String-based rendering of linked items in Rich text](https://github.com/Kentico/delivery-sdk-net/wiki/String-based-rendering-of-items-in-Rich-text). You can influence which approach to use by [applying](https://github.com/Kentico/kontent-generators-net#parameters) the `--structuredmodel` parameter during model generation.
 
@@ -24,7 +24,7 @@ Individual blocks are rendered with their default HTML representation which matc
 You can provide display templates for the following block types:
 * **Content items and components (required)** - Display template named `<ModelTypeName>.cshtml` where `ModelTypeName` is based on the content item or component type, e.g., `Tweet.cshtml`.
   * Items and components are resolved using the same mechanism, your application does not need to differentiate them.
-  * You can learn more about the differences between items and components in our [API Reference](https://developer.kenticocloud.com/v1/reference#linked-content).
+  * You can learn more about the differences between items and components in our [API Reference](https://docs.kontent.ai/reference/delivery-api#tag/Linked-content-and-components).
 * **Inline images (optional)** - Display template named `InlineImage.cshtml`.
 
 Display templates can be provided to all MVC Controllers through the Shared folder, or relatively based on the current controller.
@@ -53,7 +53,7 @@ Display templates can be provided to all MVC Controllers through the Shared fold
     </div>
 ```
 
-**[Views/Articles/DisplayTemplates/HostedVideo.cshtml](https://github.com/Kentico/kontent-sample-app-net/blob/master/DancingGoat/Views/Articles/DisplayTemplates/HostedVideo.cshtml)**
+**[Views/Shared/DisplayTemplates/HostedVideo.cshtml](https://github.com/Kentico/kontent-sample-app-net/blob/master/DancingGoat/Views/Shared/DisplayTemplates/HostedVideo.cshtml)**
 ```
 @model DancingGoat.Models.HostedVideo
 
