@@ -74,7 +74,7 @@ services.AddDeliveryClient(builder =>
         .WithProjectId("<ProjectId_Value>")
 
         // Example production configuration:
-        .UseSecuredProductionApi("<SecuredApiKey_Value>")
+        .UseProductionApi("<SecuredApiKey_Value>")
         .WithCustomEndpoint("<ProductionEndpoint_Value>")
         .WithMaxRetryAttempts(3)
 
