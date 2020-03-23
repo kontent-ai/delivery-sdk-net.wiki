@@ -143,6 +143,6 @@ The `IDeliveryClient` internally uses a `HttpClient`. You can register our servi
 services.AddHttpClient<IDeliveryHttpClient, DeliveryHttpClient>();
 ```
 
-If you use a `HttpClient` with your `HttpClienFactory` pipeline. You can also set up other features on the `HttpClientFactory` like [Polly for Retry](https://docs.microsoft.com/en-US/dotnet/architecture/microservices/implement-resilient-applications/implement-http-call-retries-exponential-backoff-polly).
+If you use a `HttpClient` with your `HttpClientFactory` pipeline. You can also set up other features on the `HttpClientFactory` like [Polly for Retry](https://docs.microsoft.com/en-US/dotnet/architecture/microservices/implement-resilient-applications/implement-http-call-retries-exponential-backoff-polly).
 
 ![Analytics](https://kentico-ga-beacon.azurewebsites.net/api/UA-69014260-4/Kentico/delivery-sdk-net/wiki/Using-the-ASP.NET-Core-Configuration-API-and-DI-to-Instantiate-the-DeliveryClient?pixel)
