@@ -54,7 +54,7 @@ public class HomeController : Controller
 
 ## Advanced usage
 
-You can register your custom implementations of the SDK interfaces (such as `IContentLinkUrlResolver`, `ITypeProvider`, `IResiliencePolicyProvider`, etc.) through the `IServiceCollection` interface or the `DeliveryClientBuilder` class.
+You can register your custom implementations of the SDK interfaces (such as `IContentLinkUrlResolver`, `ITypeProvider`, `IResiliencePolicyProvider`, `IDeliveryCacheManager`, etc.) through the `IServiceCollection` interface or the `DeliveryClientBuilder` class.
 
 ```csharp
 public void ConfigureServices(IServiceCollection services)
@@ -86,5 +86,63 @@ services.AddDeliveryClient(builder =>
         .Build()
 );
 ```
+
+### Multiple configurations of IDeliveryClient
+
+You can register multiple configurations of your IDeliveryClient by `IServiceCollection` extensions.
+
+```csharp
+public class Startup
+{
+    public Startup(IConfiguration configuration)
+    {
+        Configuration = configuration;
+    }
+
+    public IConfigurationRoot Configuration { get; }
+
+    public void ConfigureServices(IServiceCollection services)
+    {
+        services.AddDeliveryClient("client1", Configuration, "DeliveryOptions1");
+        services.AddDeliveryClient("client2", Configuration, "DeliveryOptions2");
+    }
+}
+```
+
+Now you can inject `IDeliveryClientFactory`, which gets you by name client. 
+
+```csharp
+public class HomeController : Controller
+{
+    private IDeliveryClient _deliveryClient;
+
+    public HomeController(IDeliveryClientFactory deliveryClientFactory)
+    {
+        _deliveryClient = deliveryClientFactory.Get("client1");
+    }
+}
+```
+
+### Caching 
+
+You can register our caching services into your DeliveryClient configuration. 
+```csharp
+ services.AddDeliveryClientCache(new DeliveryCacheOptions());
+```
+Or if you use named client, then register cache for concrete configuration.
+```csharp
+ services.AddDeliveryClientCache("client1", new DeliveryCacheOptions());
+```
+Cache internally uses the `IDeliveryCacheManager`. If you need to use the custom cache, then implement this interface.
+
+
+### HttpClient
+
+The `IDeliveryClient` internally uses a `HttpClient`. You can register our service for working with your `HttpClientFactory` pipeline.
+```csharp
+ services.AddHttpClient<IDeliveryHttpClient, IDeliveryHttpClient>();
+```
+
+If you use `HttpClient` with your `HttpClienFactory` pipeline. You can also set up other features on the `HttpClientFactory` like [Polly for Retry](https://docs.microsoft.com/cs-cz/dotnet/architecture/microservices/implement-resilient-applications/implement-http-call-retries-exponential-backoff-polly).
 
 ![Analytics](https://kentico-ga-beacon.azurewebsites.net/api/UA-69014260-4/Kentico/delivery-sdk-net/wiki/Using-the-ASP.NET-Core-Configuration-API-and-DI-to-Instantiate-the-DeliveryClient?pixel)
