@@ -125,7 +125,7 @@ public class HomeController : Controller
 
 ### Caching 
 
-You can register our caching services into your `DeliveryClient` configuration. 
+You can register our caching services into your `DeliveryClient` configuration.
 ```csharp
 services.AddDeliveryClientCache(new DeliveryCacheOptions());
 ```
