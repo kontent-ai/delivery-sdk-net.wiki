@@ -109,7 +109,7 @@ public class Startup
 }
 ```
 
-Now you can inject `IDeliveryClientFactory`, which gets you by name client. 
+Now you can inject `IDeliveryClientFactory`, which gets you a client. 
 
 ```csharp
 public class HomeController : Controller
