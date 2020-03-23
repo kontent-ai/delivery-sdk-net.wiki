@@ -89,7 +89,7 @@ services.AddDeliveryClient(builder =>
 
 ### Multiple configurations of IDeliveryClient
 
-You can register multiple configurations of your IDeliveryClient by `IServiceCollection` extensions.
+You can register multiple configurations of your `IDeliveryClient` by `IServiceCollection` extensions.
 
 ```csharp
 public class Startup
@@ -103,13 +103,13 @@ public class Startup
 
     public void ConfigureServices(IServiceCollection services)
     {
-        services.AddDeliveryClient("client1", Configuration, "DeliveryOptions1");
-        services.AddDeliveryClient("client2", Configuration, "DeliveryOptions2");
+        services.AddDeliveryClient("production", Configuration, "DeliveryOptions1");
+        services.AddDeliveryClient("preview", Configuration, "DeliveryOptions2");
     }
 }
 ```
 
-Now you can inject `IDeliveryClientFactory`, which gets you a client. 
+Now you can inject the `IDeliveryClientFactory`, which gets you a client. 
 
 ```csharp
 public class HomeController : Controller
@@ -129,9 +129,9 @@ You can register our caching services into your `DeliveryClient` configuration.
 ```csharp
 services.AddDeliveryClientCache(new DeliveryCacheOptions());
 ```
-Or if you use named client, then register cache for concrete configuration.
+Or if you use a named client, then register cache for the concrete configuration.
 ```csharp
-services.AddDeliveryClientCache("client1", new DeliveryCacheOptions());
+services.AddDeliveryClientCache("production", new DeliveryCacheOptions());
 ```
 Cache internally uses the `IDeliveryCacheManager` with memory cache. If you need to use the custom cache, then implement this interface.
 
@@ -140,9 +140,9 @@ Cache internally uses the `IDeliveryCacheManager` with memory cache. If you need
 
 The `IDeliveryClient` internally uses a `HttpClient`. You can register our service for working with your `HttpClientFactory` pipeline.
 ```csharp
-services.AddHttpClient<IDeliveryHttpClient, IDeliveryHttpClient>();
+services.AddHttpClient<IDeliveryHttpClient, DeliveryHttpClient>();
 ```
 
-If you use `HttpClient` with your `HttpClienFactory` pipeline. You can also set up other features on the `HttpClientFactory` like [Polly for Retry](https://docs.microsoft.com/cs-cz/dotnet/architecture/microservices/implement-resilient-applications/implement-http-call-retries-exponential-backoff-polly).
+If you use a `HttpClient` with your `HttpClienFactory` pipeline. You can also set up other features on the `HttpClientFactory` like [Polly for Retry](https://docs.microsoft.com/en-US/dotnet/architecture/microservices/implement-resilient-applications/implement-http-call-retries-exponential-backoff-polly).
 
 ![Analytics](https://kentico-ga-beacon.azurewebsites.net/api/UA-69014260-4/Kentico/delivery-sdk-net/wiki/Using-the-ASP.NET-Core-Configuration-API-and-DI-to-Instantiate-the-DeliveryClient?pixel)
