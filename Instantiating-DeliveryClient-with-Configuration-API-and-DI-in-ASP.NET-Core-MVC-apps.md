@@ -127,11 +127,11 @@ public class HomeController : Controller
 
 You can register our caching services into your DeliveryClient configuration. 
 ```csharp
- services.AddDeliveryClientCache(new DeliveryCacheOptions());
+services.AddDeliveryClientCache(new DeliveryCacheOptions());
 ```
 Or if you use named client, then register cache for concrete configuration.
 ```csharp
- services.AddDeliveryClientCache("client1", new DeliveryCacheOptions());
+services.AddDeliveryClientCache("client1", new DeliveryCacheOptions());
 ```
 Cache internally uses the `IDeliveryCacheManager`. If you need to use the custom cache, then implement this interface.
 
@@ -140,7 +140,7 @@ Cache internally uses the `IDeliveryCacheManager`. If you need to use the custom
 
 The `IDeliveryClient` internally uses a `HttpClient`. You can register our service for working with your `HttpClientFactory` pipeline.
 ```csharp
- services.AddHttpClient<IDeliveryHttpClient, IDeliveryHttpClient>();
+services.AddHttpClient<IDeliveryHttpClient, IDeliveryHttpClient>();
 ```
 
 If you use `HttpClient` with your `HttpClienFactory` pipeline. You can also set up other features on the `HttpClientFactory` like [Polly for Retry](https://docs.microsoft.com/cs-cz/dotnet/architecture/microservices/implement-resilient-applications/implement-http-call-retries-exponential-backoff-polly).
