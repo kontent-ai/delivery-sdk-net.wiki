@@ -25,7 +25,8 @@ Welcome to the Kentico Kontent Delivery .NET SDK documentation.
   * [Faking responses](Faking-responses)
 * [**Release & version management**](Release-&-version-management)
   * [Kentico's best practices for .csproj files](https://github.com/Kentico/Home/wiki/Kentico's-best-practices-for-.csproj-files)
-
+* **Troubleshooting**
+  * [Using Source Link for debugging](Using-Source-Link-for-debugging)
 ***
 
 ## Blog
