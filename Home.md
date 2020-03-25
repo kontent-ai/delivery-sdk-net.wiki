@@ -9,6 +9,7 @@ Welcome to the Kentico Kontent Delivery .NET SDK documentation.
 * **Retrieving data**
   * [Retry capabilities](Retry-capabilities)
   * [Using the Kentico.Kontent.Delivery.Rx reactive library](Using-the-Kentico.Kontent.Delivery.Rx-reactive-library)
+  * [Caching responses](Caching-responses)
 * **Customization and extensibility**
   * [Resolving links to content items](Resolving-links-to-content-items)
   * [Structured Rich text rendering](Structured-Rich-text-rendering)
