@@ -123,18 +123,7 @@ public class HomeController : Controller
 }
 ```
 
-### Caching 
 
-When you have registered a `DeliveryClient` services, then you can register our caching services into your `DeliveryClient` configuration.
-This registration is for all `DeliveryClient` instances.
-```csharp
-services.AddDeliveryClientCache(new DeliveryCacheOptions());
-```
-Or if you use a named client, then register cache for the concrete configuration.
-```csharp
-services.AddDeliveryClientCache("production", new DeliveryCacheOptions());
-```
-Cache internally uses the `IDeliveryCacheManager` with memory cache. If you need to use the custom cache, then implement this interface.
 
 
 ### HttpClientFactory
