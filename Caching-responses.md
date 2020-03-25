@@ -1,6 +1,6 @@
 To add an extra layer of caching, you can utilize the [Kentico.Kontent.Delivery.Caching](https://www.nuget.org/packages/Kentico.Kontent.Delivery.Caching) package which can decorate any implementation of `IDeliveryClient`. The package uses an in-memory cache based on [`MemoryCache`](https://docs.microsoft.com/en-us/aspnet/core/performance/caching/memory).
 
-## Registering using DI
+## Registration using DI
 
 This registration is for all `DeliveryClient` instances.
 ```csharp
@@ -14,6 +14,14 @@ public void ConfigureServices(IServiceCollection services)
     services.AddDeliveryClient("production", Configuration, "DeliveryOptions1");
     services.AddDeliveryClientCache("production", new DeliveryCacheOptions());
 }
+```
+
+## Usage without DI
+```csharp
+   var client = DeliveryClientBuilder.WithProjectId("").Build();           
+   var cacheOptions = Options.Create(new DeliveryCacheOptions() { DefaultExpiration = new TimeSpan(2, 0, 0) }) ;
+   var memoryOptions = Options.Create(new MemoryCacheOptions());
+   var cachedClient = new DeliveryClientCache(new DeliveryCacheManager(new MemoryCache(memoryOptions), cacheOptions), client);
 ```
 
 ## Customizing caching
