@@ -137,7 +137,7 @@ services.AddDeliveryClientCache("production", new DeliveryCacheOptions());
 Cache internally uses the `IDeliveryCacheManager` with memory cache. If you need to use the custom cache, then implement this interface.
 
 
-### HttpClient
+### HttpClientFactory
 The default implementation of the `IDeliveryClient` internally uses an `HttpClient`. We recommend using `HttpClientFactory` for resolving a `HttpClient`. You can do so by adding the `IDeliveryHttpClient` to the `HttpClientFactory` pipeline.
 ```csharp
 services.AddHttpClient<IDeliveryHttpClient, DeliveryHttpClient>();
