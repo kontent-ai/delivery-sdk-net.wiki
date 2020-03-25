@@ -29,8 +29,8 @@ These versions of .NET do not enable TLS v1.2 by default, but you can enable it 
       public void Configuration(IAppBuilder app)
       {
         ServicePointManager.SecurityProtocol |= SecurityProtocolType.Tls12; 
-       }
-     }
+      }
+    }
     
 or by changing supported runtime to 4.6.1 or newer in your config file:
 
