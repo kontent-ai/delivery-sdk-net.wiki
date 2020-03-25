@@ -7,6 +7,7 @@ Welcome to the Kentico Kontent Delivery .NET SDK documentation.
   * [Loading DeliveryClient settings for apps running on .NET framework (MVC 5 & OWIN)](Loading-DeliveryClient-settings-for-apps-running-on-.NET-framework-(MVC-5-&-OWIN))
   * [Fixing error: Could not create SSL/TLS secure channel](https://github.com/Kentico/kontent-delivery-sdk-net/wiki/Fixing-error:-Could-not-create-SSL-TLS-secure-channel) 
 * **Retrieving data**
+  * [Querying content](Querying-content)
   * [Retry capabilities](Retry-capabilities)
   * [Using the Kentico.Kontent.Delivery.Rx reactive library](Using-the-Kentico.Kontent.Delivery.Rx-reactive-library)
   * [Caching responses](Caching-responses)
