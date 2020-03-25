@@ -5,7 +5,7 @@ Welcome to the Kentico Kontent Delivery .NET SDK documentation.
 * **Configuration**
   * [Instantiating DeliveryClient with Configuration API and DI in ASP.NET Core MVC apps](Instantiating-DeliveryClient-with-Configuration-API-and-DI-in-ASP.NET-Core-MVC-apps)
   * [Loading DeliveryClient settings for apps running on .NET framework (MVC 5 & OWIN)](Loading-DeliveryClient-settings-for-apps-running-on-.NET-framework-(MVC-5-&-OWIN))
-  * [Fixing error: Could not create SSL/TLS secure channel](https://github.com/Kentico/delivery-sdk-net/wiki/Fixing-error:-Could-not-create-SSL-TLS-secure-channel) 
+  * [Fixing error: Could not create SSL/TLS secure channel](Fixing-error:-Could-not-create-SSL-TLS-secure-channel) 
 * **Retrieving data**
   * [Using the Kentico.Kontent.Delivery.Rx reactive library](#Using-the-Kentico.Kontent.Delivery.Rx-reactive-library)
 * **Customization and extensibility**
