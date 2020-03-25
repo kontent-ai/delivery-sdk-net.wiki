@@ -87,9 +87,9 @@ services.AddDeliveryClient(builder =>
 );
 ```
 
-### Multiple configurations of IDeliveryClient
-
-You can register multiple configurations of your `IDeliveryClient` by `IServiceCollection` extensions.
+### Registering multiple clients
+In case you need to register multiple differently configured `IDeliveryClient`s, you can take advantage of named clients.
+The SDK provides extension methods upon the `IServiceCollection`, that allow registering clients indexed by name.
 
 ```csharp
 public class Startup
@@ -109,7 +109,7 @@ public class Startup
 }
 ```
 
-Now you can inject the `IDeliveryClientFactory`, which gets you a client. 
+For resolving named clients, inject the [IDeliveryClientFactory](https://github.com/Kentico/kontent-delivery-sdk-net/blob/master/Kentico.Kontent.Delivery.Abstractions/IDeliveryClientFactory.cs), which is registered in the DI container.
 
 ```csharp
 public class HomeController : Controller
@@ -118,7 +118,7 @@ public class HomeController : Controller
 
     public HomeController(IDeliveryClientFactory deliveryClientFactory)
     {
-        _deliveryClient = deliveryClientFactory.Get("client1");
+        _deliveryClient = deliveryClientFactory.Get("production");
     }
 }
 ```
@@ -138,12 +138,11 @@ Cache internally uses the `IDeliveryCacheManager` with memory cache. If you need
 
 
 ### HttpClient
-
-The `IDeliveryClient` internally uses a `HttpClient`. You can register our service for working with your `HttpClientFactory` pipeline.
+The default implementation of the `IDeliveryClient` internally uses an `HttpClient`. We recommend using `HttpClientFactory` for resolving a `HttpClient`. You can do so by adding the `IDeliveryHttpClient` to the `HttpClientFactory` pipeline.
 ```csharp
 services.AddHttpClient<IDeliveryHttpClient, DeliveryHttpClient>();
 ```
 
-If you use a `HttpClient` with your `HttpClientFactory` pipeline. You can also set up other features on the `HttpClientFactory` like [Polly for Retry](https://docs.microsoft.com/en-US/dotnet/architecture/microservices/implement-resilient-applications/implement-http-call-retries-exponential-backoff-polly).
+Using the `HttpClientFactory` increases the [stability and performance](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/http-requests) of your application. It also allows you to set up other features on top of it, such as [Polly for Retry Logic](https://docs.microsoft.com/en-US/dotnet/architecture/microservices/implement-resilient-applications/implement-http-call-retries-exponential-backoff-polly).
 
 ![Analytics](https://kentico-ga-beacon.azurewebsites.net/api/UA-69014260-4/Kentico/delivery-sdk-net/wiki/Using-the-ASP.NET-Core-Configuration-API-and-DI-to-Instantiate-the-DeliveryClient?pixel)
