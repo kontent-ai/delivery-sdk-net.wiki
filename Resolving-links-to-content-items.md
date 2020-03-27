@@ -99,11 +99,10 @@ With the client instance set up, you can resolve links in Rich text elements by 
 
 ```csharp
 // Retrieves the 'aeropress' content item
-DeliveryItemResponse response = await client.GetItemAsync("aeropress");
-ContentItem item = response.Item;
+var brewer = await client.GetItemAsync<Brewer>("aeropress");
 
-// Retrieves text from the 'long_description' Rich text element
-string description = item.GetString("long_description");
+// Retrieves text from a rich-text element named 'long_description'
+string description = brewer.LongDescription;
 ```
 
 The URL to the content item in the text is now resolved.
