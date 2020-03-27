@@ -33,16 +33,4 @@ Welcome to the Kentico Kontent Delivery .NET SDK documentation.
   * [Using Source Link for debugging](Using-Source-Link-for-debugging)
 ***
 
-## Blog
-* [Kentico Kontent blog](https://kontent.ai/blog)
-* [5 Reasons to Use the Kentico Kontent Boilerplate Project](https://devnet.kentico.com/articles/5-reasons-to-use-the-kentico-cloud-boilerplate-project)
-
-## Documentation
-* [Kentico Kontent Docs](https://docs.kontent.ai/)
-* [API Reference](https://docs.kontent.ai/reference)
-
-## Product roadmap
-* [Kentico Kontent Roadmap](https://kontent.ai/roadmap)
-
-
 ![Analytics](https://kentico-ga-beacon.azurewebsites.net/api/UA-69014260-4/Kentico/kontent-delivery-sdk-net/wiki/Home?pixel)
