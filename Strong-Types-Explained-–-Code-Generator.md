@@ -1,16 +1,16 @@
 ## The Code Generator
+You don't have to generate your strong types manually. Instead, you can use a simple yet powerful command-line [generator](https://github.com/Kentico/kontent-generators-net). The tool is available as a a .NET Tool and can be used either manually, as a pre-build event, or as part of your complex continuous integration process.
 
-Of course, you don't have to generate your strong types manually. We've created a simple but powerful command-line generator.
+**Installation:**
 
-You can use it either manually, in a pre-build event or as part of your complex continuous integration process.
+`dotnet tool install -g Kentico.Kontent.ModelGenerator`
 
-The [generator](https://github.com/Kentico/kontent-generators-net "generator") is open source and available on GitHub (as well as the [.NET SDK](https://github.com/Kentico/delivery-sdk-net ".NET SDK")). Just download the .exe file and run:
-
-`KontentModelGenerator.exe --projectid "<projectid>" [--namespace "<custom-namespace>"] [--outputdir "<output-directory>"] [--withtypeprovider]`
+**Usage:**
+`dotnet tool run KontentModelGenerator --projectid "<projectid>" [--namespace "<custom-namespace>"] [--outputdir "<output-directory>"] [--withtypeprovider <True|False>] [--structuredmodel <True|False>] [--filenamesuffix "<suffix>"]`
 
 The following is a real-world example of our [MVC sample app](https://github.com/Kentico/kontent-sample-app-net/) …
 
-`KontentModelGenerator.exe --projectid "975bf280-fd91-488c-994c-2f04416e5ee3" --namespace "DancingGoat.Models" --outputdir "C:\Users\jan.lenoch\Source\Repos\kontent-sample-app-net\DancingGoat\Models\ContentTypes" --withtypeprovider`
+`KontentModelGenerator.exe --projectid "975bf280-fd91-488c-994c-2f04416e5ee3" --namespace "DancingGoat.Models" --outputdir "C:\Users\jan.lenoch\Source\Repos\kontent-sample-app-net\DancingGoat\Models\ContentTypes" --withtypeprovider true`
 
 This is what it produces:
 
@@ -40,8 +40,8 @@ All generated classes are partial. If you extend them in separate files, you can
 
 ### The Type Provider
 
-The `--withtypeprovider` option makes the generator also produce a simple class that maps code names of content types to the generated .NET types. Like so:
-
+The `--withtypeprovider true` option makes the generator also produce a simple class that maps code names of content types to the generated .NET types. Like so:
+```csharp
 	switch (contentType)
 	{
 		case "about_us":
@@ -50,26 +50,24 @@ The `--withtypeprovider` option makes the generator also produce a simple class 
 			return typeof(Accessory);
 		…
 	}
+```
 
 The important point is that you can override this simple logic with your own one.
 
 As an example, you can create several Kentico Kontent content types that don't necessarily need separate .NET types. You can name these content types with some prefix (like 'Aggregated') and return the common .NET type for all of them:
 
+```csharp
 	if (contentType.StartsWith("Aggregated"))
 	{
 		return typeof(SomeAggregateType)
 	}
+```
 
 You can mix and match to your liking.
 
-Unless you wish to get goodies explained in [part 4](https://github.com/Kentico/delivery-sdk-net/wiki/Strong-Types-Explained---Why-the-Runtime-Typing), you can omit the `--withtypeprovider` option altogether. This way you can rely on automatic matching (codenames converted to [PascalCase](https://msdn.microsoft.com/en-us/library/x2dbyw72(v=vs.71) "PascalCase")).
-
 ### Wrapping Up
 
-In this part of the series, we've explained why strong types for content items are so important. Literally, all of the goodness of .NET comes to life with strong types. Also, we've covered how quickly you can generate (and re-generate) code for strong types using the code generator utility.
+In this article, we've explained why strong types for content items are so important. Literally, all of the goodness of .NET comes to life with strong types. Also, we've covered how quickly you can generate (and re-generate) code for strong types using the code generator utility.
 
-What about you? Do you like the idea of strongly typed content? In which situations do you use strongly typed content? Is there anything you miss in the article, the code generator or in the overall concept of strongly typed content? Let us know in the comments below!
-
-Now, let's continue to the [part 2](https://github.com/Kentico/delivery-sdk-net/wiki/Strong-Types-Explained---Usage) that covers how easily you can use strong typing.
 
 ![Analytics](https://kentico-ga-beacon.azurewebsites.net/api/UA-69014260-4/Kentico/delivery-sdk-net/wiki/Strong-Types-Explained---Code-Generator?pixel)
