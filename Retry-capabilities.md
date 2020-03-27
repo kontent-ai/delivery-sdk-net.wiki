@@ -1,3 +1,17 @@
+
+```csharp
+IDeliveryClient client = DeliveryClientBuilder
+    .WithOptions(builder => builder
+        .WithProjectId("<YOUR_PROJECT_ID>")
+        .WithDefaultRetryPolicyOptions(new DefaultRetryPolicyOptions {
+	    DeltaBackoff = TimeSpan.FromSeconds(1),
+	    MaxCumulativeWaitTime = TimeSpan.FromSeconds(10)
+	})
+	.Build())
+    .Build();
+```
+
+
 By default, the SDK uses a retry policy, asking for requested content again in case of an error. You can disable the retry policy by setting the `DeliveryOptions.EnableRetryPolicy` parameter to `false`. The default policy retries the HTTP requests if the following status codes are returned:
 
 * 408 - `RequestTimeout` 
