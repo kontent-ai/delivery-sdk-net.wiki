@@ -1,11 +1,11 @@
-**Note**: The following approach is supported in SDK version 7 and below. It is NOT supported in SDK version 8 and later. See [Releases](https://github.com/Kentico/delivery-sdk-net/releases). If you use Delivery SDK version 8 and above, please copy the [`ConfigurationManagerProvider`](https://github.com/Kentico/kontent-sample-app-net/blob/master/DancingGoat/Infrastructure/ConfigurationManagerProvider.cs) into your project.
+In a legacy ASP.NET MVC 5 app, you might want to load your configuration from the *web.config* file to set up the `DeliveryClient`.
 
-When you want to use the *web.config* file to set up the `DeliveryClient`, you can take advantage of the `ConfigurationManagerProvider` which makes it easy to access the settings.
+In such a case, you can take advantage of the [`ConfigurationManagerProvider`](https://github.com/Kentico/kontent-sample-app-net/blob/96139dfba7b3c6f0276420d509c3562c403ff2e7/DancingGoat/Infrastructure/ConfigurationManagerProvider.cs) which makes it easy to access the appSettings as any other configuration source.
 
 ```xml
 <configuration>
   	<appSettings>    
-    	<add key="ProductionEndpoint" value="<ProductionEndpoint_Value>" />
+    	<add key="ProjectId" value="<ProjectId>" />
         ...
   	</appSettings>
 </configuration>
@@ -13,7 +13,7 @@ When you want to use the *web.config* file to set up the `DeliveryClient`, you c
 
 There are 2 approaches:
 
-* Using the `ConfigurationManagerProvider` with the [Configuration API](Using-the-ASP.NET-Core-Configuration-API-and-DI-to-Instantiate-the-DeliveryClient)
+* Using the `ConfigurationManagerProvider` with the [Configuration API](Registering-the-DeliveryClient-to-the-IServiceCollection-in-ASP.NET-Core)
 
   ```csharp
   var builder = new ConfigurationBuilder()
@@ -21,11 +21,11 @@ There are 2 approaches:
         .Build();
   ```
 
-* Simple `GetDeliveryOptions()` method call
+* A `GetDeliveryOptions()` method call
 
   ```csharp
   var configurationProvider = new ConfigurationManagerProvider();
-  var deliveryClient = new DeliveryClient(configurationProvider.GetDeliveryOptions());
+  var client = DeliveryClientBuilder.WithOptions(builder => configurationProvider.GetDeliveryOptions()).Build();
   ```
 
 ![Analytics](https://kentico-ga-beacon.azurewebsites.net/api/UA-69014260-4/Kentico/delivery-sdk-net/wiki/Loading-DeliveryClient-settings-from-web.config?pixel)
