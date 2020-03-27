@@ -24,8 +24,7 @@
 <!-- /TOC -->
 
 ## Strongly-typed models
-
-Besides the [basic methods](https://github.com/Kentico/delivery-sdk-net#basic-querying) for retrieving content items, the `IDeliveryClient` interface supports fetching of strongly-typed models.
+The `IDeliveryClient` interface supports fetching of strongly-typed models.
 
 ```csharp
 // Initializes a client
@@ -57,9 +56,9 @@ The models are simple [POCO](https://en.wikipedia.org/wiki/Plain_old_CLR_object)
 Here are the data types you can use for different content type elements:
 
 - [built-in types](https://msdn.microsoft.com/en-us/library/ya5y69ds.aspx) such as `string`, `decimal` and their nullable equivalents for simple elements like Number or Text.
-- `IEnumerable<Kentico.Kontent.Delivery.MultipleChoiceOption>` for Multiple choice elements.
-- `IEnumerable<Kentico.Kontent.Delivery.Asset>` for Asset elements.
-- `IEnumerable<Kentico.Kontent.Delivery.TaxonomyTerm>` for Taxonomy elements.
+- `IEnumerable<Kentico.Kontent.Delivery.Abstractions.MultipleChoiceOption>` for Multiple choice elements.
+- `IEnumerable<Kentico.Kontent.Delivery.Abstractions.Asset>` for Asset elements.
+- `IEnumerable<Kentico.Kontent.Delivery.Abstractions.TaxonomyTerm>` for Taxonomy elements.
 
 #### Typing Linked Items
 
@@ -73,7 +72,7 @@ Depending on your scenario, use one of the following as the data type parameter:
 
 #### Typing Rich text
 
-For Rich text elements, use either `string` to receive HTML code resolved using string-based resolver as outlined in [Rendering linked items in Rich text](https://github.com/Kentico/delivery-sdk-net/wiki/String-based-rendering-of-linked-items-in-Rich-text) or `IRichTextContent` to retrieve rich text content as [structured data](https://github.com/Kentico/delivery-sdk-net/wiki/Structured-Rich-text-rendering).
+For Rich text elements, use either `string` to receive HTML code resolved using string-based resolver as outlined in [Rendering linked items in Rich text](String-based-rendering-of-items-in-Rich-text) or `IRichTextContent` to retrieve rich text content as [structured data](Structured-Rich-text-rendering).
 
 #### Typing Custom elements
 
@@ -176,6 +175,7 @@ IDeliveryClient client = DeliveryClientBuilder
 Similarly to models, you can generate implementations of `ITypeProvider` by using the [.NET code generator tool](https://github.com/Kentico/kontent-generators-net) and specifying the `--withtypeprovider` parameter.
 
 ### Customizing the property matching
+Currently, the automatic matching is based on the codenames being converted to [PascalCase](https://msdn.microsoft.com/en-us/library/x2dbyw72(v=vs.71) "PascalCase").
 
 If you want to customize the way content elements and model properties are matched, you need to implement the [`Kentico.Kontent.Delivery.IPropertyMapper`](https://github.com/Kentico/delivery-sdk-net/blob/master/Kentico.Kontent.Delivery/StrongTyping/IPropertyMapper.cs) interface and pass it to the `DeliveryClientBuilder` class.
 
