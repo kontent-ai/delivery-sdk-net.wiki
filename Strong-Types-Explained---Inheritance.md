@@ -103,10 +103,6 @@ That way you can do both: work with Coffee and Brewers in a uniform way while al
 
 ## Wrapping Up
 
-In this part of the series, you've learned how you can make quick provisions to support inheritance among generated types.
-
-What about you? Do you like the ways of implementing inheritance? Would you like to see the support of inheritance in Kentico Kontent content types? We'd be happy to hear about it in the comments below!
-
-Now, let's continue to the [part 4](https://github.com/Kentico/delivery-sdk-net/wiki/Strong-Types-Explained---Why-the-Runtime-Typing) to see what an automatic runtime typing is and why we've implemented it in the [Delivery .NET SDK](https://github.com/Kentico/delivery-sdk-net).
+In this article, you've learned how you can make quick provisions to support inheritance among generated types.
 
 ![Analytics](https://kentico-ga-beacon.azurewebsites.net/api/UA-69014260-4/Kentico/delivery-sdk-net/wiki/Strong-Types-Explained---Inheritance?pixel)
