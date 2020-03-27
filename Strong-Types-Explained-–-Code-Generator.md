@@ -1,5 +1,5 @@
 ## The Code Generator
-You don't have to generate your strong types manually. Instead, you can use a simple yet powerful command-line [generator](https://github.com/Kentico/kontent-generators-net). The tool is available as a a .NET Tool and can be used either manually, as a pre-build event, or as part of your complex continuous integration process.
+You don't have to generate your strong types manually. Instead, you can use a simple yet powerful command-line [generator](https://github.com/Kentico/kontent-generators-net). The tool is available as a .NET Tool and can be used either manually, as a pre-build event, or as part of your complex continuous integration process.
 
 **Installation:**
 
