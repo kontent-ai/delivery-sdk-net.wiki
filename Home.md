@@ -21,8 +21,7 @@ Welcome to the Kentico Kontent Delivery .NET SDK documentation.
     * [Explained Code Generator](https://github.com/Kentico/delivery-sdk-net/wiki/Strong-Types-Explained---Code-Generator)
     * [DataAnnotations attributes](Strong-Types-Explained-–-DataAnnotations-attributes)
     * [Explained Inheritance](https://github.com/Kentico/delivery-sdk-net/wiki/Strong-Types-Explained---Inheritance)
-    * [Explained Why the Runtime Typing](https://github.com/Kentico/delivery-sdk-net/wiki/Strong-Types-Explained---Why-the-Runtime-Typing)
-    * [Explained How to Use Runtime Typing](https://github.com/Kentico/delivery-sdk-net/wiki/Strong-Types-Explained---How-to-Use-Runtime-Typing)
+    * [Runtime Typing](Strong-Types-Explained-–-Runtime-Typing)
   * [Working with strongly typed models](Working-with-strongly-typed-models)
   * [Support for custom types in models via "Value Converters"](Support-for-custom-types-in-models-via-"Value-Converters")
 * **Unit testing**
