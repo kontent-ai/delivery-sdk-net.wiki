@@ -1,3 +1,5 @@
+Using dependency injection increases modularity, testability, maintainability, and in general, the design of your application. It's even possible for [console](https://andrewlock.net/using-dependency-injection-in-a-net-core-console-application/) apps. Use DI whenever possible.
+
 ## Standard usage
 The Delivery SDK offers several methods that extend the `IServiceCollection` interface which enables registration to almost any IoC container available for .NET (including Autofac, Ninject, Castle Windsor, or Unity). 
 
