@@ -17,6 +17,7 @@ Welcome to the Kentico Kontent Delivery .NET SDK documentation.
   * [Structured Rich text rendering](Structured-Rich-text-rendering)
   * [String-based rendering of linked items in Rich text elements](String-based-rendering-of-items-in-Rich-text)
   * Strong Types Explained series
+    * [10 Advantages of strong types](Strong-Types-Explained-–-10-Advantages)
     * [Explained Code Generator](https://github.com/Kentico/delivery-sdk-net/wiki/Strong-Types-Explained---Code-Generator)
     * [DataAnnotations attributes](Strong-Types-Explained-–-DataAnnotations-attributes)
     * [Explained Inheritance](https://github.com/Kentico/delivery-sdk-net/wiki/Strong-Types-Explained---Inheritance)
