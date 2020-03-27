@@ -105,7 +105,7 @@ You can either specify the type directly (e.g., `GetItemAsync<Article>`) or pass
 
 This parameter represents the model you want to load. You can specify the parameter in two ways:
 
-- by using a content type model, for example `GetItemAsync<Article>`
+- by using a content type model, for example, `GetItemAsync<Article>`
 - by passing the [`object`](https://msdn.microsoft.com/en-us/library/system.object(v=vs.110)) class, for example, `GetItemAsync<object>`
 
 Use the second approach if you don't know what the content type will be and you want the application to [resolve content types during runtime](#adding-support-for-runtime-type-resolution).
@@ -129,7 +129,7 @@ Type type = model.Item.GetType(); // type will be e.g. 'Article'
 
 For this to work, the SDK needs to know the mappings between the content types and your models.
 
-If you want to use the runtime type resolution in your application, you need to implement the [`Kentico.Kontent.Delivery.ITypeProvider`](https://github.com/Kentico/delivery-sdk-net/blob/master/Kentico.Kontent.Delivery/StrongTyping/ITypeProvider.cs) interface.
+If you want to use the runtime type resolution in your application, you need to implement the [`Kentico.Kontent.Delivery.Abstractions.ITypeProvider`](https://github.com/Kentico/kontent-delivery-sdk-net/blob/master/Kentico.Kontent.Delivery.Abstractions/StrongTyping/ITypeProvider.cs) interface.
 
 ```csharp
 public class CustomTypeProvider : ITypeProvider
@@ -172,7 +172,7 @@ IDeliveryClient client = DeliveryClientBuilder
 
 #### Generating custom type providers
 
-Similarly to models, you can generate implementations of `ITypeProvider` by using the [.NET code generator tool](https://github.com/Kentico/kontent-generators-net) and specifying the `--withtypeprovider` parameter.
+Similarly to models, you can generate implementations of `ITypeProvider` by using the [.NET code generator tool](https://github.com/Kentico/kontent-generators-net) and specifying the `--withtypeprovider true` parameter.
 
 ### Customizing the property matching
 Currently, the automatic matching is based on the codenames being converted to [PascalCase](https://msdn.microsoft.com/en-us/library/x2dbyw72(v=vs.71) "PascalCase").
@@ -205,7 +205,7 @@ IDeliveryClient client = DeliveryClientBuilder
 
 ### Customizing the strong-type resolution mechanism
 
-If you wish to replace the whole mechanism, you will need to implement the [`Kentico.Kontent.Delivery.IModelProvider`](https://github.com/Kentico/delivery-sdk-net/blob/master/Kentico.Kontent.Delivery/StrongTyping/IModelProvider.cs) interface. Compared to the `ITypeProvider` and `IPropertyMapper` interfaces, it contains one extra member:
+If you wish to replace the whole mechanism, you will need to implement the [`Kentico.Kontent.Delivery.Abstractions.IModelProvider`](https://github.com/Kentico/kontent-delivery-sdk-net/blob/master/Kentico.Kontent.Delivery.Abstractions/StrongTyping/IModelProvider.cs) interface. Compared to the `ITypeProvider` and `IPropertyMapper` interfaces, it contains one extra member:
 
 ```csharp
 T GetContentItemModel<T>(JToken item, JToken linkedItems);
