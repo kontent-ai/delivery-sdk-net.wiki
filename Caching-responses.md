@@ -18,7 +18,7 @@ public void ConfigureServices(IServiceCollection services)
 
 ## Usage without DI
 ```csharp
-   var client = DeliveryClientBuilder.WithProjectId("").Build();           
+   var client = DeliveryClientBuilder.WithProjectId("<PROJECT_ID>").Build();           
    var cacheOptions = Options.Create(new DeliveryCacheOptions() { DefaultExpiration = new TimeSpan(2, 0, 0) }) ;
    var memoryOptions = Options.Create(new MemoryCacheOptions());
    var cachedClient = new DeliveryClientCache(new DeliveryCacheManager(new MemoryCache(memoryOptions), cacheOptions), client);
