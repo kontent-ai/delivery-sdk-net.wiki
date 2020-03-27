@@ -18,7 +18,7 @@ Welcome to the Kentico Kontent Delivery .NET SDK documentation.
   * [String-based rendering of linked items in Rich text elements](String-based-rendering-of-items-in-Rich-text)
   * Strong Types Explained series
     * [Explained Code Generator](https://github.com/Kentico/delivery-sdk-net/wiki/Strong-Types-Explained---Code-Generator)
-    * [Explained Usage](https://github.com/Kentico/delivery-sdk-net/wiki/Strong-Types-Explained---Usage)
+    * [DataAnnotations attributes](Strong-Types-Explained-–-DataAnnotations-attributes)
     * [Explained Inheritance](https://github.com/Kentico/delivery-sdk-net/wiki/Strong-Types-Explained---Inheritance)
     * [Explained Why the Runtime Typing](https://github.com/Kentico/delivery-sdk-net/wiki/Strong-Types-Explained---Why-the-Runtime-Typing)
     * [Explained How to Use Runtime Typing](https://github.com/Kentico/delivery-sdk-net/wiki/Strong-Types-Explained---How-to-Use-Runtime-Typing)
