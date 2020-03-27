@@ -19,7 +19,7 @@ You can now use the fake `HttpClient` when creating an instance of the `IDeliver
 ```csharp
 IDeliveryClient client = DeliveryClientBuilder
     .WithProjectId(Guid.NewGuid())
-    .WithHttpClient(httpClient)
+    .WithDeliveryHttpClient(new DeliveryHttpClient(httpClient))
     .Build();
 ```
 
