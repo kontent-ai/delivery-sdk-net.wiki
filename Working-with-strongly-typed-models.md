@@ -96,7 +96,7 @@ You can find sample models at <https://github.com/Kentico/delivery-sdk-net/tree/
 
 ## Generating models
 
-:information_source: You can save time by generating content type models for your project using the [Kentico Kontent .NET code generator](https://github.com/Kentico/kontent-generators-net) utility.
+:information_source: You can save time by [generating content type models](https://github.com/Kentico/kontent-delivery-sdk-net/wiki/Strong-Types-Explained-%E2%80%93-Code-Generator) for your project using the [Kentico Kontent .NET code generator](https://github.com/Kentico/kontent-generators-net) utility.
 
 ## Retrieving content items
 
