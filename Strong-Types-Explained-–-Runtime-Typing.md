@@ -4,7 +4,7 @@ Let's take a look at what automatic runtime typing is, why we've implemented it 
 
 ### Why
 
-Mainly because of MVC. Back in 2009, the ASP.NET MVC 2 brought a very robust, yet simple and flexible feature called Display templates (and Editor templates, to be precise). You can read more about it in one of the [MVC author's blogpost](http://bradwilson.typepad.com/blog/2009/10/aspnet-mvc-2-templates-part-1-introduction.html) or in a [short excerpt in my recent article](https://devnet.kentico.com/articles/render-online-forms-with-asp-net-mvc-display-templates-and-the-code-generator—part-1).
+Mainly because of MVC. Back in 2009, the ASP.NET MVC 2 brought a very robust, yet simple and flexible feature called Display templates (and Editor templates, to be precise). You can read more about it in one of the [MVC author's blogpost](http://bradwilson.typepad.com/blog/2009/10/aspnet-mvc-2-templates-part-1-introduction.html) or in a [short excerpt in a recent article](https://devnet.kentico.com/articles/render-online-forms-with-asp-net-mvc-display-templates-and-the-code-generator—part-1).
 
 Templates allow the developer to define markup (visuals) for a .NET type once and use it throughout the whole MVC app automatically (unless other visuals were selected explicitly).
 
@@ -61,7 +61,6 @@ Originally, we've been thinking about using `dynamic`. But the problem is that i
 (The difference can be seen in the `ModularContentField` property. The collection items miss their type qualifiers.)
 
 With anonymous or otherwise unknown types, MVC cannot determine the template automatically. That's why we've implemented the runtime typing.
-
 
 ## How to Use Runtime Typing
 
