@@ -1,22 +1,16 @@
 # Error 
-If you're using Kentico Cloud Delivery API in a .NET application you may run into the following error:
-
 ```
 The request was aborted: Could not create SSL/TLS secure channel.
 ```
 
-# Cause 
-
-As part of our ongoing efforts to enhance security and protect your sensitive data, Kentico Cloud has decided to upgrade the information sharing protocol to the TLS v1.2. 
-
-Effective immediately, it is required to use the Transport Layer Security v1.2 (TLS12) protocol to establish SSL connections with Kentico Cloud services.
+# Cause
+TLS 1.0 and TLS 1.1 are being deprecated by various service providers including [those](https://www.fastly.com/blog/phase-two-our-tls-10-and-11-deprecation-plan) that Kentico Kontent uses under the hood.
 
 # Solution
-
-Our technology service providers are changing the TLS support as well. You can read about the [TLS upgrade for Fastly](https://www.fastly.com/blog/phase-two-our-tls-10-and-11-deprecation-plan "TLS upgrade for Fastly")—the Content Delivery Network that Kentico Cloud uses under the hood.
+To make your application compatible with the TLS v1.2 protocol, you should update your environment.
 
 # How Can You Keep Your Application up to Date?
-To make your application compatible with the TLS v1.2 protocol, you should update your environment. The steps needed to keep your environment up to date depend on the framework that you use. Below, you can learn more about the steps needed for .NET framework versions.
+The steps needed to keep your environment up to date depend on the framework that you use. Below, you can learn more about the steps needed for .NET framework versions.
 
 ## .NET Framework 4.6 or Higher
 No steps are needed. .NET 4.6 or newer is fully compatible with TLS v1.2 by default.
@@ -42,6 +36,8 @@ To keep your integrations compatible with the latest standards, it is recommende
 ## .NET framework 3.5 and below
 These .NET versions are not compatible with TLS v1.1 or higher. To keep your integrations compatible with the latest standards, it is recommended to upgrade to the latest .NET framework version.
 
-If you have any questions about how to make .NET or other languages work regarding TLS, don't hesitate to reach out to us.
+## Best practices
+Check out Microsoft's [Transport Layer Security (TLS) best practices with the .NET Framework
+](https://docs.microsoft.com/en-us/dotnet/framework/network-programming/tls).
 
 ![Analytics](https://kentico-ga-beacon.azurewebsites.net/api/UA-69014260-4/Kentico/delivery-sdk-net/wiki/Fixing-error:-Could-not-create-SSL-TLS-secure-channel?pixel)
