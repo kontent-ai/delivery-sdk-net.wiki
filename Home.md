@@ -3,7 +3,7 @@ Welcome to the Kentico Kontent Delivery .NET SDK documentation.
 ## Table of Contents
 
 * **Configuration**
-  * [Instantiating DeliveryClient with Configuration API and DI in ASP.NET Core MVC apps](Instantiating-DeliveryClient-with-Configuration-API-and-DI-in-ASP.NET-Core-MVC-apps)
+  * [Registering the DeliveryClient to the IServiceCollection in ASP.NET Core](Registering-the-DeliveryClient-to-the-IServiceCollection-in-ASP.NET-Core)
   * [Loading DeliveryClient settings for apps running on .NET framework (MVC 5 & OWIN)](Loading-DeliveryClient-settings-for-apps-running-on-.NET-framework-(MVC-5-&-OWIN))
 * **Retrieving data**
   * [Querying content items](Querying-content)
