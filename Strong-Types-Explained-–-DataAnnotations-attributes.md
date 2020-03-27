@@ -72,8 +72,7 @@ Just create another simple class with properties with the same name, of the same
 
 ## Wrapping Up
 
-In this part of the series, you've learned how quickly you can adjust your app to get strongly typed content items. You also know how to save yourself some coding with DataAnnotations attributes.
+In this article, you've learned how quickly you can adjust your app to get strongly typed content items. You also know how to save yourself some coding with DataAnnotations attributes.
 
-Now, let's continue to the [part 3](https://github.com/Kentico/delivery-sdk-net/wiki/Strong-Types-Explained---Inheritance) to show how you can make quick provisions to support inheritance among generated types.
 
 ![Analytics](https://kentico-ga-beacon.azurewebsites.net/api/UA-69014260-4/Kentico/delivery-sdk-net/wiki/Strong-Types-Explained---Usage?pixel)
