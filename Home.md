@@ -21,6 +21,7 @@ DON'Ts:
 * **Retrieving data**
   * [Querying content items](Querying-content)
   * [Enumerating all items](Enumerating-all-items)
+  * [Retrieving secured and previewing unpublished content](Retrieving-secured-and-previewing-unpublished-content)
   * [Retry capabilities](Retry-capabilities)
   * [Using the Kentico.Kontent.Delivery.Rx reactive library](Using-the-Kentico.Kontent.Delivery.Rx-reactive-library)
   * [Caching responses](Caching-responses)
