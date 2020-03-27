@@ -5,7 +5,6 @@ Welcome to the Kentico Kontent Delivery .NET SDK documentation.
 * **Configuration**
   * [Instantiating DeliveryClient with Configuration API and DI in ASP.NET Core MVC apps](Instantiating-DeliveryClient-with-Configuration-API-and-DI-in-ASP.NET-Core-MVC-apps)
   * [Loading DeliveryClient settings for apps running on .NET framework (MVC 5 & OWIN)](Loading-DeliveryClient-settings-for-apps-running-on-.NET-framework-(MVC-5-&-OWIN))
-  * [Fixing error: Could not create SSL/TLS secure channel](https://github.com/Kentico/kontent-delivery-sdk-net/wiki/Fixing-error:-Could-not-create-SSL-TLS-secure-channel) 
 * **Retrieving data**
   * [Querying content items](Querying-content)
   * [Enumerating all items](Enumerating-all-items)
@@ -31,6 +30,7 @@ Welcome to the Kentico Kontent Delivery .NET SDK documentation.
   * [Kentico's best practices for .csproj files](https://github.com/Kentico/Home/wiki/Kentico's-best-practices-for-.csproj-files)
 * **Troubleshooting**
   * [Using Source Link for debugging](Using-Source-Link-for-debugging)
+  * [Fixing error: Could not create SSL/TLS secure channel](https://github.com/Kentico/kontent-delivery-sdk-net/wiki/Fixing-error:-Could-not-create-SSL-TLS-secure-channel) 
 ***
 
 ![Analytics](https://kentico-ga-beacon.azurewebsites.net/api/UA-69014260-4/Kentico/kontent-delivery-sdk-net/wiki/Home?pixel)
