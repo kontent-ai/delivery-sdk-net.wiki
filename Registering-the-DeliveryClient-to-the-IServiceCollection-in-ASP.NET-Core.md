@@ -1,10 +1,9 @@
-## Basic usage
+## Standard usage
+The Delivery SDK offers several methods that extend the `IServiceCollection` interface which enables registration to almost any IoC container available for .NET (including Autofac, Ninject, Castle Windsor, or Unity). 
 
-To create a new `IDeliveryClient` instance, you have the option of passing a function that returns a valid  [`DeliveryOptions`](https://github.com/Kentico/kontent-delivery-sdk-net/blob/master/Kentico.Kontent.Delivery/Configuration/DeliveryOptions.cs) object to the `DeliveryClientBuilder` class.
+The following sample shows registration to the [standard .NET Core container](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/dependency-injection) and [ASP.NET Core Configuration API](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/configuration).
 
-A better approach would be to use Dependency Injection. The `DeliveryClient` supports any IoC Container. Here's an example of usage with the [standard .NET Core container](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/dependency-injection) and [ASP.NET Core Configuration API](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/configuration).
-
-First, you need to create or extend the *appsettings.json* file. The properties should match the `DeliveryOptions` class.
+First, you need to create or extend the *appsettings.json* file. The properties should match the [`DeliveryOptions`](https://github.com/Kentico/kontent-delivery-sdk-net/blob/master/Kentico.Kontent.Delivery/Configuration/DeliveryOptions.cs) class.
 
 ```json
 {
@@ -24,12 +23,12 @@ To register the `IDeliveryClient` instance with the configuration, you can use t
 ```csharp
 public class Startup
 {
+    public IConfigurationRoot Configuration { get; }
+
     public Startup(IConfiguration configuration)
     {
         Configuration = configuration;
     }
-
-    public IConfigurationRoot Configuration { get; }
 
     public void ConfigureServices(IServiceCollection services)
     {
@@ -38,7 +37,7 @@ public class Startup
 }
 ```
 
-And that's it. Now you can use the injected `IDeliveryClient` object which uses `DeliveryOptions` internally.
+Now, you can inject a fully configured `IDeliveryClient` object to your controller:
 
 ```csharp
 public class HomeController : Controller
@@ -52,7 +51,7 @@ public class HomeController : Controller
 }
 ```
 
-## Advanced usage
+## Registering custom implementations of the underlying logic
 
 You can register your custom implementations of the SDK interfaces (such as `IContentLinkUrlResolver`, `ITypeProvider`, `IResiliencePolicyProvider`, `IDeliveryCacheManager`, etc.) through the `IServiceCollection` interface or the `DeliveryClientBuilder` class.
 
@@ -123,11 +122,9 @@ public class HomeController : Controller
 }
 ```
 
-
-
-
 ### HttpClientFactory
 The default implementation of the `IDeliveryClient` internally uses an `HttpClient`. We recommend using `HttpClientFactory` for resolving a `HttpClient`. You can do so by adding the `IDeliveryHttpClient` to the `HttpClientFactory` pipeline.
+
 ```csharp
 services.AddHttpClient<IDeliveryHttpClient, DeliveryHttpClient>();
 ```
