@@ -104,7 +104,7 @@ In this part of the series, we've gone through why we had implemented the runtim
 
 We've shown how to utilize runtime typing quickly in apps. We've also touched on what we're up to in the near future.
 
-Together with the ["Working with Strongly Typed Models"](https://github.com/Kentico/delivery-sdk-net/wiki/Working-with-Strongly-Typed-Models)), this series of articles should give you a good head start to use runtime typing and all the strong type infrastructure in your projects.
+Together with the ["Working with Strongly Typed Models"](https://github.com/Kentico/delivery-sdk-net/wiki/Working-with-Strongly-Typed-Models), this series of articles should give you a good head start to use runtime typing and all the strong type infrastructure in your projects.
 
 
 ![Analytics](https://kentico-ga-beacon.azurewebsites.net/api/UA-69014260-4/Kentico/delivery-sdk-net/wiki/Strong-Types-Explained---How-to-Use-Runtime-Typing?pixel)
