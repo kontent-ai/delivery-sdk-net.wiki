@@ -7,7 +7,11 @@ DOs:
 - ✔️ [Use the code generator](https://github.com/Kentico/kontent-generators-net) to automate things and avoid errors
 - ✔️ Use partial classes for extending the models & not messing up the generated ones
 - ✔️ [Use structured rich-text rendering](Structured-Rich-text-rendering) to enable display templates for rich-text elements
+- ✔️ [Enable retry logic](Retry-capabilities) to ensure maximum resiliency of your app
 
+DON'Ts:
+- ❌ [Use weakly-typed models](Weakly-typed-responses) as they offer limited features and get no further support
+- ❌ [Use .NET Framework 4.x for new projects](Loading-DeliveryClient-settings-for-apps-running-on-.NET-framework-(MVC-5-&-OWIN)) as it'll be soon replaced with .NET 5 (based on .NET Core)
 
 ## Full Table of Contents
 
