@@ -10,7 +10,7 @@ DeliveryItemListingResponse listingResponse = await client.GetItemsAsync<About>(
 
 ### Filtering retrieved data
 
-The SDK supports full scale of the API querying and filtering capabilities as described in the [API reference](https://developer.kenticocloud.com/reference#content-filtering).
+The SDK supports full scale of the API querying and [filtering capabilities](https://docs.kontent.ai/reference/delivery-api#tag/Filtering-content) as described in the Delivery API reference.
 
 ```csharp
 // Retrieves a list of the specified elements from the first 10 content items of
