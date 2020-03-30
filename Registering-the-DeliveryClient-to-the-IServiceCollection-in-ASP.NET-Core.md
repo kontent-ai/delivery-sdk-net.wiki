@@ -1,7 +1,8 @@
-Using dependency injection increases modularity, testability, maintainability, and in general, the design of your application. It's even possible for [console](https://andrewlock.net/using-dependency-injection-in-a-net-core-console-application/) apps. Use DI whenever possible.
+Using dependency injection increases modularity, testability, maintainability, and improves the design of your application in general. It's even possible to use it for [console](https://andrewlock.net/using-dependency-injection-in-a-net-core-console-application/) apps. Use DI whenever possible.
 
 ## Standard usage
-The Delivery SDK offers several methods that extend the `IServiceCollection` interface which enables registration to almost any IoC container available for .NET (including Autofac, Ninject, Castle Windsor, or Unity). 
+
+The Delivery SDK offers several methods that extend the `IServiceCollection` interface. This service enables you to register almost any IoC container available for .NET (including Autofac, Ninject, Castle Windsor, or Unity). 
 
 The following sample shows registration to the [standard .NET Core container](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/dependency-injection) and [ASP.NET Core Configuration API](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/configuration).
 
@@ -89,8 +90,9 @@ services.AddDeliveryClient(builder =>
 ```
 
 ### Registering multiple clients
+
 In case you need to register multiple differently configured `IDeliveryClient`s, you can take advantage of named clients.
-The SDK provides extension methods upon the `IServiceCollection`, that allow registering clients indexed by name.
+The SDK provides extension methods upon the `IServiceCollection` that allow registering clients indexed by name.
 
 ```csharp
 public class Startup
@@ -125,6 +127,7 @@ public class HomeController : Controller
 ```
 
 ### HttpClientFactory
+
 The default implementation of the `IDeliveryClient` internally uses an `HttpClient`. We recommend using `HttpClientFactory` for resolving a `HttpClient`. You can do so by adding the `IDeliveryHttpClient` to the `HttpClientFactory` pipeline.
 
 ```csharp
