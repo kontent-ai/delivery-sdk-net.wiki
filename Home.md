@@ -8,6 +8,7 @@ DOs:
 - ✔️ Use partial classes for extending the models & not messing up the generated ones
 - ✔️ [Use structured rich-text rendering](Structured-Rich-text-rendering) to enable display templates for rich-text elements
 - ✔️ [Enable retry logic](Retry-capabilities) to ensure maximum resiliency of your app
+- ✔️ [Secret Manager or Azure Key Vault](Retrieving-secured-and-previewing-unpublished-content) to store Secured Content and Preview API keys
 
 DON'Ts:
 - ❌ [Use weakly-typed models](Weakly-typed-responses) as they offer limited features and get no further support
