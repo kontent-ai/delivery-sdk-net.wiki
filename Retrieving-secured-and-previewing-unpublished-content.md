@@ -1,5 +1,8 @@
 You can configure the `DeliveryClient` to retrieve either secured or unpublished content at one time.
 
+# Secure your keys first
+For security reasons, the `PreviewApiKey` and `SecureAccessApiKey` key should be stored outside of the project file structure. It's recommended to use [Secret Manager](https://docs.microsoft.com/en-us/aspnet/core/security/app-secrets) or [Azure Key Vault](https://docs.microsoft.com/en-us/aspnet/core/security/key-vault-configuration) to store sensitive data. Avoid using `appsettings.json` for API keys.
+
 # Secured content
 To retrieve secured content, you need to create an instance of the `IDeliveryClient` with a Secure API key. Each Kentico Kontent project has its own Secure API key.
 
@@ -12,8 +15,9 @@ IDeliveryClient client = DeliveryClientBuilder
     .Build();
 ```
 
-or in `appsettings.json`
+or set it to the `IConfiguration` object using the `Configuration["DeliveryOptions:SecureAccessApiKey"]` and `Configuration["DeliveryOptions:UseSecureAccess"]`
 
+**Configuration structure:**
 ```json
 "DeliveryOptions": {
     "UseSecureAccess": true,
@@ -32,9 +36,9 @@ IDeliveryClient client = DeliveryClientBuilder
         .Build())
     .Build();
 ```
+or set it to the `IConfiguration` object using the `Configuration["DeliveryOptions:PreviewApiKey"]` and `Configuration["DeliveryOptions:UsePreviewApi"]`
 
-or in `appsettings.json`
-
+**Configuration structure:**
 ```json
 "DeliveryOptions": {
     "UsePreviewApi": true,
