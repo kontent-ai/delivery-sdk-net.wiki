@@ -83,5 +83,9 @@ Display templates can be provided to all MVC Controllers through the Shared fold
     }
 }
 ```
+## Other resources
+- [How to Render Different Output for Rich Text in Kentico Kontent Using the Delivery .NET SDK](https://robwest.info/articles/how-to-render-different-output-for-rich-text-in-kentico-kontent-using-the-delivery-net-sdk) by [Rob West
+](https://github.com/robertgregorywest)
+  - Rob describes how to render different output for AMP using ASP.NET Core Display Templates
 
 ![Analytics](https://kentico-ga-beacon.azurewebsites.net/api/UA-69014260-4/Kentico/delivery-sdk-net/wiki/Structured-Rich-text-rendering?pixel)
