@@ -8,16 +8,22 @@ Unless specified otherwise, both implementations use in-memory implementations (
 
 ## Registration using DI
 
-Use this approach to register the caching package for all `DeliveryClient` instances.
+Use this approach to register the caching package for all `IDeliveryClient` instances. (Order does matter.)
 
 ```csharp
 public void ConfigureServices(IServiceCollection services)
 {
-    // Register for all instances
     services.AddDeliveryClient(Configuration);
     services.AddDeliveryClientCache(new DeliveryCacheOptions());
+}
+```
 
-    // OR: Register for a single instance
+### Selective registration
+Use this approach if you wish to register the cache for a single named `IDeliveryClient` instance. (Order does matter.)
+
+```csharp
+public void ConfigureServices(IServiceCollection services)
+{
     services.AddDeliveryClient("production", Configuration, "DeliveryOptions1");
     services.AddDeliveryClientCache("production", new DeliveryCacheOptions());
 }
@@ -28,6 +34,28 @@ public void ConfigureServices(IServiceCollection services)
 - `CacheType` - currently allows to select from [`Memory` and `Distributed`](https://github.com/Kentico/kontent-delivery-sdk-net/blob/master/Kentico.Kontent.Delivery.Caching/CacheTypeEnum.cs)
 - `DefaultExpiration` - [sliding expiration](https://docs.microsoft.com/en-us/dotnet/api/microsoft.extensions.caching.memory.memorycacheentryextensions.setslidingexpiration) time - how long the cache entry can be inactive (e.g. not accessed) before it will be removed
 - `StaleContentExpiration ` - [absolute expiration](https://docs.microsoft.com/en-us/dotnet/api/microsoft.extensions.caching.memory.cacheentryextensions.setabsoluteexpiration) (timespan relative to now) for content which is [yet to be refreshed on the CDN](https://github.com/Kentico/kontent-boilerplate-net/issues/94#issuecomment-602688995)
+
+## Distributed caching - example (from [v14.0.0-rc1](https://github.com/Kentico/kontent-delivery-sdk-net/releases/tag/14.0.0-rc1))
+This example shows how to use Redis cache on a local windows machine.
+
+1. Install the [`Microsoft.Extensions.Caching.StackExchangeRedis`](https://www.nuget.org/packages/Microsoft.Extensions.Caching.StackExchangeRedis/) NuGet package.
+2. Install the [Windows port of Redis](https://github.com/tporadowski/redis/releases)
+3. Adjust `Startup.cs`
+```csharp
+// First, add Redis
+services.AddStackExchangeRedisCache(options =>
+{
+    options.Configuration = "localhost";
+    options.InstanceName = "SampleInstance";
+});
+
+// Second, add a DeliveryClient
+services.AddDeliveryClientCache(new DeliveryCacheOptions()
+{
+    CacheType = CacheTypeEnum.Distributed
+});
+```
+Read more in [Microsoft docs](https://docs.microsoft.com/en-us/aspnet/core/performance/caching/distributed).
 
 ## Usage without DI
 
