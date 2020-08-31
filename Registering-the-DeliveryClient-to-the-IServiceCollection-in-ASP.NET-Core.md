@@ -61,10 +61,9 @@ You can register your custom implementations of the SDK interfaces (such as `ICo
 ```csharp
 public void ConfigureServices(IServiceCollection services)
 {
-    services
-        .AddSingleton<IContentLinkUrlResolver, CustomContentLinkUrlResolver>();
-        .AddSingleton<IResiliencePolicyProvider, CustomPolicyProvider>();
-        .AddDeliveryClient(Configuration);
+    services.AddSingleton<IContentLinkUrlResolver, CustomContentLinkUrlResolver>();
+    services.AddSingleton<IResiliencePolicyProvider, CustomPolicyProvider>();
+    services.AddDeliveryClient(Configuration);
 }
 ```
 
