@@ -39,15 +39,23 @@ public void ConfigureServices(IServiceCollection services)
 This example shows how to use Redis cache on a local windows machine.
 
 1. Install the [`Microsoft.Extensions.Caching.StackExchangeRedis`](https://www.nuget.org/packages/Microsoft.Extensions.Caching.StackExchangeRedis/) NuGet package.
-2. Install the [Windows port of Redis](https://github.com/tporadowski/redis/releases)
+2. Spin up an [Azure Cache for Redis](https://azure.microsoft.com/en-us/services/cache/) or install the [Windows port of Redis](https://github.com/tporadowski/redis/releases)
 3. Adjust `Startup.cs`
 ```csharp
-// First, add Redis
+// First, add Azure Redis
 services.AddStackExchangeRedisCache(options =>
 {
-    options.Configuration = "localhost";
+    // Copy the connection string from the Access key tab in Azure Portal
+    options.Configuration = "<your_instance>.redis.cache.windows.net:6380,password=<your_pwd>,ssl=True,abortConnect=False";
     options.InstanceName = "SampleInstance";
 });
+
+// Or local Redis cache
+//services.AddStackExchangeRedisCache(options =>
+//{
+//    options.Configuration = "localhost";
+//    options.InstanceName = "SampleInstance";
+//});
 
 // Second, add a DeliveryClient
 services.AddDeliveryClientCache(new DeliveryCacheOptions()
