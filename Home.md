@@ -44,7 +44,6 @@ DON'Ts:
   * [Kentico's best practices for .csproj files](https://github.com/Kentico/Home/wiki/Kentico's-best-practices-for-.csproj-files)
 * **Troubleshooting**
   * [Using Source Link for debugging](Using-Source-Link-for-debugging)
-  * [Fixing error: Could not create SSL/TLS secure channel](https://github.com/Kentico/kontent-delivery-sdk-net/wiki/Fixing-error:-Could-not-create-SSL-TLS-secure-channel) 
 ***
 
 ![Analytics](https://kentico-ga-beacon.azurewebsites.net/api/UA-69014260-4/Kentico/kontent-delivery-sdk-net/wiki/Home?pixel)
