@@ -22,7 +22,6 @@ public partial class Article
     public IEnumerable<Article> ArticlesTyped => RelatedArticles.Cast<Article>();
     // .Cast<Article>(); // If the collection contains only Articles
     // .OfType<Article>(); // If the collection contains multiple types
-
 }    
 ```
 
