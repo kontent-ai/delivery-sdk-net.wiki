@@ -52,7 +52,7 @@ public class CustomContentLinkUrlResolver : IContentLinkUrlResolver
         // TODO: Add the rest of the resolver logic
     }
 
-    public string ResolveBrokenLinkUrl()
+    public string ResolveBrokenLinkUrlAsync()
     {
         // Resolves URLs to unavailable content items
         return "/404";
