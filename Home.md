@@ -33,7 +33,7 @@ DON'Ts:
   * [String-based rendering of linked items in Rich text elements](String-based-rendering-of-items-in-Rich-text)
   * [Working with strongly typed models](Working-with-strongly-typed-models)
     * [10 Advantages of strong types](Strong-Types-Explained-–-10-Advantages)
-    * [Generatoring models](Strong-Types-Explained-–-Code-Generator)
+    * [Generating models](Strong-Types-Explained-–-Code-Generator)
     * [DataAnnotations attributes](Strong-Types-Explained-–-DataAnnotations-attributes)
     * [Model Inheritance](Strong-Types-Explained-–-Model-Inheritance)
     * [Runtime Typing](Strong-Types-Explained-–-Runtime-Typing)
@@ -42,6 +42,7 @@ DON'Ts:
   * [Faking responses](Faking-responses)
 * [**Release & version management**](Release-&-version-management)
   * [Kentico's best practices for .csproj files](https://github.com/Kentico/Home/wiki/Kentico's-best-practices-for-.csproj-files)
+* [**Developing plugins**](Developing-plugins)
 * **Troubleshooting**
   * [Using Source Link for debugging](Using-Source-Link-for-debugging)
 ***
