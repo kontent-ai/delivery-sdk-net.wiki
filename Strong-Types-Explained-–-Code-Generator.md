@@ -30,11 +30,11 @@ The following table shows all Kentico Kontent element types with their correspon
 | Text | `string` |
 | Rich text | `string` |
 | Number | `decimal?` |
-| Multiple choice | `IEnumerable` of `MultipleChoiceOption` |
+| Multiple choice | `IEnumerable` of `IMultipleChoiceOption` |
 | Date & time | `DateTime?` |
-| Asset | `IEnumerable` of `Asset` |
+| Asset | `IEnumerable` of `IAsset` |
 | Modular content | `IEnumerable` of `object` |
-| Taxonomy | `IEnumerable` of `TaxonomyTerm` |
+| Taxonomy | `IEnumerable` of `ITaxonomyTerm` |
 | URL slug  | `string` |
 
 All generated classes are partial. If you extend them in separate files, you can re-generate the original ones without worrying about losing your code.
@@ -43,14 +43,25 @@ All generated classes are partial. If you extend them in separate files, you can
 
 The `--withtypeprovider true` option makes the generator also produce a simple class that maps code names of content types to the generated .NET types. Like so:
 ```csharp
-	switch (contentType)
+public class CustomTypeProvider : ITypeProvider
+{
+	private static readonly Dictionary<Type, string> _codenames = new Dictionary<Type, string>
 	{
-		case "about_us":
-			return typeof(AboutUs);
-		case "accessory":
-			return typeof(Accessory);
-		…
+		{typeof(Article), "article"},
+		{typeof(Brewer), "brewer"},
+		...
+	};
+
+	public Type GetType(string contentType)
+	{
+		return _codenames.Keys.FirstOrDefault(type => GetCodename(type).Equals(contentType));
 	}
+
+	public string GetCodename(Type contentType)
+	{
+		return _codenames.TryGetValue(contentType, out var codename) ? codename : null;
+	}
+}
 ```
 
 The important point is that you can override this simple logic with your own one.
@@ -65,10 +76,6 @@ As an example, you can create several Kentico Kontent content types that don't n
 ```
 
 You can mix and match to your liking.
-
-### Wrapping Up
-
-In this article, we've explained why strong types for content items are so important. Literally, all of the goodness of .NET comes to life with strong types. Also, we've covered how quickly you can generate (and re-generate) code for strong types using the code generator utility.
 
 
 ![Analytics](https://kentico-ga-beacon.azurewebsites.net/api/UA-69014260-4/Kentico/delivery-sdk-net/wiki/Strong-Types-Explained---Code-Generator?pixel)

@@ -11,13 +11,13 @@ DOs:
 - ✔️ [Secret Manager or Azure Key Vault](Retrieving-secured-and-previewing-unpublished-content) to store Secured Content and Preview API keys
 
 DON'Ts:
-- ❌ [Use weakly-typed models](Weakly-typed-responses) as they offer limited features and get no further support
 - ❌ [Use .NET Framework 4.x for new projects](Loading-DeliveryClient-settings-for-apps-running-on-.NET-framework-(MVC-5-&-OWIN)) as it'll be soon replaced with .NET 5 (based on .NET Core)
 
 ## Full Table of Contents
 
 * **Configuration**
   * [Registering the DeliveryClient to the IServiceCollection in ASP.NET Core](Registering-the-DeliveryClient-to-the-IServiceCollection-in-ASP.NET-Core)
+  * [Accessing data from multiple projects at the same time using named clients](Accessing-Data-From-Multiple-Projects)
   * [Loading DeliveryClient settings for apps running on .NET framework (MVC 5 & OWIN)](Loading-DeliveryClient-settings-for-apps-running-on-.NET-framework-(MVC-5-&-OWIN))
 * **Retrieving data**
   * [Querying content items](Querying-content)

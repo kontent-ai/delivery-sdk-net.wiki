@@ -17,24 +17,30 @@ Although you can create a base class and make the generated one inherit from it,
 
 To demonstrate it, let's suppose you have:
 
+```csharp
     public partial class Coffee
     {
         public string ProductName { get; set; }
     }
+```
 
 … and …
 
+```csharp
     public partial class Brewer
     {
         public string ProductName { get; set; }
     }
+```
 
 You can no longer declare the ProductName property in the Product base class:
 
+```csharp
     public class Product
     {
         public string ProductName { get; set; }
     }
+```
 
 How to deal with it? There are two clean ways to choose from. Choosing one or another depends on whether you wish to also operate on type-specific properties (not just those common ones mentioned above).
 
@@ -44,6 +50,7 @@ If you wish to operate on Brewers, Coffee and other specific products as objects
 
 Simply define a custom type `Product` with those common properties. And decorate them with `JsonProperty` attributes with their corresponding Kentico Kontent code names:
 
+```csharp
     public class Product
     {
         [JsonProperty("product_name")]
@@ -54,12 +61,15 @@ Simply define a custom type `Product` with those common properties. And decorate
 
         // Other properties ...
     }
+```
 
 The default [PropertyMapper](https://github.com/Kentico/delivery-sdk-net/blob/master/Kentico.Kontent.Delivery/StrongTyping/PropertyMapper.cs) in our Delivery .NET SDK is smart enough to automatically bind your properties to appropriate data using these JsonProperty attributes.
 
 Now you can request all those Brewers and Coffee off of the API endpoint as Product objects using the generic overload of the GetItemsAsync method:
 
+```csharp
     List<Product> brewersAndCoffeeAsProducts = (await client.GetItemsAsync<Product>(new InFilter("system.type", "brewer", "coffee"))).Items.ToList();
+```
 
 This implementation requires that the content elements in all those content types be named the same way. Once they are, this pattern is the quickest to implement.
 
@@ -69,6 +79,7 @@ If you need to be able to work with the data as both a `Brewer` and as a `Produc
 
 You can declare a property with a slightly different name, of the same type and visibility. In the accessors of the new property, simply point to the original one:
 
+```csharp
     public partial class Coffee : Product
     {
         public override string ProductProductName
@@ -85,24 +96,26 @@ You can declare a property with a slightly different name, of the same type and 
 
         // Other properties ...
     }
+```
 
 Now, request those Brewers and Coffee using the automatic runtime typing functionality (explained in parts [4](https://github.com/Kentico/delivery-sdk-net/wiki/Strong-Types-Explained---Why-the-Runtime-Typing) and [5](https://github.com/Kentico/delivery-sdk-net/wiki/Strong-Types-Explained---How-to-Use-Runtime-Typing)) by specifying `object` as the generic type parameter:
 
+```csharp
     var brewersAndCoffeeAsProducts = (await client.GetItemsAsync<object>(new InFilter("system.type", "brewer", "coffee"))).Items;
+```
 
 That way you can do both: work with Coffee and Brewers in a uniform way while also being able to access the type-specific properties.
 
+```csharp
     foreach (var product in brewersAndCoffeeAsProducts)
     {
-    product.ProductProductName += " (discounted)";
+        product.ProductProductName += " (discounted)";
         if (product is Coffee)
         {
             product.ShortDescription += " The price is now lower, the aroma stayed the same.";
         }
     }
+```
 
-## Wrapping Up
-
-In this article, you've learned how you can make quick provisions to support inheritance among generated types.
 
 ![Analytics](https://kentico-ga-beacon.azurewebsites.net/api/UA-69014260-4/Kentico/delivery-sdk-net/wiki/Strong-Types-Explained---Inheritance?pixel)

@@ -11,8 +11,6 @@ First, you need to create or extend the *appsettings.json* file. The properties 
 ```json
 {
     "DeliveryOptions": {
-        "ProductionEndpoint": "<ProductionEndpoint_Value>",
-        "PreviewEndpoint": "<PreviewEndpoint_Value>",
         "ProjectId": "<ProjectId_Value>",
         "PreviewApiKey": "<PreviewApiKey_Value>",
         "UsePreviewApi": "true",
@@ -87,43 +85,9 @@ services.AddDeliveryClient(builder =>
         .Build()
 );
 ```
-
 ### Registering multiple clients
+In case you need to register multiple differently configured `IDeliveryClient`s, you can take advantage of [named clients](Accessing-Data-From-Multiple-Projects).
 
-In case you need to register multiple differently configured `IDeliveryClient`s, you can take advantage of named clients.
-The SDK provides extension methods upon the `IServiceCollection` that allow registering clients indexed by name.
-
-```csharp
-public class Startup
-{
-    public Startup(IConfiguration configuration)
-    {
-        Configuration = configuration;
-    }
-
-    public IConfigurationRoot Configuration { get; }
-
-    public void ConfigureServices(IServiceCollection services)
-    {
-        services.AddDeliveryClient("production", Configuration, "DeliveryOptions1");
-        services.AddDeliveryClient("preview", Configuration, "DeliveryOptions2");
-    }
-}
-```
-
-For resolving named clients, inject the [IDeliveryClientFactory](https://github.com/Kentico/kontent-delivery-sdk-net/blob/master/Kentico.Kontent.Delivery.Abstractions/IDeliveryClientFactory.cs), which is registered in the DI container.
-
-```csharp
-public class HomeController : Controller
-{
-    private IDeliveryClient _deliveryClient;
-
-    public HomeController(IDeliveryClientFactory deliveryClientFactory)
-    {
-        _deliveryClient = deliveryClientFactory.Get("production");
-    }
-}
-```
 
 ### HttpClientFactory
 

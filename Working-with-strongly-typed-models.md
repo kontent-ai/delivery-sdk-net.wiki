@@ -56,18 +56,17 @@ The models are simple [POCO](https://en.wikipedia.org/wiki/Plain_old_CLR_object)
 Here are the data types you can use for different content type elements:
 
 - [built-in types](https://msdn.microsoft.com/en-us/library/ya5y69ds.aspx) such as `string`, `decimal` and their nullable equivalents for simple elements like Number or Text.
-- `IEnumerable<Kentico.Kontent.Delivery.Abstractions.MultipleChoiceOption>` for Multiple choice elements.
-- `IEnumerable<Kentico.Kontent.Delivery.Abstractions.Asset>` for Asset elements.
-- `IEnumerable<Kentico.Kontent.Delivery.Abstractions.TaxonomyTerm>` for Taxonomy elements.
+- `IEnumerable<Kentico.Kontent.Delivery.Abstractions.IMultipleChoiceOption>` for Multiple choice elements.
+- `IEnumerable<Kentico.Kontent.Delivery.Abstractions.IAsset>` for Asset elements.
+- `IEnumerable<Kentico.Kontent.Delivery.Abstractions.ITaxonomyTerm>` for Taxonomy elements.
 
 #### Typing Linked Items
 
 For linked items elements, use either `IEnumerable<T>` or any concrete implementation of `ICollection<T>` such as `List<T>` or `HashSet<T>`.
 
-Depending on your scenario, use one of the following as the data type parameter:
+Depending on your scenario, use one of the following as the data type parameter `<T>`:
 
 - Specific content type model (e.g., `Article`) - when the element contains content items based on a single content type.
-- `ContentItem` - when the element can contain mixed content types and you don't need type safety.
 - `object` - when the element contains mixed content types and you want the objects to be strongly-typed. See [Adding support for runtime type resolution](#adding-support-for-runtime-type-resolution) for more details.
 
 #### Typing Rich text
@@ -110,9 +109,6 @@ This parameter represents the model you want to load. You can specify the parame
 
 Use the second approach if you don't know what the content type will be and you want the application to [resolve content types during runtime](#adding-support-for-runtime-type-resolution).
 
-### Casting to strong types
-
-Note that it's possible to cast `ContentItem` and `DeliveryItemResponse` to strongly-typed equivalents by calling `.CastTo<T>()`.
 
 ## Customizing the strong-type binding logic
 
@@ -129,7 +125,7 @@ Type type = model.Item.GetType(); // type will be e.g. 'Article'
 
 For this to work, the SDK needs to know the mappings between the content types and your models.
 
-If you want to use the runtime type resolution in your application, you need to implement the [`Kentico.Kontent.Delivery.Abstractions.ITypeProvider`](https://github.com/Kentico/kontent-delivery-sdk-net/blob/master/Kentico.Kontent.Delivery.Abstractions/StrongTyping/ITypeProvider.cs) interface.
+If you want to use the runtime type resolution in your application, you need to implement the [`Kentico.Kontent.Delivery.Abstractions.ITypeProvider`](https://github.com/Kentico/kontent-delivery-sdk-net/blob/master/Kentico.Kontent.Delivery.Abstractions/ContentItems/ITypeProvider.cs) interface.
 
 ```csharp
 public class CustomTypeProvider : ITypeProvider
@@ -208,7 +204,7 @@ IDeliveryClient client = DeliveryClientBuilder
 If you wish to replace the whole mechanism, you will need to implement the [`Kentico.Kontent.Delivery.Abstractions.IModelProvider`](https://github.com/Kentico/kontent-delivery-sdk-net/blob/master/Kentico.Kontent.Delivery.Abstractions/StrongTyping/IModelProvider.cs) interface. Compared to the `ITypeProvider` and `IPropertyMapper` interfaces, it contains one extra member:
 
 ```csharp
-T GetContentItemModel<T>(JToken item, JToken linkedItems);
+Task<T> GetContentItemModelAsync<T>(object item, IEnumerable linkedItems);
 ```
 
 Your task is to create an instance of `<T>` by utilizing the data in the `item` and `linkedItems` properties.

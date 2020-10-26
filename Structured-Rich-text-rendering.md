@@ -34,7 +34,7 @@ Display templates can be provided to all MVC Controllers through the Shared fold
 
 **[Models/ContentTypes/Article.cs](https://github.com/Kentico/kontent-sample-app-net/blob/master/DancingGoat/Models/ContentTypes/Article.cs)** - Generated
 
-```
+```csharp
     public partial class Article
     {
 ...
@@ -45,7 +45,7 @@ Display templates can be provided to all MVC Controllers through the Shared fold
 
 **[Views/Articles/Show.cshtml](https://github.com/Kentico/kontent-sample-app-net/blob/master/DancingGoat/Views/Articles/Show.cshtml)**
 
-```
+```csharp
     <div class="row">
         <div class="article-detail-content">
             @Html.DisplayFor(vm => vm.BodyCopy)
@@ -54,7 +54,7 @@ Display templates can be provided to all MVC Controllers through the Shared fold
 ```
 
 **[Views/Shared/DisplayTemplates/HostedVideo.cshtml](https://github.com/Kentico/kontent-sample-app-net/blob/master/DancingGoat/Views/Shared/DisplayTemplates/HostedVideo.cshtml)**
-```
+```csharp
 @model DancingGoat.Models.HostedVideo
 
 @{ 

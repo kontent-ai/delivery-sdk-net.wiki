@@ -107,10 +107,6 @@ services
 or within the `IDeliveryClient` instance by using the `DeliveryClientBuilder` class.
 
 ```csharp
-using Kentico.Kontent.Delivery;
-using Kentico.Kontent.Delivery.InlineContentItems;
-
-...
 
 IDeliveryClient client = DeliveryClientBuilder
     .WithProjectId("975bf280-fd91-488c-994c-2f04416e5ee3")
@@ -160,7 +156,7 @@ Now, when you retrieve content of a Rich text element via a strongly-typed prope
 
 ```csharp
 // Retrieves the 'Coffee beverages explained' article
-DeliveryItemResponse response = await client.GetItemAsync<Article>("coffee_beverages_explained");
+IDeliveryItemResponse response = await client.GetItemAsync<Article>("coffee_beverages_explained");
 Article article = response.Item;
 
 // Retrieves text from the 'body_copy' Rich text element

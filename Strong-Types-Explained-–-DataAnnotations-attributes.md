@@ -2,13 +2,15 @@ This article explains how to add [DataAnnotations attributes for validation purp
 
 Once you've [generated your strongly-typed models](https://github.com/Kentico/kontent-generators-net), you can call the generic overload of the `GetItemAsync<T>` method:
 
+```csharp
 	var response = await deliveryClient.GetItemAsync<Article>("on_roasts");
+```
 
 This will return an `Article` object with the following members:
 
-* `IEnumerable<TaxonomyTerm> Personas`
+* `IEnumerable<ITaxonomyTerm> Personas`
 * `string Title`
-* `IEnumerable<Asset> TeaserImage`
+* `IEnumerable<IAsset> TeaserImage`
 * `DateTime? PostDate`
 * `string Summary`
 * `string BodyCopy`
@@ -16,7 +18,7 @@ This will return an `Article` object with the following members:
 * `string MetaKeywords`
 * `string MetaDescription`
 * `string UrlPattern`
-* `ContentItemSystemAttributes System`
+* `IContentItemSystemAttributes System`
 
 Even the `RelatedArticles` property, in fact, points to an `IEnumerable<Article>` collection, in this case. The items in that collection are represented by [heap](https://www.codeproject.com/Articles/76153/Six-important-NET-concepts-Stack-heap-value-types) objects with proper types. We'll get to that point in [part 5](https://github.com/Kentico/delivery-sdk-net/wiki/Strong-Types-Explained---How-to-Use-Runtime-Typing) of this series.
 
@@ -34,6 +36,8 @@ How can you make sure that the two properties of the same type [string](https://
 
 Let's take a few [examples](https://github.com/Kentico/kontent-sample-app-net/tree/master/DancingGoat/Models) in our MVC sample site:
 
+
+```csharp
 	[DataType(DataType.PhoneNumber)]
 	public string Phone { get; set; }
 
@@ -42,6 +46,7 @@ Let's take a few [examples](https://github.com/Kentico/kontent-sample-app-net/tr
 
 	[DataType(DataType.Html)]
 	public string LongDescription { get; set; }
+```
 
 By decorating the properties in the model class with a few attributes you give a signal about the fine-grained type. The framework, MVC, WinForms, and various applications have been taking these attributes into account over time. Using these attributes became a convention among parts of the .NET world.
 
@@ -51,6 +56,7 @@ Fortunately, the [MetadataTypeAttribute](https://msdn.microsoft.com/en-us/librar
 
 Just create another simple class with properties with the same name, of the same type and visibility. Decorate these with DataAnnotations attributes and decorate the original class with the `MetadataType` attribute. Like that:
 
+```csharp
 	using System.ComponentModel.DataAnnotations;
 
 	namespace DancingGoat.Models
@@ -69,10 +75,7 @@ Just create another simple class with properties with the same name, of the same
 			public string LongDescription { get; set; }
 		}
 	}
-
-## Wrapping Up
-
-In this article, you've learned how quickly you can adjust your app to get strongly typed content items. You also know how to save yourself some coding with DataAnnotations attributes.
+```
 
 
 ![Analytics](https://kentico-ga-beacon.azurewebsites.net/api/UA-69014260-4/Kentico/delivery-sdk-net/wiki/Strong-Types-Explained---Usage?pixel)

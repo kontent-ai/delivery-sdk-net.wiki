@@ -14,7 +14,9 @@ But, in order for MVC to be able to select a proper template, the collection of 
 
 To get several content items of various types, you cannot call:
 
+```csharp
 	var itemsOfVariousTypes = deliveryClient.GetItemsAsync<Brewer>(new InFilter("system.type", "brewer", "coffee"));
+```
 
 Moreover, there is another situation where it is not desired to state the type upfront: modular content. 
 
@@ -22,6 +24,7 @@ You probably know that content items can be aggregated into another content item
 
 The situation with modular content can be demonstrated on a fictional Article type. The following is what MVC needs. In the `ModularContentField` property, the individual collection items need to be strongly typed:
 
+```csharp
 	var article = new Article
 	{
 		Perex = "Lorem ipsum dolor sit <em>amet</em>.",
@@ -34,6 +37,7 @@ The situation with modular content can be demonstrated on a fictional Article ty
 			new Review { ItemGuid = Guid.NewGuid(), Rating = 10, Reviewer = "Jan Lenoch", ReviewText = "Great article. Informative, easy to understand." }
 		}
 	}
+```
 
 The items in the `ModularContentField` collection can be of whatever type, but they need to be strongly typed at the same time.
 
@@ -45,6 +49,7 @@ The [dynamic](https://docs.microsoft.com/en-us/dotnet/articles/csharp/programmin
 
 Originally, we've been thinking about using `dynamic`. But the problem is that it produces anonymous (unknown) types. Like so:
 
+```csharp
 	var article = new Article
 	{
 		Perex = "Lorem ipsum dolor sit <em>amet</em>.",
@@ -57,6 +62,7 @@ Originally, we've been thinking about using `dynamic`. But the problem is that i
 			new { ItemGuid = Guid.NewGuid(), Rating = 10, Reviewer = "Jan Lenoch", ReviewText = "Great article. Informative, easy to understand." }
 		}
 	}
+```
 
 (The difference can be seen in the `ModularContentField` property. The collection items miss their type qualifiers.)
 
@@ -66,10 +72,13 @@ With anonymous or otherwise unknown types, MVC cannot determine the template aut
 
 The only thing you need to do is fetch items as bare objects via the type parameter being set to `object`:
 
+```csharp
 	var itemsOfVariousTypes = deliveryClient.GetItemsAsync<object>(new InFilter("system.type", "brewer", "coffee"));
+```
 
 The response would look like the following:
 
+```csharp
 	var itemsOfVariousTypes = new IEnumerable<object>
 	{
 		new Brewer
@@ -85,26 +94,11 @@ The response would look like the following:
 			Farm = "Sitio Barra Grande"
 		}
 	}
+```
 
 The developer, or an existing framework like MVC, is then free to work with the data in whatever way they want. They have all the type information included. It is up to them to decide whether and how to use it.
 
 In MVC, all that's required is to define display templates for all types in the respective filesystem locations (like `~/Views/Shared/DisplayTemplates/[type name].cshtml`). MVC will use the type information to pick the right template.
-
-## Future Plans
-
-We've already brought the strong types to life in our [MVC sample app](https://github.com/Kentico/kontent-sample-app-net) and our [Boilerplate for ASP.NET Core MVC](https://github.com/Kentico/kontent-boilerplate-net). But we strive to improve and broaden the strong type approach in the SDK even more.
-
-For example, we would like the SDK to be able to [accept strongly typed filtering values](https://github.com/Kentico/delivery-sdk-net/issues/27). This way, you would be able to filter e.g. for articles dated at some point in time by supplying a `DateTime` predicate (instead of `string`).
-
-If you have any ideas about strong types, you're more than welcome to tell us via the comments below. Or you can try implementing it right away and submit a pull request to one of [our repositories](https://github.com/Kentico/).
-
-## Wrapping Up
-
-In this part of the series, we've gone through why we had implemented the runtime typing. You now know that it allows seamless and flexible rendering of content in MVC. We've also covered what the difference from `dynamic` is and what the key benefit of runtime typing against dynamic.
-
-We've shown how to utilize runtime typing quickly in apps. We've also touched on what we're up to in the near future.
-
-Together with the ["Working with Strongly Typed Models"](https://github.com/Kentico/delivery-sdk-net/wiki/Working-with-Strongly-Typed-Models), this series of articles should give you a good head start to use runtime typing and all the strong type infrastructure in your projects.
 
 
 ![Analytics](https://kentico-ga-beacon.azurewebsites.net/api/UA-69014260-4/Kentico/delivery-sdk-net/wiki/Strong-Types-Explained---How-to-Use-Runtime-Typing?pixel)

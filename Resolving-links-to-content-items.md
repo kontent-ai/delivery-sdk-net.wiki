@@ -23,15 +23,15 @@ Without adjusting your application, any link in a Rich text element that points 
 To make sure such links resolve correctly on your website, you need to complete these steps:
 
 1. Implement a content link URL resolver.
-2. Register the resolver through the `DeliveryClientBuilder`.
+2. Register the resolver via DI or through the `DeliveryClientBuilder`.
 3. Retrieve content of a Rich text element.
 
 ## Implementing a resolver
 
-Your resolver must implement the `IContentLinkUrlResolver` interface, which defines two methods  for resolving URLs to content items, `ResolveLinkUrl` and `ResolveBrokenLinkUrl`.
+Your resolver must implement the `IContentLinkUrlResolver` interface, which defines two methods  for resolving URLs to content items, `ResolveLinkUrlAsync` and `ResolveBrokenLinkUrlAsync`.
 
-* **ResolveLinkUrl** – used when the linked content item is available.
-* **ResolveBrokenLinkUrl** – used when the linked content item is not available.
+* **ResolveLinkUrlAsync** – used when the linked content item is available.
+* **ResolveBrokenLinkUrlAsync** – used when the linked content item is not available.
 
 When are content items available?
 
@@ -42,20 +42,20 @@ When are content items available?
 // Sample resolver implementation
 public class CustomContentLinkUrlResolver : IContentLinkUrlResolver
 {
-    public string ResolveLinkUrlAsync(IContentLink link)
+    public Task<string> ResolveLinkUrlAsync(IContentLink link)
     {
         // Resolves URLs to content items based on the 'accessory' content type
         if (link.ContentTypeCodename == "accessory") {
-            return $"/accessories/{link.UrlSlug}";
+            return Task.FromResult($"/accessories/{link.UrlSlug}");
         }
 
         // TODO: Add the rest of the resolver logic
     }
 
-    public string ResolveBrokenLinkUrlAsync()
+    public Task<string> ResolveBrokenLinkUrlAsync()
     {
         // Resolves URLs to unavailable content items
-        return "/404";
+        return Task.FromResult("/404");
     }
 }
 ```
@@ -95,7 +95,7 @@ IDeliveryClient client = DeliveryClientBuilder
 
 ## Retrieving Rich text content
 
-With the client instance set up, you can resolve links in Rich text elements by using the `GetString` method on the `ContentItem` object.
+Retrieve an item:
 
 ```csharp
 // Retrieves the 'aeropress' content item
@@ -105,7 +105,7 @@ var brewer = await client.GetItemAsync<Brewer>("aeropress");
 string description = brewer.LongDescription;
 ```
 
-The URL to the content item in the text is now resolved.
+The URL to the content item in the rich-text element is now automatically resolved.
 
 ```html
 <p>Each AeroPress comes with a <a href="/accessories/aeropress-filters" data-item-id="65832c4e-8e9c-445f-a001-b9528d13dac8">pack of filters</a> included in the box.</p>

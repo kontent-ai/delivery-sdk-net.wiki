@@ -1,6 +1,6 @@
-Sometimes, you want to use your custom types in your models and let the `DeliveryClient` to deserialize their values. This can be achieved by using so-called "value converters".
+Sometimes, you want to use your custom types in your models and let the `IDeliveryClient` to deserialize their values. This can be achieved by using so-called "value converters".
 
-You simply decorate properties of models with an attribute implementing the `Kentico.Kontent.Delivery.IPropertyValueConverter` interface.
+You simply decorate properties of models with an attribute implementing the `Kentico.Kontent.Delivery.Abstractions.IPropertyValueConverter<T>` interface.
 
 **Model:**
 
@@ -13,19 +13,12 @@ public ZonedDateTime PostDate { get; set; }
 
 ```csharp
 [AttributeUsage(AttributeTargets.Property)]
-public class NodaTimeValueConverterAttribute : Attribute, IPropertyValueConverter
+public class NodaTimeValueConverterAttribute : Attribute, IPropertyValueConverter<string>
 {
-	public object GetPropertyValue(PropertyInfo property, JToken elementData, ResolvingContext context)
+	public Task<object> GetPropertyValueAsync<TElement>(PropertyInfo property, TElement element, ResolvingContext context) where TElement : IContentElementValue<DateTime>
 	{
-		var element = (JObject)elementData;
-		var dt = element.Property("value")?.Value?.ToObject<DateTime>();
-		if (dt != null)
-		{
-			var udt = DateTime.SpecifyKind(dt.Value, DateTimeKind.Utc);
-			ZonedDateTime zdt = ZonedDateTime.FromDateTimeOffset(udt);
-			return zdt;
-		}
-		return null;
+		var udt = DateTime.SpecifyKind(element.Value, DateTimeKind.Utc);
+		return Task.FromResult((object)ZonedDateTime.FromDateTimeOffset(udt));
 	}
 }
 ```
