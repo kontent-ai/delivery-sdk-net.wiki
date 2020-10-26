@@ -42,7 +42,7 @@ When are content items available?
 // Sample resolver implementation
 public class CustomContentLinkUrlResolver : IContentLinkUrlResolver
 {
-    public string ResolveLinkUrl(ContentLink link)
+    public string ResolveLinkUrlAsync(IContentLink link)
     {
         // Resolves URLs to content items based on the 'accessory' content type
         if (link.ContentTypeCodename == "accessory") {
