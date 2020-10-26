@@ -85,11 +85,11 @@ services.AddDeliveryClient(builder =>
         .Build()
 );
 ```
-### Registering multiple clients
+## Registering multiple clients
 In case you need to register multiple differently configured `IDeliveryClient`s, you can take advantage of [named clients](Accessing-Data-From-Multiple-Projects).
 
 
-### HttpClientFactory
+## HttpClientFactory
 
 The default implementation of the `IDeliveryClient` internally uses an `HttpClient`. We recommend using `HttpClientFactory` for resolving a `HttpClient`. You can do so by adding the `IDeliveryHttpClient` to the `HttpClientFactory` pipeline.
 

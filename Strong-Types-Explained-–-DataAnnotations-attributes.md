@@ -52,27 +52,27 @@ By decorating the properties in the model class with a few attributes you give a
 
 But how do you decorate the properties of a generated class? If you re-generate classes, the attributes will get lost. The obvious solution - creating 'mirrored' properties in the same class - can't be done.
 
-Fortunately, the [MetadataTypeAttribute](https://msdn.microsoft.com/en-us/library/system.componentmodel.dataannotations.metadatatypeattribute(v=vs.110).aspx) comes to the rescue.
+Fortunately, the [ModelMetadataTypeAttribute](https://docs.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.modelmetadatatypeattribute) comes to the rescue.
 
-Just create another simple class with properties with the same name, of the same type and visibility. Decorate these with DataAnnotations attributes and decorate the original class with the `MetadataType` attribute. Like that:
+Just create another simple class with properties with the same name, of the same type and visibility. Decorate these with DataAnnotations attributes and decorate the original class with the `ModelMetadataType` attribute. Like that:
 
 ```csharp
-	using System.ComponentModel.DataAnnotations;
+	using Microsoft.AspNetCore.Mvc;
 
 	namespace DancingGoat.Models
 	{
-		[MetadataType(typeof(CoffeeMetadata))]
+		[ModelMetadataType(typeof(ICoffeeMetadata))]
 		public partial class Coffee
 		{
 		}
 
-		public class CoffeeMetadata
+		public interface ICoffeeMetadata
 		{
 			[DataType(DataType.Html)]
-			public string ShortDescription { get; set; }
+			string ShortDescription { get; set; }
 
 			[DataType(DataType.Html)]
-			public string LongDescription { get; set; }
+			string LongDescription { get; set; }
 		}
 	}
 ```
