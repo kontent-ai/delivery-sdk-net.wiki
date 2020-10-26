@@ -23,7 +23,7 @@ public DeliverySourceTrackingHeaderAttribute(string packageName)
 public DeliverySourceTrackingHeaderAttribute(string packageName, int majorVersion, int minorVersion, int patchVersion, string preReleaseLabel = null)
 ```
 
-If you use the **AssemblyInfo.cs**:
+If you use the **.csproj***:
 ```xml
 <AssemblyAttribute>
     <_Parameter1>MyPackage</_Parameter1>
