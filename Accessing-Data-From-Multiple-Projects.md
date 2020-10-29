@@ -54,12 +54,12 @@ Since all registered clients use the same instance of the `ITypeProvider`, it's 
 
         public Type GetType(string contentType)
         {
-            return Providers.Select(p => p.GetType(contentType)).FirstOrDefault();
+            return Providers.Select(p => p.GetType(contentType)).OfType<Type>().FirstOrDefault();
         }
 
         public string GetCodename(Type contentType)
         {
-            return Providers.Select(p => p.GetCodename(contentType)).FirstOrDefault();
+            return Providers.Select(p => p.GetCodename(contentType)).OfType<string>().FirstOrDefault();
         }
     }
 ```
