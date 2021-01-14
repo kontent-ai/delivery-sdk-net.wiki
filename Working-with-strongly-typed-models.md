@@ -201,12 +201,11 @@ IDeliveryClient client = DeliveryClientBuilder
 
 ### Customizing the strong-type resolution mechanism
 
-If you wish to replace the whole mechanism, you will need to implement the [`Kentico.Kontent.Delivery.Abstractions.IModelProvider`](https://github.com/Kentico/kontent-delivery-sdk-net/blob/master/Kentico.Kontent.Delivery.Abstractions/StrongTyping/IModelProvider.cs) interface. Compared to the `ITypeProvider` and `IPropertyMapper` interfaces, it contains one extra member:
+To replace the whole model instantiation mechanism, you need to implement the [`Kentico.Kontent.Delivery.Abstractions.IModelProvider`](https://github.com/Kentico/kontent-delivery-sdk-net/blob/master/Kentico.Kontent.Delivery.Abstractions/ContentItems/IModelProvider.cs) interface. It contains a single member:
 
 ```csharp
 Task<T> GetContentItemModelAsync<T>(object item, IEnumerable linkedItems);
 ```
 
-Your task is to create an instance of `<T>` by utilizing the data in the `item` and `linkedItems` properties.
+The objective is to create an instance of `<T>` by utilizing the data provided in the `item` and `linkedItems` properties.
 
-![Analytics](https://kentico-ga-beacon.azurewebsites.net/api/UA-69014260-4/Kentico/delivery-sdk-net/wiki/Working-with-strongly-typed-models-%28aka-Code-First-approach%29?pixel)
