@@ -2,16 +2,15 @@ Sometimes, it's handy to register multiple `IDeliveryClient`s with different con
 This SDK contains a default implementation of named clients relying on Autofac's [Named and Keyed Services](https://autofaccn.readthedocs.io/en/latest/advanced/keyed-services.html). If you wish to implement support for a DI container of your choice, jump to the [Extending named services support](#extending-named-services-support) section.
 
 # Using the default Autofac implementation
-## Preparing the groundwork
 
-### Installing the NuGet packages
+## Installing the NuGet packages
 Advanced registration scenarios are handled by the [Kentico.Kontent.Delivery.Extensions.DependencyInjection](https://www.nuget.org/packages/Kentico.Kontent.Delivery.Extensions.DependencyInjection) NuGet package. You'll need to install the following packages:
 ```
 PM> Install-Package Kentico.Kontent.Delivery.Extensions.DependencyInjection
 PM> Install-Package Autofac.Extensions.DependencyInjection
 ```
 
-### Adding Autofac to the hosting pipeline
+## Adding Autofac to the hosting pipeline
 To enable Autofac DI resolution, you need to [add Autofac to your hosting pipeline](https://autofaccn.readthedocs.io/en/latest/integration/aspnetcore.html#asp-net-core-3-0-and-generic-hosting) as follows:
 
 ```csharp
@@ -27,7 +26,7 @@ public class Program
 }
 ```
 
-### Registering multiple named DeliveryClients
+## Registering multiple named DeliveryClients
 
 The SDK provides extension methods upon the `IServiceCollection` that allow registering clients indexed by name.
 
@@ -63,7 +62,7 @@ public class HomeController : Controller
 }
 ```
 
-### Registering multiple type providers
+## Registering multiple type providers
 If you're accessing two completely different projects, chances are they have a different content model and therefore the generated models for content types will differ. Extend the Startup class as follows:
 
 ```csharp
