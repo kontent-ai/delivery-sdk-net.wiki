@@ -63,7 +63,7 @@ public class HomeController : Controller
 }
 ```
 
-## Registering multiple type providers
+### Registering multiple type providers
 If you're accessing two completely different projects, chances are they have a different content model and therefore the generated models for content types will differ. Extend the Startup class as follows:
 
 ```csharp
