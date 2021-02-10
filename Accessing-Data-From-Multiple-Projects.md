@@ -1,5 +1,31 @@
-
 Sometimes, it's handy to register multiple `IDeliveryClient`s with different configurations (e.g. while accessing different projects, accessing secured and non-secured data at once, or accessing preview and production data at the same time). In those cases, you can take advantage of named clients.
+This SDK contains a default implementation of named clients relying on Autofac's [Named and Keyed Services](https://autofaccn.readthedocs.io/en/latest/advanced/keyed-services.html). If you wish to implement support for a DI container of your choice, jump to the [Extending named services support](#extending-named-services-support) section.
+
+# Using the default Autofac implementation
+## Preparing the groundwork
+
+### Installing the NuGet packages
+Advanced registration scenarios are handled by the [Kentico.Kontent.Delivery.Extensions.DependencyInjection](https://www.nuget.org/packages/Kentico.Kontent.Delivery.Extensions.DependencyInjection) NuGet package. You'll need to install the following packages:
+```
+PM> Install-Package Kentico.Kontent.Delivery.Extensions.DependencyInjection
+PM> Install-Package Autofac.Extensions.DependencyInjection
+```
+
+### Adding Autofac to the hosting pipeline
+To enable Autofac DI resolution, you need to [add Autofac to your hosting pipeline](https://autofaccn.readthedocs.io/en/latest/integration/aspnetcore.html#asp-net-core-3-0-and-generic-hosting) as follows:
+
+```csharp
+public class Program
+{
+     public static IHostBuilder CreateHostBuilder(string[] args) =>
+              Host.CreateDefaultBuilder(args)
+                  .UseServiceProviderFactory(new AutofacServiceProviderFactory()) // Add this line
+                  .ConfigureWebHostDefaults(webBuilder =>
+                  {
+                      webBuilder.UseStartup<Startup>();
+                  });
+}
+```
 
 ### Registering multiple named DeliveryClients
 
@@ -17,8 +43,8 @@ public class Startup
 
     public void ConfigureServices(IServiceCollection services)
     {
-        services.AddDeliveryClient("projectA", Configuration, "ProjectAOptions");
-        services.AddDeliveryClient("projectB", Configuration, "ProjectBOptions");
+        services.AddDeliveryClient("projectA", Configuration, "ProjectAOptions", NamedServiceProviderType.Autofac);
+        services.AddDeliveryClient("projectB", Configuration, "ProjectBOptions", NamedServiceProviderType.Autofac);
     }
 }
 ```
@@ -37,36 +63,19 @@ public class HomeController : Controller
 }
 ```
 
-## Registering a shared type provider
-If you're accessing two completely different projects, they'll probably have different content model and therefore the generated models for content types will differ.
-Since all registered clients use the same instance of the `ITypeProvider`, it's necessary to create a "shared" type provider wrapping all others.
-
+## Registering multiple type providers
+If you're accessing two completely different projects, chances are they have a different content model and therefore the generated models for content types will differ. Extend the Startup class as follows:
 
 ```csharp
-    public class SharedTypeProvider : ITypeProvider
-    {
-        public ITypeProvider[] Providers { get; }
-
-        public SharedTypeProvider(params ITypeProvider[] providers)
+public class Startup
+{
+        public void ConfigureContainer(ContainerBuilder builder)
         {
-            Providers = providers;
+            builder.RegisterType<ProjectACustomTypeProvider>().Named<ITypeProvider>("projectA");
+            builder.RegisterType<ProjectBCustomTypeProvider>().Named<ITypeProvider>("projectB");
         }
-
-        public Type GetType(string contentType)
-        {
-            return Providers.Select(p => p.GetType(contentType)).OfType<Type>().FirstOrDefault();
-        }
-
-        public string GetCodename(Type contentType)
-        {
-            return Providers.Select(p => p.GetCodename(contentType)).OfType<string>().FirstOrDefault();
-        }
-    }
+}
 ```
+More details in [Autofac's docs](https://autofaccn.readthedocs.io/en/latest/integration/aspnetcore.html#startup-class).
 
-
-```csharp
-services
-    .AddSingleton<ITypeProvider>(new SharedTypeProvider(new ProjectAProvider(), new ProjectBProvider()));
-    .AddDeliveryClient(Configuration);
-```
+# Extending named services support
