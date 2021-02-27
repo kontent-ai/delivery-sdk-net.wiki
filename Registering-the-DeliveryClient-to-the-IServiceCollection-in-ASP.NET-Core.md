@@ -98,5 +98,3 @@ services.AddHttpClient<IDeliveryHttpClient, DeliveryHttpClient>();
 ```
 
 Using the `HttpClientFactory` increases the [stability and performance](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/http-requests) of your application. It also allows you to set up other features on top of it, such as [Polly for Retry Logic](https://docs.microsoft.com/en-US/dotnet/architecture/microservices/implement-resilient-applications/implement-http-call-retries-exponential-backoff-polly).
-
-![Analytics](https://kentico-ga-beacon.azurewebsites.net/api/UA-69014260-4/Kentico/delivery-sdk-net/wiki/Using-the-ASP.NET-Core-Configuration-API-and-DI-to-Instantiate-the-DeliveryClient?pixel)
