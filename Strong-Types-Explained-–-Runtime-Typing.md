@@ -99,8 +99,3 @@ The response would look like the following:
 The developer, or an existing framework like MVC, is then free to work with the data in whatever way they want. They have all the type information included. It is up to them to decide whether and how to use it.
 
 In MVC, all that's required is to define display templates for all types in the respective filesystem locations (like `~/Views/Shared/DisplayTemplates/[type name].cshtml`). MVC will use the type information to pick the right template.
-
-
-![Analytics](https://kentico-ga-beacon.azurewebsites.net/api/UA-69014260-4/Kentico/delivery-sdk-net/wiki/Strong-Types-Explained---How-to-Use-Runtime-Typing?pixel)
-
-![Analytics](https://kentico-ga-beacon.azurewebsites.net/api/UA-69014260-4/Kentico/delivery-sdk-net/wiki/Strong-Types-Explained---Why-the-Runtime-Typing?pixel)
