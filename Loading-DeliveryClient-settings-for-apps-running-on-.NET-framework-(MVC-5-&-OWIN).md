@@ -27,5 +27,3 @@ There are 2 approaches:
   var configurationProvider = new ConfigurationManagerProvider();
   var client = DeliveryClientBuilder.WithOptions(builder => configurationProvider.GetDeliveryOptions()).Build();
   ```
-
-![Analytics](https://kentico-ga-beacon.azurewebsites.net/api/UA-69014260-4/Kentico/delivery-sdk-net/wiki/Loading-DeliveryClient-settings-from-web.config?pixel)
