@@ -76,6 +76,3 @@ As an example, you can create several Kentico Kontent content types that don't n
 ```
 
 You can mix and match to your liking.
-
-
-![Analytics](https://kentico-ga-beacon.azurewebsites.net/api/UA-69014260-4/Kentico/delivery-sdk-net/wiki/Strong-Types-Explained---Code-Generator?pixel)
