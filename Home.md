@@ -46,5 +46,3 @@ DON'Ts:
 * **Troubleshooting**
   * [Using Source Link for debugging](Using-Source-Link-for-debugging)
 ***
-
-![Analytics](https://kentico-ga-beacon.azurewebsites.net/api/UA-69014260-4/Kentico/kontent-delivery-sdk-net/wiki/Home?pixel)
