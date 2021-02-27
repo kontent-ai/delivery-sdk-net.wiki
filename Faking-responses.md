@@ -24,5 +24,3 @@ IDeliveryClient client = DeliveryClientBuilder
 ```
 
 See the whole example in the SDK's [HTTP client tests](https://github.com/Kentico/delivery-sdk-net/blob/master/Kentico.Kontent.Delivery.Tests/FakeHttpClientTests.cs).
-
-![Analytics](https://kentico-ga-beacon.azurewebsites.net/api/UA-69014260-4/Kentico/delivery-sdk-net/wiki/Faking-responses?pixel)
