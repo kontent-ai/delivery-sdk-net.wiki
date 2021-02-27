@@ -110,5 +110,3 @@ The URL to the content item in the rich-text element is now automatically resolv
 ```html
 <p>Each AeroPress comes with a <a href="/accessories/aeropress-filters" data-item-id="65832c4e-8e9c-445f-a001-b9528d13dac8">pack of filters</a> included in the box.</p>
 ```
-
-![Analytics](https://kentico-ga-beacon.azurewebsites.net/api/UA-69014260-4/Kentico/delivery-sdk-net/wiki/Resolving-links-to-content-items?pixel)
