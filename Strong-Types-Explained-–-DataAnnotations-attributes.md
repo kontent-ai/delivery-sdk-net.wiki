@@ -77,5 +77,3 @@ Just create another simple class with properties with the same name, of the same
 	}
 ```
 
-
-![Analytics](https://kentico-ga-beacon.azurewebsites.net/api/UA-69014260-4/Kentico/delivery-sdk-net/wiki/Strong-Types-Explained---Usage?pixel)
