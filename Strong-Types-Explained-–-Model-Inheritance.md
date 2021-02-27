@@ -116,6 +116,3 @@ That way you can do both: work with Coffee and Brewers in a uniform way while al
         }
     }
 ```
-
-
-![Analytics](https://kentico-ga-beacon.azurewebsites.net/api/UA-69014260-4/Kentico/delivery-sdk-net/wiki/Strong-Types-Explained---Inheritance?pixel)
