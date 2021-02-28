@@ -40,7 +40,7 @@ DON'Ts:
   * [Support for custom types in models via Value Converters](Support-for-custom-types-in-models-via-Value-Converters)
 * **Unit testing**
   * [Faking responses](Faking-responses)
-* [**Release & version management**](Release-&-version-management)
+* [**Release & version management**](https://github.com/Kentico/Home/wiki/Release-&-version-management-of-.NET-projects)
   * [Kentico's best practices for .csproj files](https://github.com/Kentico/Home/wiki/Kentico's-best-practices-for-.csproj-files)
 * [**Developing plugins**](Developing-plugins)
 * **Troubleshooting**
