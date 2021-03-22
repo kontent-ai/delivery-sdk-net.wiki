@@ -151,9 +151,8 @@ public class CustomTypeProvider : ITypeProvider
 Next, you either register the type provider within `IServiceCollection`
 
 ```csharp
-services
-    .AddSingleton<ITypeProvider, CustomTypeProvider>();
-    .AddDeliveryClient(Configuration);
+services.AddSingleton<ITypeProvider, CustomTypeProvider>();
+services.AddDeliveryClient(Configuration);
 ```
 
 or pass it to the `DeliveryClientBuilder`.
