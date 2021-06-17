@@ -38,6 +38,7 @@ DON'Ts:
     * [Model Inheritance](Strong-Types-Explained-–-Model-Inheritance)
     * [Runtime Typing](Strong-Types-Explained-–-Runtime-Typing)
   * [Support for custom types in models via Value Converters](Support-for-custom-types-in-models-via-Value-Converters)
+  * [Retrieve modular content from API response](https://github.com/Kentico/kontent-delivery-sdk-net/wiki/Retrieve-modular-content-from-API-response)
 * **Unit testing**
   * [Faking responses](Faking-responses)
 * [**Release & version management**](https://github.com/Kentico/Home/wiki/Release-&-version-management-of-.NET-projects)
