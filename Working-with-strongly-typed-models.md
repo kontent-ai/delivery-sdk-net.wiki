@@ -207,4 +207,3 @@ Task<T> GetContentItemModelAsync<T>(object item, IEnumerable linkedItems);
 ```
 
 The objective is to create an instance of `<T>` by utilizing the data provided in the `item` and `linkedItems` properties.
-
