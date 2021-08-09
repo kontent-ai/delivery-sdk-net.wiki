@@ -167,7 +167,7 @@ IDeliveryClient client = DeliveryClientBuilder
 
 #### Generating custom type providers
 
-Similarly to models, you can generate implementations of `ITypeProvider` by using the [.NET code generator tool](https://github.com/Kentico/kontent-generators-net) and specifying the `--withtypeprovider true` parameter.
+Similarly to models, you can generate implementations of `ITypeProvider` by using the [.NET code generator tool](https://github.com/Kentico/kontent-generators-net) and specifying the `--withtypeprovider true` parameter. _CustomTypeProvider_ is made extensible and it's methods (_GetType, GetCodename_) can be overridden. CustomTypeProvider's property __codenames_ has been made protected so it can be used in inherited classes.
 
 ### Customizing the property matching
 Currently, the automatic matching is based on the codenames being converted to [PascalCase](https://msdn.microsoft.com/en-us/library/x2dbyw72(v=vs.71) "PascalCase").
