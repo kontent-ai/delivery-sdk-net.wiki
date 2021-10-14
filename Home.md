@@ -1,4 +1,4 @@
-# Best practices for Delivery SDK for .NET
+# Best practices for Kontent Delivery SDK for .NET
 DOs:
 
 - ✔️ [Use Dependency Injection](https://github.com/Kentico/kontent-delivery-sdk-net/wiki/Registering-the-DeliveryClient-to-the-IServiceCollection-in-ASP.NET-Core#standard-usage) for better app design
