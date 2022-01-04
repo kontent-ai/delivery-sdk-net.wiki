@@ -11,7 +11,7 @@ DOs:
 - ✔️ [Secret Manager or Azure Key Vault](Retrieving-secured-and-previewing-unpublished-content) to store Secured Content and Preview API keys
 
 DON'Ts:
-- ❌ [Use .NET Framework 4.x for new projects](Loading-DeliveryClient-settings-for-apps-running-on-.NET-framework-(MVC-5-&-OWIN)) as it'll be soon replaced with .NET 5 (based on .NET Core)
+- ❌ [Use .NET Framework 4.x for new projects](Loading-DeliveryClient-settings-for-apps-running-on-.NET-framework-(MVC-5-&-OWIN)) as it'll be soon replaced with .NET 5 (based on .NET Core)/.NET 6
 
 ## Full Table of Contents
 
