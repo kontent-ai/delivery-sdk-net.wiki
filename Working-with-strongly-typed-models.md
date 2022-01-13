@@ -14,7 +14,6 @@
     1. [Examples](#examples)
 1. [Generating models](#generating-models)
 1. [Retrieving content items](#retrieving-content-items)
-    1. [Casting to strong types](#casting-to-strong-types)
 1. [Customizing the strong-type binding logic](#customizing-the-strong-type-binding-logic)
     1. [Adding support for runtime type resolution](#adding-support-for-runtime-type-resolution)
         1. [Generating custom type providers](#generating-custom-type-providers)
