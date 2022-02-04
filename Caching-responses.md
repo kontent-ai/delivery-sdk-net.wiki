@@ -73,7 +73,7 @@ Use this approach to register the caching package for a specific `DeliveryClient
    var client = DeliveryClientBuilder.WithProjectId("<PROJECT_ID>").Build();           
    var cacheOptions = Options.Create(new DeliveryCacheOptions() { DefaultExpiration = new TimeSpan(2, 0, 0) }) ;
    var memoryOptions = Options.Create(new MemoryCacheOptions());
-   var cachedClient = new DeliveryClientCache(new MemoryCacheManager(new MemoryCache(memoryOptions), cacheOptions), client);
+   var cachedClient = new DeliveryClientCache(CacheManagerFactory.Create(new MemoryCache(memoryOptions), cacheOptions), client);
 ```
 
 ## Cache eviction / cache item invalidation
