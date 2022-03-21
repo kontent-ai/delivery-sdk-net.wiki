@@ -3,6 +3,8 @@ To retrieve a large number of items, for example, to warm a local cache, export 
 * Memory consumption is reduced significantly.
 * There is no risk of request timeouts.
 
+To fetch data from the start of the feed, you can use
+
 ```csharp
 // Process all strongly-typed content items in a streaming fashion.
 IDeliveryItemsFeed<Article> feed = client.GetItemsFeed<Article>();
@@ -11,9 +13,12 @@ while(feed.HasMoreResults)
     IDeliveryItemsFeedResponse<Article> response = await feed.FetchNextBatchAsync();
     foreach(Article article in response) {
         ProcessArticle(article);
-    }
+    }client.GetItemsFeed
 }
 ```
+
+You can also pass optional parameter `continuationToken` to method `FetchNextBatchAsync`. In that case, fetch from the feed will start from the position defined in this `continuationToken` instead of its start. This parameter has the same format and functionality as `X-Continuation` header value used for [content item enumeration via Delivery REST API](https://kontent.ai/learn/reference/delivery-api/#operation/enumerate-content-items).
+
 
 ### Filtering and localization
 
