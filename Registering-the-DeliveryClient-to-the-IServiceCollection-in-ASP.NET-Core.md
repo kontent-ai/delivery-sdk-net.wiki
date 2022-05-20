@@ -14,7 +14,8 @@ First, you need to create or extend the *appsettings.json* file. The properties 
         "ProjectId": "<ProjectId_Value>",
         "PreviewApiKey": "<PreviewApiKey_Value>",
         "UsePreviewApi": "true",
-        "WaitForLoadingNewContent": "true"
+        "WaitForLoadingNewContent": "true",
+        "DefaultRenditionPreset": "<Default_rendition_preset_codename>"
     }
 }
 ```
