@@ -76,7 +76,7 @@ public class Startup
 }
 ```
 
-> ⚠️ Mind [the issue with the combination of the name `TypeProvider` and `Modelprovider`](https://github.com/Kentico/kontent-delivery-sdk-net/issues/312).
+> ⚠️ Mind [the issue with the combination of the named `TypeProvider` and `Modelprovider`](https://github.com/Kentico/kontent-delivery-sdk-net/issues/312) - it is required to configure the constructor relationship explicitly.
 
 More details in [Autofac's docs](https://autofaccn.readthedocs.io/en/latest/integration/aspnetcore.html#startup-class).
 
