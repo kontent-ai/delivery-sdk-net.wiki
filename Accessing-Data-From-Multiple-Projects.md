@@ -75,6 +75,9 @@ public class Startup
         }
 }
 ```
+
+> ⚠️ Mind [the issue with the combination of the name `TypeProvider` and `Modelprovider`](https://github.com/Kentico/kontent-delivery-sdk-net/issues/312).
+
 More details in [Autofac's docs](https://autofaccn.readthedocs.io/en/latest/integration/aspnetcore.html#startup-class).
 
 # Extending named services support
