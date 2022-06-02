@@ -15,7 +15,7 @@ First, you need to create or extend the *appsettings.json* file. The properties 
         "PreviewApiKey": "<PreviewApiKey_Value>",
         "UsePreviewApi": "true",
         "WaitForLoadingNewContent": "true",
-        "DefaultRenditionPreset": "<Default_rendition_preset_codename>"
+        "DefaultRenditionPreset": "<Default_rendition_preset_codename> so for example value like default, web, mobile ..."
     }
 }
 ```
